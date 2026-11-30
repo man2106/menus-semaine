@@ -1041,6 +1041,22 @@ body.verrou .dgrip,body.readonly .dgrip{display:none}
 /* Aucun débordement à 320 px (ex. : la saisie des coordonnées dans Réglages) */
 .panel,.panel>*{min-width:0}
 .addrow{flex-wrap:wrap}.addrow input{flex:1 1 160px}
+/* Frigo → recette */
+.frigopanel summary{cursor:pointer;font-family:var(--display);font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px;min-height:44px}
+.frigon{background:var(--accent);color:var(--accent-ink);border-radius:999px;font-size:12px;padding:1px 8px}
+.frigoadd{display:flex;gap:8px;margin:8px 0}.frigoadd input{flex:1;min-width:0}
+.frigosug,.frigopuces{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.frigopuce button{border:0;background:none;color:inherit;font-size:16px;line-height:1;padding:2px 4px;cursor:pointer;min-width:24px;min-height:24px}
+.frigores{display:grid;gap:8px;margin-top:8px}
+.frigouse{color:var(--accent);font-weight:600}
+/* Équilibre de la semaine */
+.eqbox{margin-top:12px}.eqbox:empty{display:none}
+.eqpanel{display:grid;gap:8px}.eqtitre{margin:0;font-family:var(--display);font-size:16px}
+.eqrow{display:grid;grid-template-columns:minmax(0,1fr) 38% 52px;gap:8px;align-items:center;font-size:14px}
+.eqtrack{height:10px;border-radius:999px;background:var(--line);overflow:hidden}.eqtrack i{display:block;height:100%;background:var(--muted);border-radius:999px}
+.eqtrack i.ok{background:var(--accent)}.eqtrack i.warn{background:var(--warm)}
+.eqval{text-align:right}.eqval small{color:var(--muted);font-weight:400}.eqval.warn{color:var(--warm)}
+.eqtips{margin:4px 0 0;padding-left:18px;display:grid;gap:4px;font-size:14px}
 /* Onglet Recettes */
 #view-recettes:not([hidden]){display:grid;gap:12px;align-content:start}
 #newrecipe{width:100%;min-height:56px;font-size:17px;justify-content:center;display:flex;align-items:center}
@@ -1079,7 +1095,7 @@ body.verrou .dgrip,body.readonly .dgrip{display:none}
       <div>
         <h1>Menus de la semaine</h1>
         <p class="sub">Repas du soir · moins de 30 minutes · petit budget</p>
-        <p class="appver" data-appver="76" data-appdate="28/11/2026 à 12:15">Version 76 · mise à jour le 28/11/2026 à 12:15</p>
+        <p class="appver" data-appver="77" data-appdate="30/11/2026 à 17:41">Version 77 · mise à jour le 30/11/2026 à 17:41</p>
       </div>
       <div class="comptehaut" id="comptehaut" hidden></div>
     </div>
@@ -1349,10 +1365,10 @@ body.verrou .dgrip,body.readonly .dgrip{display:none}
   <div class="sfoot" id="sfoot"></div>
 </div>
 
-<script src="vendor/supabase-js-2.45.4.js?v=76"></script>
-<script src="js/partage.js?v=76"></script>
+<script src="vendor/supabase-js-2.45.4.js?v=77"></script>
+<script src="js/partage.js?v=77"></script>
 <!-- Les scripts de data-scripts sont chargés dans cet ordre par js/demarrage.js, une fois donnees/recettes-base.json arrivé (jsPDF n'est chargé qu'à l'export PDF) -->
-<script src="js/demarrage.js?v=76" defer data-scripts="js/donnees.js js/menus.js js/courses.js js/promos.js js/vues.js js/accueil.js js/fenetres.js js/pdf.js js/famille.js js/photoplat.js js/app.js"></script>
+<script src="js/demarrage.js?v=77" defer data-scripts="js/donnees.js js/menus.js js/courses.js js/promos.js js/vues.js js/accueil.js js/fenetres.js js/pdf.js js/famille.js js/photoplat.js js/frigo.js js/equilibre.js js/app.js"></script>
 
 </body>
 </html>

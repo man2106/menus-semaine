@@ -84,7 +84,7 @@ function renderSemaineProchaine(){ const sec=$("msec-suivante"), head=$("nwhead"
     <div class="nwvalid"><b>${V.total?`Validé par ${V.ok.length} sur ${V.total}`:"Aucun membre dans la famille"}</b>${V.ok.length?`<small>${V.ok.map(esc).join(", ")}</small>`:""}${V.total&&V.ok.length<V.total?`<small>En attente : ${state.family.filter(x=>!V.ok.includes(x)).map(esc).join(", ")}</small>`:""}</div>
     <div class="actions nwact"><button class="btn big" type="button" data-nwedit="1">Voir et modifier</button>${V.total?`<button class="btn big ${aValide?"":"primary"} edit-ctl" type="button" data-mevalider="1">${aValide?"Retirer ma validation":"Valider"}</button>`:""}</div>
   </div>`; }
-function renderMenuPage(){ try{ renderMenuHeader(); renderSemaineProchaine(); }catch(e){ console.error(e); } }
+function renderMenuPage(){ try{ renderMenuHeader(); renderSemaineProchaine(); if(typeof renderEquilibre==="function") renderEquilibre(); }catch(e){ console.error(e); } }
 // Ouvre la semaine suivante dans l'écran de modification habituel ; la flèche « Retour à cette semaine » revient en arrière
 function voirEtModifier(jour){ const dep=state.weekOffset; if(dep!==1) goWeek(1); if(typeof jour==="number") openMeal(state.week[jour],jour); else { toast("Semaine prochaine : modifiez les plats, puis revenez avec la flèche en haut"); window.scrollTo(0,0); } }
 document.addEventListener("click",e=>{
