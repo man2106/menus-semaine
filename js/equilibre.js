@@ -16,10 +16,26 @@ function eqType(r){ if(!r) return null; let p=r.p;
 const eqGroupe = p => p==="poisson"?"poisson":p==="volaille"?"volaille":(p==="vege"||p==="oeufs")?"vege":(p==="boeuf"||p==="porc"||p==="veau")?"rouge":"autre";
 const eqLegumes = r => r.f==="legumes" || (r.ing||[]).some(i=>i[3]==="fl" && !EQ_SANS_LEGUME.test(norm(i[0])));
 const eqLourd = r => EQ_LOURD.test(r.nom||"") || r.f==="pdt"&&/frite/i.test((r.nom||"")+(r.acc||""));
+// Classement d'une recette en une fois (groupe de protéine, plat lourd, légumes) : sert au décompte et à la proposition automatique
+function eqInfo(r){ return {g:eqGroupe(eqType(r)), lourd:!!eqLourd(r), leg:!!eqLegumes(r)}; }
 function eqCompte(w){ const out=outList(w.exterieur), c={soirs:0,vege:0,poisson:0,volaille:0,rouge:0,lourd:0,legumes:0};
   (w.menu||[]).forEach((id,d)=>{ const r=BYID[id]; if(!r||out.includes(d)) return; c.soirs++;
-    const g=eqGroupe(eqType(r)); if(c[g]!==undefined) c[g]++; if(eqLourd(r)) c.lourd++; if(eqLegumes(r)) c.legumes++; });
+    const i=eqInfo(r); if(c[i.g]!==undefined) c[i.g]++; if(i.lourd) c.lourd++; if(i.leg) c.legumes++; });
   return c; }
+// Pénalité d'équilibre d'une semaine : infos = eqInfo de chaque soir (null pour un soir sans repas cuisiné). 0 = tout est respecté.
+// Règles : 1 poisson au moins, 1 végé au moins (2 si 6 soirs ou plus), viande rouge 2 au plus, 1 plat lourd au plus,
+// légumes au moins 4 soirs (ou tous), pas deux soirs de suite avec la même protéine.
+function eqPenalite(infos){ const c={soirs:0,vege:0,poisson:0,volaille:0,rouge:0,lourd:0,legumes:0}; let pen=0;
+  infos.forEach((i,d)=>{ if(!i) return; c.soirs++; if(c[i.g]!==undefined) c[i.g]++; if(i.lourd) c.lourd++; if(i.leg) c.legumes++;
+    const v=infos[d+1]; if(v&&i.g!=="autre"&&i.g===v.g) pen+=3; });
+  const n=c.soirs; if(!n) return {pen:0,c};
+  if(!c.poisson) pen+=10; if(!c.vege) pen+=8; else if(n>=6&&c.vege<2) pen+=1;
+  pen+=6*Math.max(0,c.rouge-EQ_REPERES.rouge)+5*Math.max(0,c.lourd-1)+3*Math.max(0,Math.min(EQ_REPERES.legumes,n)-c.legumes);
+  return {pen,c}; }
+// Phrase courte pour dire ce que donne la proposition
+function eqResume(menu,exterieur){ const out=outList(exterieur), inf=(menu||[]).map((id,d)=>BYID[id]&&!out.includes(d)?eqInfo(BYID[id]):null), {pen,c}=eqPenalite(inf);
+  if(!c.soirs) return "";
+  return (pen?"Équilibre de la semaine : ":"Semaine équilibrée : ")+c.poisson+" poisson, "+c.vege+" végé, "+(c.rouge?"viande rouge "+c.rouge+" fois":"pas de viande rouge")+"."; }
 function eqConseils(c){ const l=[], n=c.soirs, s=(k,u,p)=>k>1?p:u;
   if(!n) return l;
   if(!c.poisson) l.push("Pas de poisson cette semaine : pensez à en ajouter un.");

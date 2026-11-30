@@ -211,9 +211,12 @@ function proposeMenu(opts={}){
   const S=Object.fromEntries(RECETTES.map(r=>[r.id,base(r)]));
   // le plat plaisir de préférence le vendredi ou le dimanche, les plats de 30 minutes plutôt le week-end
   const order=[...home].sort((x,y)=>([4,6,5,3,2,1,0].indexOf(x))-([4,6,5,3,2,1,0].indexOf(y)));
+  // Équilibre (js/equilibre.js) : classement de chaque recette, calculé une fois ; sans ce fichier, la proposition reste comme avant
+  const EQ=typeof eqPenalite==="function", EI=EQ?Object.fromEntries(RECETTES.map(r=>[r.id,eqInfo(r)])):null;
+  const eqVege=home.length>=6?2:1;
   const sols=[];
   for(let essai=0;essai<250;essai++){
-    const left={...quota}, used=new Set(), pick={}, cntP={}, cntF={}; let total=0, ok=true;
+    const left={...quota}, used=new Set(), pick={}, cntP={}, cntF={}, eqN={}; let total=0, ok=true, nbLegumes=0, nbLourd=0;
     for(const d of order){
       const want=left.plaisir>0?"plaisir":left.moyen>0&&Math.random()<left.moyen/(left.moyen+left.eco)?"moyen":left.eco>0?"eco":"moyen";
       const cand=RECETTES.filter(r=>!used.has(r.id)&&budgetOf(r)===want).filter(r=>{
@@ -225,14 +228,26 @@ function proposeMenu(opts={}){
         if(r.t>=30&&(d<4)&&Math.random()<0.5) return false;                 // les plats plus longs plutôt en fin de semaine
         return true; });
       if(!cand.length){ ok=false; break; }
-      const sc=cand.map(r=>({r,s:S[r.id]+Math.random()*3})).sort((x,y)=>y.s-x.s)[0];
+      // équilibre : petit coup de pouce au poisson, au végé et aux légumes tant qu'il en manque ; freins sur viande rouge, plat lourd, même protéine deux soirs de suite
+      const bonusEq=r=>{ if(!EQ) return 0; const i=EI[r.id], restant=order.length-Object.keys(pick).length; let b=0;
+        if(i.g==="poisson"&&!eqN.poisson) b+=restant<=3?5:2.5;
+        if(i.g==="vege"&&(eqN.vege||0)<eqVege) b+=(eqN.vege?1:2)+(restant<=3?2:0);
+        if(i.g==="rouge"&&(eqN.rouge||0)>=2) b-=8;
+        if(i.lourd&&nbLourd>=1) b-=6;
+        if(i.leg&&nbLegumes<4) b+=1.2;
+        [pick[d-1],pick[d+1]].forEach(x=>{ if(x&&i.g!=="autre"&&EI[x].g===i.g) b-=3; });
+        return b; };
+      const sc=cand.map(r=>({r,s:S[r.id]+Math.random()*3+bonusEq(r)})).sort((x,y)=>y.s-x.s)[0];
+      if(EQ){ const i=EI[sc.r.id]; eqN[i.g]=(eqN[i.g]||0)+1; if(i.lourd) nbLourd++; if(i.leg) nbLegumes++; }
       pick[d]=sc.r.id; used.add(sc.r.id); cntP[sc.r.p]=(cntP[sc.r.p]||0)+1; cntF[sc.r.f]=(cntF[sc.r.f]||0)+1; left[want]--; total+=sc.s;
     }
     if(!ok) continue;
     const prots=Object.keys(cntP); if(prots.includes("poisson")) total+=1; if(prots.includes("vege")||prots.includes("oeufs")) total+=1.5; total+=prots.length*0.5;
-    sols.push({total,pick});
+    let pen=0; if(EQ) pen=eqPenalite([0,1,2,3,4,5,6].map(d=>pick[d]?EI[pick[d]]:null)).pen;
+    sols.push({total,pick,pen});
   }
-  // on tire au hasard parmi les 25 meilleures combinaisons : les menus changent d'une proposition à l'autre
+  // on garde les combinaisons les mieux équilibrées (aucune règle cassée si c'est possible), puis on tire au hasard parmi les 25 meilleures : les menus changent d'une proposition à l'autre
+  if(sols.length){ const mini=Math.min(...sols.map(x=>x.pen)), tol=mini+(sols.filter(x=>x.pen===mini).length<8?1:0); for(let i=sols.length-1;i>=0;i--) if(sols[i].pen>tol) sols.splice(i,1); }
   sols.sort((x,y)=>y.total-x.total); const best=sols.length?sols[Math.floor(Math.random()*Math.min(25,sols.length))]:null;
   const res=Array(7).fill(null);
   if(best) Object.entries(best.pick).forEach(([d,id])=>{ res[+d]=id; });
@@ -431,7 +446,7 @@ $("weekbar").addEventListener("click",e=>{
       state.journal=[{par:ME,quand:new Date().toISOString(),texte:state.statut==="valide"?"a validé le menu":"a rouvert le menu aux modifications"},...state.journal].slice(0,15); if(shareReady) queueWrite(); }
     saveLocal(); render(); toast(state.statut==="valide"?"Menu validé":"Menu rouvert"); return; }
   if(e.target.id==="propose"){ const prev=[...state.week]; state.week=proposeMenu(); state.statut="proposition"; save(); render();
-    toast("Nouvelle proposition",()=>{state.week=prev; save(); render(); toast("Proposition précédente rétablie");}); return; }
+    toast("Nouvelle proposition"+(typeof eqResume==="function"?" · "+eqResume(state.week,state.exterieur):""),()=>{state.week=prev; save(); render(); toast("Proposition précédente rétablie");}); return; }
 });
 // ---- Calendrier de présence ----
 function gcalLink(d){
