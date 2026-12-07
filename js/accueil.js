@@ -52,13 +52,43 @@ async function validerSemaine(off){ const n=monNom();
   else { saveLocal(); toast(deja?"Validation retirée":"Votre validation est enregistrée sur cet appareil"); }
   renderMenuPage(); }
 
+// ---- Aperçu « Cette semaine » : la semaine réellement en cours (lundi au dimanche), 7 soirs compacts, toujours en haut de l'onglet Menu ----
+// Du vendredi au dimanche, la semaine planifiée est déjà la suivante : l'aperçu montre quand même la semaine qui se termine (fiche enregistrée sur cet appareil ou dans la base partagée).
+function semaineReelle(){ const iso=isoOf(REAL_MONDAY);
+  if(state.weekOffset+DECAL===0) return {iso,menu:state.week,exterieur:state.exterieur,statut:state.statut,vivante:true};
+  const sv=(typeof SEMAINES==="object"&&SEMAINES[iso])||null, lo=state.weeks[iso]||null;
+  if(DB&&sv&&menuLisible(sv.menu)) return {iso,menu:sv.menu,exterieur:cleanDays(sv.exterieur),statut:VALID[iso]==="valide"||sv.statut==="valide"?"valide":"proposition"};
+  if(lo&&menuLisible(lo.menu)) return {iso,menu:lo.menu,exterieur:cleanDays(lo.exterieur),statut:lo.statut==="valide"?"valide":"proposition"};
+  return null; }
+function renderApercu(){ const sec=$("msec-apercu"), box=$("apercu"); if(!sec||!box) return;
+  const edit=state.weekOffset+DECAL>0&&DECAL===0; sec.hidden=edit; if(edit) return; // en modification d'une autre semaine : on ne pousse pas l'écran, la flèche « Retour » suffit
+  const a=new Date(REAL_MONDAY), b=new Date(REAL_MONDAY); b.setDate(b.getDate()+6);
+  const lab=`${a.getDate()} ${a.getMonth()!==b.getMonth()?a.toLocaleDateString("fr-BE",{month:"long"})+" ":""}au ${b.getDate()} ${b.toLocaleDateString("fr-BE",{month:"long"})}`;
+  const w=semaineReelle();
+  const etat=w?`<span class="st ${w.statut==="valide"?"on":"soon"}">${w.statut==="valide"?"Menu validé":"Proposition"}</span>`:"";
+  let corps;
+  if(!w) corps=`<p class="note apvide">Aucun menu n'est enregistré pour cette semaine sur cet appareil.</p>`;
+  else { const out=outList(w.exterieur);
+    corps=`<ul class="aplist">`+w.menu.map((id,d)=>{ const r=BYID[id], date=new Date(REAL_MONDAY); date.setDate(date.getDate()+d);
+      const today=date.getTime()===TODAY.getTime(), passe=date.getTime()<TODAY.getTime(), dehors=out.includes(d);
+      const jour=`<span class="apday"><b>${JOURS[d].slice(0,3)}</b> ${fmtShort(date)}</span>`;
+      const plat=dehors?`<span class="apdish out">Repas à l'extérieur</span>`:r?`<span class="apdish">${esc(r.nom)}</span>`:`<span class="apdish manque">${id?"Recette en chargement…":"À décider"}</span>`;
+      const tag=today?`<span class="tonight">Ce soir</span>`:"";
+      const cls=`aprow${today?" today":""}${passe?" passe":""}`;
+      return dehors||!r?`<li class="${cls}">${jour}${plat}${tag}</li>`
+        :`<li><button type="button" class="${cls}" data-apopen="${d}" aria-label="${JOURS[d]} ${fmtShort(date)} : ${esc(r.nom)}${today?", ce soir":""}, ouvrir la recette">${jour}${plat}${tag}<span class="dchev" aria-hidden="true">›</span></button></li>`; }).join("")+`</ul>`; }
+  box.innerHTML=`<div class="apent"><div class="mstxt"><small>${DECAL===0?"Cette semaine":"Semaine en cours"}</small><h2>Du ${esc(lab)}</h2></div>${etat}</div>${corps}`; }
+// Toucher un plat de l'aperçu ouvre sa recette (avec le contexte du jour quand c'est la semaine affichée en dessous)
+document.addEventListener("click",e=>{ const o=e.target.closest("[data-apopen]"); if(!o) return; const d=+o.dataset.apopen, w=semaineReelle(); if(!w) return;
+  openMeal(w.menu[d], w.vivante?d:null); });
+
 // ---- En-tête de « Cette semaine » (ou de la semaine ouverte en modification) ----
 function renderMenuHeader(){ const box=$("mshead"); if(!box) return;
   const off=state.weekOffset, valide=state.statut==="valide", {ok}=approvalStats(), n=state.family.length, moi=monNom(), aValide=!!moi&&ok.includes(moi);
   box.className="mshead"+(off>0?" edit":"");
   box.innerHTML=`${off>0?`<div class="mback"><button class="btn" type="button" data-week="0">← Retour à cette semaine</button></div>`:""}
     <div class="mstitle">${off>0?`<button class="wnav" type="button" data-week="${off-1}" aria-label="Semaine précédente">‹</button>`:""}
-      <div class="mstxt"><small>${relWeek()}</small><h2>Du ${esc(weekLabel())}</h2></div>
+      <div class="mstxt"><small>${DECAL===0&&off===0?"Détail de la semaine":relWeek()}</small><h2>Du ${esc(weekLabel())}</h2></div>
       ${off>0?`<button class="wnav" type="button" data-week="${off+1}" ${off>=3?"disabled":""} aria-label="Semaine suivante">›</button>`:""}</div>
     <div class="msstate"><span class="st ${valide?"on":"soon"}">${valide?"Menu validé":"Proposition à discuter"}</span>${n?`<span class="msvalid">Validé par ${ok.length} sur ${n}</span>`:""}<span class="sync ${syncState}" id="sync"></span></div>
     <p class="note kindtxt">${valide?(verrouille()?"Verrouillé : la semaine a commencé, les jours passés sont figés.":"Menu figé. Rouvrez-le pour modifier."):"À discuter en famille avant validation."}</p>
@@ -71,7 +101,7 @@ function renderSemaineProchaine(){ const sec=$("msec-suivante"), head=$("nwhead"
   head.className="mshead";
   const w=donneesSemaine(1), moi=monNom();
   const V=w?validationsDe(w):null, valide=!!w&&w.statut==="valide", aValide=!!(V&&moi&&V.ok.includes(moi));
-  head.innerHTML=`<div class="mstitle"><div class="mstxt"><small>Semaine prochaine</small><h2>Du ${esc(labelSemaine(1))}</h2></div></div>
+  head.innerHTML=`<div class="mstitle"><div class="mstxt"><small>${relWeek(1)}</small><h2>Du ${esc(labelSemaine(1))}</h2></div></div>
     ${w?`<div class="msstate"><span class="st ${valide?"on":"soon"}">${valide?"Menu validé":"Proposition"}</span>${V.total?`<span class="msvalid">Validé par ${V.ok.length} sur ${V.total}</span>`:""}</div>`:""}`;
   if(!w){ body.innerHTML=`<div class="panel nwvide"><p>Le menu de la semaine prochaine n'est pas encore préparé. Une proposition est faite automatiquement, selon les goûts de la famille et les promos.</p>
       <button class="btn primary big edit-only" type="button" data-nwedit="1">Préparer la proposition</button></div>`; return; }
@@ -84,7 +114,7 @@ function renderSemaineProchaine(){ const sec=$("msec-suivante"), head=$("nwhead"
     <div class="nwvalid"><b>${V.total?`Validé par ${V.ok.length} sur ${V.total}`:"Aucun membre dans la famille"}</b>${V.ok.length?`<small>${V.ok.map(esc).join(", ")}</small>`:""}${V.total&&V.ok.length<V.total?`<small>En attente : ${state.family.filter(x=>!V.ok.includes(x)).map(esc).join(", ")}</small>`:""}</div>
     <div class="actions nwact"><button class="btn big" type="button" data-nwedit="1">Voir et modifier</button>${V.total?`<button class="btn big ${aValide?"":"primary"} edit-ctl" type="button" data-mevalider="1">${aValide?"Retirer ma validation":"Valider"}</button>`:""}</div>
   </div>`; }
-function renderMenuPage(){ try{ renderMenuHeader(); renderSemaineProchaine(); if(typeof renderEquilibre==="function") renderEquilibre(); }catch(e){ console.error(e); } }
+function renderMenuPage(){ try{ renderApercu(); renderMenuHeader(); renderSemaineProchaine(); if(typeof renderEquilibre==="function") renderEquilibre(); }catch(e){ console.error(e); } }
 // Ouvre la semaine suivante dans l'écran de modification habituel ; la flèche « Retour à cette semaine » revient en arrière
 function voirEtModifier(jour){ const dep=state.weekOffset; if(dep!==1) goWeek(1); if(typeof jour==="number") openMeal(state.week[jour],jour); else { toast("Semaine prochaine : modifiez les plats, puis revenez avec la flèche en haut"); window.scrollTo(0,0); } }
 document.addEventListener("click",e=>{

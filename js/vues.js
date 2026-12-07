@@ -258,7 +258,8 @@ function proposeMenu(opts={}){
 }
 function weekLabel(){ const a=dayOffset(0), b=dayOffset(6);
   return `${a.getDate()} ${a.getMonth()!==b.getMonth()?a.toLocaleDateString("fr-BE",{month:"short"})+" ":""}au ${b.getDate()} ${b.toLocaleDateString("fr-BE",{month:"long"})}`; }
-function relWeek(){ return ["Cette semaine","Semaine suivante","Dans 2 semaines","Dans 3 semaines"][state.weekOffset]; }
+// Position réelle par rapport à la semaine en cours (du vendredi au dimanche, la semaine planifiée est déjà la suivante)
+function relWeek(off=state.weekOffset){ const n=off+DECAL; return n<=0?"Cette semaine":n===1?"Semaine suivante":`Dans ${n} semaines`; }
 function goWeek(off){ if(off<0||off>3||off===state.weekOffset) return;
   stashWeek(); state.weekOffset=off; setMonday(off);
   const w=state.weeks[curIso()], sv=(typeof SEMAINES==="object"&&DB)?SEMAINES[curIso()]:null;
@@ -355,7 +356,7 @@ async function renderJournal(){
 function ago(iso){ const m=Math.round((Date.now()-new Date(iso).getTime())/60000);
   if(!(m>=0)) return ""; if(m<1) return "à l'instant"; if(m<60) return `il y a ${m} min`; const h=Math.round(m/60); if(h<24) return `il y a ${h} h`; return `il y a ${Math.round(h/24)} j`; }
 function kindTitre(valide){
-  if(state.weekOffset===0) return valide?"Menu officiel de cette semaine":"Menu de cette semaine à valider";
+  if(state.weekOffset+DECAL===0) return valide?"Menu officiel de cette semaine":"Menu de cette semaine à valider";
   return valide?"Menu validé pour la semaine suivante":"Propositions pour la semaine suivante";
 }
 function renderWeekbar(){

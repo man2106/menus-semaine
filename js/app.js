@@ -239,7 +239,8 @@ $("aisles").addEventListener("click",e=>{ const b=e.target.closest("[data-xdel]"
   save(); renderCourses();
   toast(`${x.n} retiré de la liste`,()=>{ state.extras=[...state.extras,x]; save(); renderCourses(); },"Annuler"); });
 
-{ const h=location.hash.slice(1); if(VUES.includes(h)) state.tab=h; }
+{ const h=location.hash.slice(1); state.tab=VUES.includes(h)?h:"menu"; } // on ouvre sur Menu, sauf lien explicite (#courses…)
+if(window.__semaineNeuve&&typeof proposeMenu==="function"){ try{ state.week=proposeMenu(); saveLocal(); }catch(e){ console.error(e); } }
 // Garde-fou : un affichage relancé en boucle (plus de 40 fois en 2 secondes) est mis en pause
 // 1,5 seconde au lieu de figer l'appareil ; le dernier affichage demandé est fait ensuite.
 function gardeBoucle(nom,fn){ let n=0,t0=0,attente=null,dernier=null;

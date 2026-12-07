@@ -5,6 +5,9 @@ const isoDate = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y
 const TODAY = (()=>{const t=new Date(); t.setHours(0,0,0,0); return t;})();
 let MONDAY = (()=>{const dow=(TODAY.getDay()+6)%7; const m=new Date(TODAY); m.setDate(TODAY.getDate()-dow+(dow>=4?7:0)); return m;})();
 const BASE_MONDAY = new Date(MONDAY);
+// Lundi de la semaine réellement en cours (du lundi au dimanche). Du vendredi au dimanche, la semaine « planifiée » (BASE_MONDAY) est déjà la suivante : DECAL vaut alors 1.
+const REAL_MONDAY = (()=>{ const m=new Date(TODAY); m.setDate(TODAY.getDate()-((TODAY.getDay()+6)%7)); return m; })();
+const DECAL = Math.round((BASE_MONDAY-REAL_MONDAY)/604800000);
 const isoOf = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const curIso = () => isoOf(MONDAY);
 const dayOffset = n => { const d=new Date(MONDAY); d.setDate(MONDAY.getDate()+n); return d; };
@@ -58,7 +61,7 @@ Object.entries(state.storeFix).forEach(([id,c])=>{ const m=MAGASINS.find(x=>x.id
 state.osmStores.forEach(m=>{ if(!MAGASINS.some(x=>x.id===m.id)) MAGASINS.push({id:m.id,ens:m.ens,nom:cleanTxt(m.nom).slice(0,40),lieu:cleanTxt(m.lieu).slice(0,80),lat:m.lat,lon:m.lon,osm:true}); });
 state.customStores.forEach(m=>{ if(!MAGASINS.some(x=>x.id===m.id)) MAGASINS.push({id:m.id,ens:m.ens,nom:propre(m.nom,40)||ENS[m.ens],lieu:propre(m.lieu,80),lat:m.lat,lon:m.lon,perso:true}); });
 if(state.home&&typeof state.home.lat==="number"&&typeof state.home.lon==="number"&&state.home.lat>49.3&&state.home.lat<51.6&&state.home.lon>2.4&&state.home.lon<6.5) HOME={nom:String(state.home.nom||"Mon domicile").slice(0,90),lat:state.home.lat,lon:state.home.lon,precision:state.home.precision==="exacte"?"exacte":"localite"}; else state.home=null;
-if(!Number.isInteger(state.weekOffset)||state.weekOffset<0||state.weekOffset>3) state.weekOffset=0;
+state.weekOffset=0; // l'application s'ouvre toujours sur la semaine en cours (?semaine=suivante reste possible)
 if(!["proposition","valide"].includes(state.statut)) state.statut="proposition";
 if(!Array.isArray(state.journal)) state.journal=[];
 if(!state.approbations||typeof state.approbations!=="object") state.approbations={};
@@ -97,7 +100,10 @@ function cleanLieux(o){ const r={}; if(o&&typeof o==="object") Object.entries(o)
 function cleanQt(o){ const r={}; if(o&&typeof o==="object") Object.entries(o).slice(0,300).forEach(([k,v])=>{ if(typeof k==="string"&&k.length<=90&&typeof v==="string"&&v.trim()) r[k]=propre(v,20); }); return r; }
 function cleanTickets(a){ return Array.isArray(a)?a.filter(x=>x&&+x.montant>0&&+x.montant<5000).slice(0,10).map(x=>({montant:Math.round(+x.montant*100)/100,mag:typeof x.mag==="string"?x.mag.replace(/[<>"'`]/g,"").slice(0,40):"",quand:typeof x.quand==="string"?x.quand.slice(0,30):"",estime:+x.estime>0?Math.round(+x.estime*100)/100:null,par:propre(x.par,30)})):[]; }
 function cleanExtras(a){ return Array.isArray(a)? a.filter(x=>x&&typeof x.n==="string"&&x.n.trim()&&x.id).slice(0,200).map(x=>({id:String(x.id).slice(0,40),n:String(x.n).trim().slice(0,60),qt:String(x.qt||"").slice(0,20),ray:RAYONS[x.ray]?x.ray:"epi",t:x.t===1?1:0,par:String(x.par||"").replace(/[^0-9a-f-]/g,"").slice(0,36)})) : []; }
-{ const w=state.weeks[curIso()]; if(w&&menuOk(w.menu)) applyWeekData(w); }
+{ const w=state.weeks[curIso()]; if(w&&menuOk(w.menu)) applyWeekData(w);
+  else if(Object.keys(state.weeks||{}).length){
+    // Aucune fiche pour cette semaine : les données enregistrées en vrac sont celles d'une autre semaine (changement de semaine) ; on repart d'une semaine neuve, sans reprendre le menu ni la validation de l'ancienne.
+    state.week=[...DEFAUT]; state.cooks=Array(7).fill(null); state.checked={}; state.statut="proposition"; state.journal=[]; state.approbations={}; state.limite=null; state.exterieur=null; state.absents={}; state.invites=[0,0,0,0,0,0,0]; state.extras=[]; state.qtEdit={}; state.lieux={}; state.tickets=[]; window.__semaineNeuve=true; } }
 if(!Array.isArray(state.cooks)||state.cooks.length!==7) state.cooks=Array(7).fill(null);
 function save(){ saveLocal(); if(typeof shareSync==="function"){ shareSync(); familySync(); goutsSync(); } }
 function saveLocal(){ stashWeek(); try{localStorage.setItem(KEY,JSON.stringify({outDefault:state.outDefault,mix:state.mix,rayon:state.rayon,vueMenu:state.vueMenu,customStores:state.customStores,osmStores:state.osmStores,osmAt:state.osmAt,storeFix:state.storeFix,home:state.home,perso:state.perso,avis:state.avis,exclus:state.exclus,storeOrder:state.storeOrder,storeOff:state.storeOff,storeMode:state.storeMode,onboarded:state.onboarded,emails:state.emails,weekOffset:state.weekOffset,weeks:state.weeks,statut:state.statut,journal:state.journal,week:state.week,persons:state.persons,checked:state.checked,tab:state.tab,family:state.family,cooks:state.cooks,prices:state.prices,trip1:state.trip1,trip2:state.trip2,tripStore:state.tripStore,gamme:state.gamme,maxStores:state.maxStores,seuil:state.seuil}))}catch(e){}}

@@ -1020,6 +1020,19 @@ body.verrou .dgrip,body.readonly .dgrip{display:none}
 .day[hidden]{display:none!important}
 .pastbtn{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px dashed var(--line);background:var(--bg);border-radius:12px;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
 .pastbtn:hover{border-color:var(--accent)}
+.apercu{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:8px}
+.apent{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.apent small{color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:12px}
+.apent h2{font-family:var(--display);font-weight:800;font-size:19px;line-height:1.2;margin:2px 0 0}
+.aplist{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.aprow{display:grid;grid-template-columns:72px minmax(0,1fr) auto 14px;gap:8px;align-items:center;width:100%;min-height:40px;padding:6px 10px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font:inherit;color:var(--ink);text-align:left;box-sizing:border-box}
+button.aprow{cursor:pointer}button.aprow:hover{border-color:var(--accent)}
+li.aprow{grid-template-columns:72px minmax(0,1fr) auto}
+.apday{font-size:13px;color:var(--muted);white-space:nowrap}.apday b{color:var(--accent);text-transform:uppercase;letter-spacing:.05em;font-size:12.5px}
+.apdish{font-weight:600;font-size:15px;min-width:0;overflow-wrap:anywhere}.apdish.out{color:var(--muted);font-weight:500;font-style:italic}.apdish.manque{color:var(--warm)}
+.aprow.passe{opacity:.6}
+.aprow.today{background:var(--accent-soft);border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);min-height:52px}.aprow.today .apdish{font-size:17px;font-weight:800}
+.apvide{margin:0}.aprow .tonight{margin:0}
+@media (min-width:700px){ .aplist{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))} #view-menu #msec-apercu{grid-column:1/-1} }
 .nwpanel{gap:12px}
 .nwlist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .nwrow{display:grid;grid-template-columns:76px minmax(0,1fr) 18px;gap:10px;align-items:center;width:100%;min-height:48px;padding:8px 12px;border:1px solid var(--line);background:var(--bg);border-radius:12px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
@@ -1095,7 +1108,7 @@ body.verrou .dgrip,body.readonly .dgrip{display:none}
       <div>
         <h1>Menus de la semaine</h1>
         <p class="sub">Repas du soir · moins de 30 minutes · petit budget</p>
-        <p class="appver" data-appver="78" data-appdate="30/11/2026 à 17:48">Version 78 · mise à jour le 30/11/2026 à 17:48</p>
+        <p class="appver" data-appver="79" data-appdate="07/12/2026 à 14:32">Version 79 · mise à jour le 07/12/2026 à 14:32</p>
       </div>
       <div class="comptehaut" id="comptehaut" hidden></div>
     </div>
@@ -1119,6 +1132,7 @@ body.verrou .dgrip,body.readonly .dgrip{display:none}
 
   <!-- ===== MENU : seulement la semaine en cours et la proposition de la semaine suivante ===== -->
   <section id="view-menu">
+    <div class="msec" id="msec-apercu"><div class="apercu" id="apercu"></div></div>
     <div class="msec" id="msec-cette">
       <div class="mshead" id="mshead"></div>
       <details class="weekfold" id="weekfold"><summary>Valider, envoyer à la famille, historique</summary><div class="panel weekbar" id="weekbar"></div></details>
@@ -1365,10 +1379,10 @@ body.verrou .dgrip,body.readonly .dgrip{display:none}
   <div class="sfoot" id="sfoot"></div>
 </div>
 
-<script src="vendor/supabase-js-2.45.4.js?v=78"></script>
-<script src="js/partage.js?v=78"></script>
+<script src="vendor/supabase-js-2.45.4.js?v=79"></script>
+<script src="js/partage.js?v=79"></script>
 <!-- Les scripts de data-scripts sont chargés dans cet ordre par js/demarrage.js, une fois donnees/recettes-base.json arrivé (jsPDF n'est chargé qu'à l'export PDF) -->
-<script src="js/demarrage.js?v=78" defer data-scripts="js/donnees.js js/menus.js js/courses.js js/promos.js js/vues.js js/accueil.js js/fenetres.js js/pdf.js js/famille.js js/photoplat.js js/frigo.js js/equilibre.js js/app.js"></script>
+<script src="js/demarrage.js?v=79" defer data-scripts="js/donnees.js js/menus.js js/courses.js js/promos.js js/vues.js js/accueil.js js/fenetres.js js/pdf.js js/famille.js js/photoplat.js js/frigo.js js/equilibre.js js/app.js"></script>
 
 </body>
 </html>
