@@ -1,97 +1,25 @@
 {
- "releve": "25 novembre 2026",
- "date": "2026-11-25",
- "region": "Givry, Quévy, Binche, Mons (15 km)",
- "promos": [
-  {
-   "mag": "okay",
-   "produit": "Entremont raclette nature 250 g (-50 % dès 2, carte Xtra)",
-   "prix": 3.48,
-   "avant": 6.95,
-   "du": "2026-11-18",
-   "au": "2026-12-01",
-   "ing": "Fromage à raclette"
-  },
-  {
-   "mag": "okay",
-   "produit": "Via Italia base à pizza fraîche 4 × 125 g (-50 % dès 2, carte Xtra)",
-   "prix": 2.75,
-   "avant": 5.49,
-   "du": "2026-11-18",
-   "au": "2026-12-01",
-   "ing": "Pâte à pizza"
-  },
-  {
-   "mag": "okay",
-   "produit": "Pinsa Verde (-50 % dès 2, carte Xtra)",
-   "prix": 2.44,
-   "avant": 4.89,
-   "du": "2026-11-18",
-   "au": "2026-12-01",
-   "ing": "Pinsa"
-  },
-  {
-   "mag": "okay",
-   "produit": "OKay cordon bleu de dinde (-33,34 % dès 3, carte Xtra)",
-   "prix": 3.43,
-   "avant": 5.15,
-   "du": "2026-11-18",
-   "au": "2026-12-01",
-   "ing": "Cordons bleus"
-  },
-  {
-   "mag": "okay",
-   "produit": "Beretta assiette raclette (-25 % dès 2, carte Xtra)",
-   "prix": 4.27,
-   "avant": 5.69,
-   "du": "2026-11-18",
-   "au": "2026-12-01",
-   "ing": "Charcuterie assortie"
-  },
-  {
-   "mag": "okay",
-   "produit": "Brugse Delicatesse jambon fumé 4 mois (-25 % dès 2, carte Xtra)",
-   "prix": 2.24,
-   "avant": 2.99,
-   "du": "2026-11-18",
-   "au": "2026-12-01",
-   "ing": "Jambon cru"
-  },
-  {
-   "mag": "okay",
-   "produit": "Boecher steak irlandais (pièce) (-25 % dès 2, carte Xtra)",
-   "prix": 6.74,
-   "avant": 8.99,
-   "du": "2026-11-18",
-   "au": "2026-12-01",
-   "ing": "Steaks de bœuf"
-  },
-  {
-   "mag": "okay",
-   "produit": "Flandrien mi-vieux tranches 200 g (-20 % dès 2, carte Xtra)",
-   "prix": 4.15,
-   "avant": 5.19,
-   "du": "2026-11-18",
-   "au": "2026-12-01",
-   "ing": "Fromage en tranches"
-  },
-  {
-   "mag": "okay",
-   "produit": "Landana fromage à l'ortie tranches (-20 % dès 2, carte Xtra)",
-   "prix": 2.84,
-   "avant": 3.55,
-   "du": "2026-11-18",
-   "au": "2026-12-01",
-   "ing": "Fromage en tranches"
-  },
-  {
-   "mag": "okay",
-   "produit": "Boni Selection fromage d'abbaye tranches (-20 % dès 2, carte Xtra)",
-   "prix": 2.64,
-   "avant": 3.3,
-   "du": "2026-11-18",
-   "au": "2026-12-01",
-   "ing": "Fromage en tranches"
-  }
- ]
+  "releve": "7 décembre 2026",
+  "date": "2026-12-07",
+  "region": "Givry, Quévy, Binche, Mons (15 km)",
+  "promos": [
+    {
+      "mag": "delhaize",
+      "produit": "Pommes de terre 1 kg, origine Belgique ou France (2 pour 2,99 €, soit 1,50 € le sachet)",
+      "prix": 1.5,
+      "avant": 2.99,
+      "du": "2026-12-10",
+      "au": "2026-12-16",
+      "ing": "Pommes de terre"
+    },
+    {
+      "mag": "delhaize",
+      "produit": "Dos de saumon, le kg (1+1 gratuit, soit 19,75 €/kg pris par deux)",
+      "prix": 19.75,
+      "avant": 39.49,
+      "du": "2026-12-10",
+      "au": "2026-12-16",
+      "ing": "Saumon frais"
+    }
+  ]
 }
