@@ -9,7 +9,7 @@ const dateSemaine = (off,d=0) => { const x=new Date(BASE_MONDAY); x.setDate(x.ge
 function labelSemaine(off){ const a=dateSemaine(off,0), b=dateSemaine(off,6);
   return `${a.getDate()} ${a.getMonth()!==b.getMonth()?a.toLocaleDateString("fr-BE",{month:"long"})+" ":""}au ${b.getDate()} ${b.toLocaleDateString("fr-BE",{month:"long"})}`; }
 // Données d'une semaine déjà préparée, au format de l'application (celles de la base partagée si elles existent, sinon la copie de cet appareil)
-function weekFromDoc(d){ return {menu:d.menu,cooks:d.cuisiniers,checked:d.coches,statut:d.statut,journal:d.journal,absents:d.absents,invites:d.invites,approbations:d.approbations,exterieur:d.exterieur,extras:d.ajouts,quantites:d.quantites,lieux:d.lieux,tickets:d.tickets}; }
+function weekFromDoc(d){ return {menu:d.menu,cooks:d.cuisiniers,checked:d.coches,statut:d.statut,journal:d.journal,absents:d.absents,invites:d.invites,approbations:d.approbations,exterieur:d.exterieur,extras:d.ajouts,quantites:d.quantites,lieux:d.lieux,tickets:d.tickets,annules:d.annules}; }
 const menuLisible = m => Array.isArray(m)&&m.length===7;
 function semaineSource(off){ const iso=isoSemaine(off), sv=(typeof SEMAINES==="object"&&SEMAINES[iso])||null, lo=state.weeks[iso]||null;
   if(DB&&sv&&menuLisible(sv.menu)) return {iso,doc:sv,menu:sv.menu,cooks:sv.cuisiniers,approbations:sv.approbations,exterieur:sv.exterieur,statut:sv.statut,serveur:true};
@@ -55,10 +55,10 @@ async function validerSemaine(off){ const n=monNom();
 // ---- Aperçu « Cette semaine » : la semaine réellement en cours (lundi au dimanche), 7 soirs compacts, toujours en haut de l'onglet Menu ----
 // Du vendredi au dimanche, la semaine planifiée est déjà la suivante : l'aperçu montre quand même la semaine qui se termine (fiche enregistrée sur cet appareil ou dans la base partagée).
 function semaineReelle(){ const iso=isoOf(REAL_MONDAY);
-  if(state.weekOffset+DECAL===0) return {iso,menu:state.week,exterieur:state.exterieur,statut:state.statut,vivante:true};
+  if(state.weekOffset+DECAL===0) return {iso,menu:state.week,exterieur:state.exterieur,statut:state.statut,annules:state.annules||{},vivante:true};
   const sv=(typeof SEMAINES==="object"&&SEMAINES[iso])||null, lo=state.weeks[iso]||null;
-  if(DB&&sv&&menuLisible(sv.menu)) return {iso,menu:sv.menu,exterieur:cleanDays(sv.exterieur),statut:VALID[iso]==="valide"||sv.statut==="valide"?"valide":"proposition"};
-  if(lo&&menuLisible(lo.menu)) return {iso,menu:lo.menu,exterieur:cleanDays(lo.exterieur),statut:lo.statut==="valide"?"valide":"proposition"};
+  if(DB&&sv&&menuLisible(sv.menu)) return {iso,menu:sv.menu,exterieur:cleanDays(sv.exterieur),annules:cleanAnnules(sv.annules),statut:VALID[iso]==="valide"||sv.statut==="valide"?"valide":"proposition"};
+  if(lo&&menuLisible(lo.menu)) return {iso,menu:lo.menu,exterieur:cleanDays(lo.exterieur),annules:cleanAnnules(lo.annules),statut:lo.statut==="valide"?"valide":"proposition"};
   return null; }
 function renderApercu(){ const sec=$("msec-apercu"), box=$("apercu"); if(!sec||!box) return;
   const edit=state.weekOffset+DECAL>0&&DECAL===0; sec.hidden=edit; if(edit) return; // en modification d'une autre semaine : on ne pousse pas l'écran, la flèche « Retour » suffit
@@ -70,17 +70,17 @@ function renderApercu(){ const sec=$("msec-apercu"), box=$("apercu"); if(!sec||!
   if(!w) corps=`<p class="note apvide">Aucun menu n'est enregistré pour cette semaine sur cet appareil.</p>`;
   else { const out=outList(w.exterieur);
     corps=`<ul class="aplist">`+w.menu.map((id,d)=>{ const r=BYID[id], date=new Date(REAL_MONDAY); date.setDate(date.getDate()+d);
-      const today=date.getTime()===TODAY.getTime(), passe=date.getTime()<TODAY.getTime(), dehors=out.includes(d);
+      const today=date.getTime()===TODAY.getTime(), passe=date.getTime()<TODAY.getTime(), dehors=out.includes(d), an=(w.annules||{})[d];
       const jour=`<span class="apday"><b>${JOURS[d].slice(0,3)}</b> ${fmtShort(date)}</span>`;
-      const plat=dehors?`<span class="apdish out">Repas à l'extérieur</span>`:r?`<span class="apdish">${esc(r.nom)}</span>`:`<span class="apdish manque">${id?"Recette en chargement…":"À décider"}</span>`;
-      const tag=today?`<span class="tonight">Ce soir</span>`:"";
+      const plat=dehors?`<span class="apdish out">Repas à l'extérieur</span>`:r?`<span class="apdish${an?" annule":""}">${esc(r.nom)}</span>`:`<span class="apdish manque">${id?"Recette en chargement…":"À décider"}</span>`;
+      const tag=an?`<span class="jstat annule">Annulé${an.raison?" · "+esc(an.raison):""}</span>`:today?`<span class="tonight">Ce soir</span>`:"";
       const cls=`aprow${today?" today":""}${passe?" passe":""}`;
       return dehors||!r?`<li class="${cls}">${jour}${plat}${tag}</li>`
         :`<li><button type="button" class="${cls}" data-apopen="${d}" aria-label="${JOURS[d]} ${fmtShort(date)} : ${esc(r.nom)}${today?", ce soir":""}, ouvrir la recette">${jour}${plat}${tag}<span class="dchev" aria-hidden="true">›</span></button></li>`; }).join("")+`</ul>`; }
   box.innerHTML=`<div class="apent"><div class="mstxt"><small>${DECAL===0?"Cette semaine":"Semaine en cours"}</small><h2>Du ${esc(lab)}</h2></div>${etat}</div>${corps}`; }
 // Toucher un plat de l'aperçu ouvre sa recette (avec le contexte du jour quand c'est la semaine affichée en dessous)
 document.addEventListener("click",e=>{ const o=e.target.closest("[data-apopen]"); if(!o) return; const d=+o.dataset.apopen, w=semaineReelle(); if(!w) return;
-  openMeal(w.menu[d], w.vivante?d:null); });
+  openMeal(w.menu[d], w.vivante?d:null, w.vivante?null:{iso:w.iso,jour:d}); });
 
 // ---- En-tête de « Cette semaine » (ou de la semaine ouverte en modification) ----
 function renderMenuHeader(){ const box=$("mshead"); if(!box) return;
@@ -124,3 +124,50 @@ document.addEventListener("click",e=>{
   const v=e.target.closest("[data-mevalider]"); if(v){ validerSemaine(+v.dataset.mevalider); return; }
   const p=e.target.closest("[data-passes]"); if(p){ passesOuverts=!passesOuverts; renderDays(); return; }
 });
+
+// ---- Annuler / rétablir un repas (même quand la date est dépassée : imprévus) ----
+// La fiche de la semaine porte « annules » = {"<jour 0-6>": {raison, texte, par, quand}}. Le plat n'est pas touché : on peut rétablir.
+// Le verrou du menu (semaine commencée, validée par tous) protège le CHOIX des plats, pas l'annulation : cette action n'est jamais bloquée par lui.
+const jourIso = (iso,d) => { const x=isoDate(iso); x.setDate(x.getDate()+d); return x; };
+const etatIso = (iso,d) => { const t=jourIso(iso,d).getTime(); return t<TODAY.getTime()?"passe":t===TODAY.getTime()?"today":"avenir"; };
+const moiNom = () => { let n=monNom(); if(!n){ try{ n=propre((window.__acces&&window.__acces()&&window.__acces().nom)||"",30); }catch(e){} } return n||""; };
+function ouvrirAnnuler(iso,d,id){ if(!BYID[id]) return; if(CAN_WRITE===false){ toast("Cet appareil est en lecture seule"); return; } openSheet({type:"annuler",iso,d,id,raison:"",texte:""}); }
+function renderAnnuler(){ const c=sheetCtx, r=BYID[c.id]; if(!r){ closeSheet(); return; }
+  const courses=c.iso===curIso()&&etatIso(c.iso,c.d)==="avenir"&&tripDate(0).getTime()>=TODAY.getTime();
+  $("seyebrow").textContent=`${JOURS[c.d]} ${fmtShort(jourIso(c.iso,c.d))}`; $("stitle").textContent="Annuler ce repas ?"; $("sextra").innerHTML="";
+  $("sbody").innerHTML=`<p class="annplat"><b>${esc(r.nom)}</b></p>
+    <p class="note">Le repas n'est pas supprimé : il reste affiché comme « Annulé » et n'importe qui dans la famille peut le rétablir.</p>
+    <h3 class="annh">Pourquoi ? <small>(facultatif)</small></h3>
+    <div class="gfilters wrapchips" role="group" aria-label="Raison de l'annulation">${RAISONS.map(x=>`<button class="chip${c.raison===x?" on":""}" type="button" data-araison="${esc(x)}" aria-pressed="${c.raison===x}">${esc(x)}</button>`).join("")}</div>
+    <input type="text" class="anninput" maxlength="60" data-atxt="1" value="${esc(c.texte)}" placeholder="Un mot de plus (facultatif)" aria-label="Précision sur l'annulation" autocomplete="off">
+    ${courses?`<p class="note anncourses">Les ingrédients de ce repas seront retirés de la liste de courses.</p>`:""}`;
+  $("sfoot").innerHTML=`<button class="btn big" type="button" data-ano="1">Garder le repas</button><button class="btn primary big" type="button" data-aok="1">Annuler ce repas</button>`; }
+document.addEventListener("input",e=>{ const i=e.target; if(!i||!i.dataset||i.dataset.atxt==null||!sheetCtx||sheetCtx.type!=="annuler") return; sheetCtx.texte=i.value.slice(0,60); });
+// Écrit l'annulation (entry) ou son retrait (entry=null) dans la fiche de la semaine : seul ce champ (et le journal) change.
+let annulationEnCours=false;
+async function changerAnnulation(iso,d,entry){
+  if(CAN_WRITE===false){ toast("Cet appareil est en lecture seule"); return false; }
+  const nomJ=JOURS[d].toLowerCase();
+  if(iso===curIso()){   // semaine affichée : chemin habituel (enregistrement local, puis partage + journal par shareSync)
+    const a={...(state.annules||{})}; if(entry) a[d]=entry; else delete a[d];
+    state.annules=a; save(); render(); if(modalCtx) renderModal(); return true; }
+  // une autre semaine (ex. semaine qui se termine, vue du vendredi au dimanche) : on repart de la fiche partagée, comme pour « Valider »
+  if(annulationEnCours) return false;
+  const quand=new Date().toISOString(), texte=entry?`a annulé le repas du ${nomJ}${entry.raison?` (${entry.raison})`:""}`:`a rétabli le repas du ${nomJ}`;
+  const lo=state.weeks[iso]||null, sv=(DB&&typeof SEMAINES==="object"&&SEMAINES[iso])||null;
+  const base=sv?JSON.parse(JSON.stringify(sv)):lo?{menu:lo.menu,cuisiniers:lo.cooks,absents:lo.absents||{},invites:lo.invites||[0,0,0,0,0,0,0],exterieur:lo.exterieur,coches:lo.checked||{},ajouts:lo.extras||[],quantites:lo.quantites||{},lieux:lo.lieux||{},tickets:lo.tickets||[],approbations:lo.approbations||{},statut:lo.statut,journal:lo.journal||[]}:null;
+  if(!base){ toast("Cette semaine n'est pas enregistrée : impossible d'annuler"); return false; }
+  const a=cleanAnnules(base.annules||(lo&&lo.annules)); if(entry) a[d]=entry; else delete a[d];
+  const journal=[{par:ME,quand,texte},...(Array.isArray(base.journal)?base.journal:[])].slice(0,15);
+  if(DB){ annulationEnCours=true;
+    try{ const body={...base,annules:a,journal,maj:quand}; await DB.doc("semaines/"+iso).set(body); SEMAINES[iso]=body; }
+    catch(e){ annulationEnCours=false; toast("L'annulation n'a pas pu être enregistrée : réessayez"); return false; }
+    annulationEnCours=false; }
+  if(lo){ lo.annules=a; lo.journal=journal; }
+  saveLocal(); renderMenuPage(); if(modalCtx) renderModal(); return true; }
+async function annulerRepas(iso,d,entry){ const ok=await changerAnnulation(iso,d,entry);
+  if(ok) toast(`Repas du ${JOURS[d].toLowerCase()} annulé`,()=>{ changerAnnulation(iso,d,null).then(r=>{ if(r) toast("Repas rétabli"); }); },"Rétablir"); }
+async function retablirRepas(iso,d){ const ok=await changerAnnulation(iso,d,null); if(ok) toast(`Repas du ${JOURS[d].toLowerCase()} rétabli`); }
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-annuler]"); if(a){ const d=+a.dataset.annuler, iso=a.dataset.iso||curIso(); ouvrirAnnuler(iso,d,a.dataset.plat||(iso===curIso()?state.week[d]:null)); return; }
+  const r=e.target.closest("[data-retablir]"); if(r){ retablirRepas(r.dataset.iso||curIso(),+r.dataset.retablir); } });

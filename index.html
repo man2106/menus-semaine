@@ -875,6 +875,23 @@ body.verrou [data-del], body.verrou #autoassign, body.verrou #clearassign, body.
 .jstat.prevu{background:var(--accent-soft);color:var(--accent)}
 .day.passe .dcard{opacity:.6}
 .day.passe .dthumb{filter:grayscale(.7)}
+/* Repas annulés : plat barré et grisé, étiquette « Annulé », bouton pour rétablir */
+.jstat.annule{background:var(--warm-soft);color:var(--warm)}
+.day.annule .dcard{opacity:1;background:var(--bg);border-style:dashed}
+.day.annule .dthumb{filter:grayscale(1);opacity:.55}
+.day.annule .dish,.apdish.annule,.cbox.annule .cvide b{text-decoration:line-through;color:var(--muted)}
+.dmannule{color:var(--warm);font-weight:600}
+.dquick{display:flex;justify-content:flex-end;padding:4px 2px 0}
+.dquick .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 16px;font-size:14px;max-width:100%;text-align:center}
+.mannule{display:grid;gap:6px;background:var(--warm-soft);border:1px dashed var(--warm);border-radius:12px;padding:12px;margin-bottom:8px}
+.mannule b{color:var(--warm)}.mannule span{font-size:14px}.mannule small{color:var(--muted);font-size:13px}
+.mannule .btn{min-height:44px;justify-self:start;max-width:100%}
+.mcancel{min-height:44px}
+.cbox.annule{background:var(--bg);border-style:dashed}
+.annplat{margin:0;font-family:var(--display);font-size:18px}
+.annh{margin:4px 0 0;font-size:15px}.annh small{color:var(--muted);font-weight:400}
+.anninput{width:100%;box-sizing:border-box;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
+.anncourses{color:var(--accent);font-weight:600}
 .appver{margin:2px 0 0;font-size:12px;color:var(--muted)}
 /* Nouveautés */
 .nouveautes .nvh{font-size:14px;margin:10px 0 4px;color:var(--accent)}
@@ -1108,7 +1125,7 @@ li.aprow{grid-template-columns:72px minmax(0,1fr) auto}
       <div>
         <h1>Menus de la semaine</h1>
         <p class="sub">Repas du soir · moins de 30 minutes · petit budget</p>
-        <p class="appver" data-appver="79" data-appdate="07/12/2026 à 14:32">Version 79 · mise à jour le 07/12/2026 à 14:32</p>
+        <p class="appver" data-appver="80" data-appdate="08/12/2026 à 15:24">Version 80 · mise à jour le 08/12/2026 à 15:24</p>
       </div>
       <div class="comptehaut" id="comptehaut" hidden></div>
     </div>
@@ -1379,10 +1396,10 @@ li.aprow{grid-template-columns:72px minmax(0,1fr) auto}
   <div class="sfoot" id="sfoot"></div>
 </div>
 
-<script src="vendor/supabase-js-2.45.4.js?v=79"></script>
-<script src="js/partage.js?v=79"></script>
+<script src="vendor/supabase-js-2.45.4.js?v=80"></script>
+<script src="js/partage.js?v=80"></script>
 <!-- Les scripts de data-scripts sont chargés dans cet ordre par js/demarrage.js, une fois donnees/recettes-base.json arrivé (jsPDF n'est chargé qu'à l'export PDF) -->
-<script src="js/demarrage.js?v=79" defer data-scripts="js/donnees.js js/menus.js js/courses.js js/promos.js js/vues.js js/accueil.js js/fenetres.js js/pdf.js js/famille.js js/photoplat.js js/frigo.js js/equilibre.js js/app.js"></script>
+<script src="js/demarrage.js?v=80" defer data-scripts="js/donnees.js js/menus.js js/courses.js js/promos.js js/vues.js js/accueil.js js/fenetres.js js/pdf.js js/famille.js js/photoplat.js js/frigo.js js/equilibre.js js/app.js"></script>
 
 </body>
 </html>

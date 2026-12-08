@@ -98,7 +98,7 @@ chargerDonnees();
 const VISITE=[
  {sel:null,t:"Bienvenue !",p:"Voici une visite rapide de l'application des menus de la famille. Elle dure une minute. Vous pourrez la revoir dans Plus, Réglages, rubrique Aide."},
  {sel:"#mshead",t:"Cette semaine",p:"L'onglet Menu ne montre que deux choses : les repas de la semaine en cours, avec le soir même en évidence, puis la proposition de la semaine prochaine. Les jours passés sont repliés."},
- {sel:"#days .day",t:"Les repas",p:"Touchez un jour pour voir la recette, les courses du plat, changer de plat, choisir qui cuisine ou noter une absence. Les étiquettes Éco, Moyen et Plaisir indiquent le budget."},
+ {sel:"#days .day",t:"Les repas",p:"Touchez un jour pour voir la recette, les courses du plat, changer de plat, choisir qui cuisine ou noter une absence. Les étiquettes Éco, Moyen et Plaisir indiquent le budget. Un imprévu ? « Annuler ce repas » marche aussi pour un jour passé : le repas est barré, et toute la famille peut le rétablir."},
  {sel:"#weekfold summary",t:"Valider et prévenir la famille",p:"Ouvrez cette ligne pour envoyer le menu par WhatsApp ou SMS, voir qui a validé, fixer la date limite et relire les dernières modifications."},
  {sel:"#msec-suivante .mshead",t:"La semaine prochaine",p:"Les 7 soirs proposés en liste, et combien de personnes ont validé. « Valider » donne votre accord ; « Voir et modifier » ouvre la semaine pour changer les plats, avec une flèche pour revenir à cette semaine."},
  {sel:"#tab-courses",t:"Les courses",p:"La liste se fait toute seule, groupée par magasin et par rayon, en deux passages par semaine. Le mode magasin permet de cocher en avançant dans les rayons."},

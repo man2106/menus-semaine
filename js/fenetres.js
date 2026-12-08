@@ -50,7 +50,7 @@ function subscribeRecettes(){ if(!DB) return; if(unsubRec) unsubRec();
       else { const r=registerRecipe(x); if(r){ state.perso=[...state.perso.filter(p=>p.id!==r.id),r]; changed=true; } } });
     if(changed){ saveLocal();
       if(pendingWeek&&pendingWeek.iso===curIso()&&menuOk(pendingWeek.d.menu)){ const d=pendingWeek.d; pendingWeek=null;
-        applyWeekData({menu:d.menu,cooks:d.cuisiniers,checked:d.coches,statut:d.statut,journal:d.journal,absents:d.absents,invites:d.invites,approbations:d.approbations,exterieur:d.exterieur,extras:d.ajouts,quantites:d.quantites,lieux:d.lieux,tickets:d.tickets}); lastShared=JSON.stringify(sharedPayload()); }
+        applyWeekData({menu:d.menu,cooks:d.cuisiniers,checked:d.coches,statut:d.statut,journal:d.journal,absents:d.absents,invites:d.invites,approbations:d.approbations,exterieur:d.exterieur,extras:d.ajouts,quantites:d.quantites,lieux:d.lieux,tickets:d.tickets,annules:d.annules}); lastShared=JSON.stringify(sharedPayload()); }
       render(); if(modalCtx&&BYID[modalCtx.id]) renderModal(); }
   },()=>{}); }
 async function deleteRecipeShared(id){ if(!DB||CAN_WRITE===false) return; try{ await DB.collection("recettes").doc(id).delete(); }catch(e){} }
@@ -61,7 +61,7 @@ function openSheet(ctx){ sheetCtx=ctx; $("sheet").hidden=false; document.body.st
 function closeSheet(){ const c=sheetCtx; if(c&&c.type==="wizard"&&!state.onboarded){ state.onboarded=true; saveLocal(); }
   sheetCtx=null; $("sheet").hidden=true; if(!modalCtx) document.body.style.overflow=""; keepAwake(false); if(c&&c.after) c.after(); }
 function renderSheet(){ const c=sheetCtx; if(!c) return; $("sheet").dataset.type=c.type;
-  ({gallery:renderGallery,shop:renderShop,cook:renderCook,wizard:renderWizard,recipe:renderRecipeForm,gouts:renderGouts,export:renderExport,retour:renderRetourSheet,bilan:renderBilan,historique:renderHistorique})[c.type](); }
+  ({gallery:renderGallery,shop:renderShop,cook:renderCook,wizard:renderWizard,recipe:renderRecipeForm,gouts:renderGouts,export:renderExport,retour:renderRetourSheet,bilan:renderBilan,historique:renderHistorique,annuler:renderAnnuler})[c.type](); }
 async function keepAwake(on){ try{ if(on&&navigator.wakeLock&&!wakeLock){ wakeLock=await navigator.wakeLock.request("screen"); wakeLock.addEventListener&&wakeLock.addEventListener("release",()=>{wakeLock=null;}); }
   else if(!on&&wakeLock){ const w=wakeLock; wakeLock=null; await w.release(); } }catch(e){ wakeLock=null; } }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&sheetCtx&&sheetCtx.wake&&!wakeLock) keepAwake(true); });
@@ -317,6 +317,11 @@ async function saveRecipe(){ readRecipeForm(); const c=sheetCtx, dr=c.draft; if(
 $("sheet").addEventListener("click",async e=>{ const c=sheetCtx; if(!c) return; const T=e.target.closest("button,a,[data-gf]")||e.target; const D=T.dataset||{};
   if(D.sclose){ closeSheet(); return; }
   if(c.type==="export"){ handleExportClick(D,T); return; }
+  if(c.type==="annuler"){
+    if(D.araison!==undefined){ c.raison=c.raison===D.araison?"":D.araison; $("sbody").querySelectorAll("[data-araison]").forEach(b=>{ const on=b.dataset.araison===c.raison; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); }); return; }
+    if(D.ano){ closeSheet(); return; }
+    if(D.aok){ const iso=c.iso, d=c.d, entry={raison:c.raison||"",texte:propre(c.texte,60),par:moiNom(),quand:new Date().toISOString()}; closeSheet(); annulerRepas(iso,d,entry); return; }
+    return; }
   if(c.type==="gallery"){ if(D.gf){ c.filter=D.gf; renderGallery(); return; } if(D.gc){ c.cuis=D.gc==="tous"?null:D.gc; renderGallery(); return; }
     if(D.pickrec){ const d=c.d; closeSheet(); if(d===null){ openMeal(D.pickrec,null); return; } if(state.week[d]!==D.pickrec) replaceDay(d,D.pickrec); if(modalCtx&&modalCtx.d===d){ modalCtx.id=state.week[d]; renderModal(); } return; }
     if(D.newrec){ nouvelleRecette({forDay:c.d}); return; } }

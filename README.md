@@ -12,3 +12,4 @@ Site : https://man2106.github.io/menus-semaine/
 - `js/partage.js` : connexion à la base partagée (Supabase) avec le code d'invitation de la famille
 - `supabase/schema.sql` : structure de la base et règles d'accès (sans les codes)
 - `supabase/votes-verrouilles.sql` : à exécuter à la main dans Supabase (SQL Editor) : rubriques `avis` et `envies`, un vote par personne et par plat, et verrou (un vote enregistré ne se modifie plus, sauf par le propriétaire)
+- Repas annulés : un repas peut être annulé (jour passé, ce soir ou à venir, même dans une semaine validée) avec une raison facultative ; la fiche de la semaine (`semaines/<lundi>`) garde `annules` = `{"<jour 0-6>": {raison, texte, par, quand}}` et le plat reste pour pouvoir rétablir. Aucun script SQL n'est nécessaire.

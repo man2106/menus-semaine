@@ -97,7 +97,7 @@ function menuRows(){ return state.week.map((id,d)=>{ const r=BYID[id], abs=state
 function menuText(){
   const {ok,wait}=approvalStats();
   let t=`Menus du soir · semaine du ${weekLabel()}\nStatut : ${state.statut==="valide"?"menu validé":"proposition à discuter"}${limiteTxt()?` · réponse attendue avant ${limiteTxt()}`:""}\n\n`;
-  menuRows().forEach(x=>{ if(x.out){ t+=`${JOURS[x.d]} ${fmtShort(x.date)} : repas à l'extérieur\n`; return; } if(!x.r){ t+=`${JOURS[x.d]} ${fmtShort(x.date)} : à décider\n`; return; } t+=`${JOURS[x.d]} ${fmtShort(x.date)} : ${x.r.nom}${x.r.acc?" (avec "+x.r.acc.toLowerCase()+")":""}\n   ${x.r.t} min · ${x.hc} couvert${x.hc>1?"s":""}${x.abs.length?" · absents : "+x.abs.join(", "):""}${x.inv?" · invités : "+x.inv:""} · cuisine : ${x.cook||"à définir"}\n`; });
+  menuRows().forEach(x=>{ if(annule(x.d)&&x.r){ const an=state.annules[x.d]; t+=`${JOURS[x.d]} ${fmtShort(x.date)} : ${x.r.nom} (repas annulé${an.raison?" : "+an.raison:""})\n`; return; } if(x.out){ t+=`${JOURS[x.d]} ${fmtShort(x.date)} : repas à l'extérieur\n`; return; } if(!x.r){ t+=`${JOURS[x.d]} ${fmtShort(x.date)} : à décider\n`; return; } t+=`${JOURS[x.d]} ${fmtShort(x.date)} : ${x.r.nom}${x.r.acc?" (avec "+x.r.acc.toLowerCase()+")":""}\n   ${x.r.t} min · ${x.hc} couvert${x.hc>1?"s":""}${x.abs.length?" · absents : "+x.abs.join(", "):""}${x.inv?" · invités : "+x.inv:""} · cuisine : ${x.cook||"à définir"}\n`; });
   t+=`\n${totalCouverts()} couverts dans la semaine · budget estimé ${eur(weekCost(state.gamme))}\n`;
   if(state.family.length) t+=`\nOnt validé : ${ok.length?ok.join(", "):"personne pour l'instant"}\nEn attente : ${wait.length?wait.join(", "):"personne"}\n`;
   if(sheetCtx&&sheetCtx.withRecipes) menuRows().filter(x=>!x.out&&x.r).forEach(x=>{ t+=`\n--- ${x.r.nom} (${JOURS[x.d]}, ${x.hc} pers.) ---\nIngrédients : ${x.r.ing.map(([n,q,u])=>n+" "+fmt(scale(q,x.d),u)).join(", ")}\n${getSteps(x.r.id).map((s,i)=>(i+1)+". "+s).join("\n")}\n`; });
@@ -131,6 +131,8 @@ async function buildMenuPdf(){
     let y=Y+9;
     if(x.out){ doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(...MUT); doc.text(T("Repas à l'extérieur"),X+bw/2,Y+bh/2,{align:"center"});
       doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(T("Pas de cuisine ni de courses"),X+bw/2,Y+bh/2+6,{align:"center"}); return; }
+    if(annule(x.d)&&x.r){ const an=state.annules[x.d]; doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(...MUT); doc.text(T("Repas annulé"),X+bw/2,Y+bh/2,{align:"center"});
+      doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.text(T(x.r.nom+(an.raison?" · "+an.raison:"")).slice(0,60),X+bw/2,Y+bh/2+6,{align:"center"}); return; }
     if(!x.r){ doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(...WARM); doc.text(T("À décider"),X+bw/2,Y+bh/2,{align:"center"});
       doc.setFont("helvetica","normal"); doc.setFontSize(9); doc.setTextColor(...MUT); doc.text(T("Aucun plat prévu"),X+bw/2,Y+bh/2+6,{align:"center"}); return; }
     const ph=photos[i], ih=26;

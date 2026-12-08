@@ -32,7 +32,7 @@ document.addEventListener("click",e=>{
 });
 // Bandeau « À suivre » : prochain repas et prochaine course
 function renderNext(){
-  let d=state.week.findIndex((id,i)=>dayOffset(i)>=TODAY&&!isOut(i)&&BYID[id]); if(d<0) d=homeDays().find(i=>BYID[state.week[i]])??-1;
+  let d=state.week.findIndex((id,i)=>dayOffset(i)>=TODAY&&!isOut(i)&&!annule(i)&&BYID[id]); if(d<0) d=homeDays().find(i=>BYID[state.week[i]])??-1;
   const r=d<0?null:BYID[state.week[d]], isToday=d>=0&&dayOffset(d).getTime()===TODAY.getTime();
   const trips=coursesTrips();
   let t=0;
@@ -54,6 +54,9 @@ function mealItems(id,d){
 }
 function renderModal(){
   if(!modalCtx) return; if(!BYID[modalCtx.id]){ closeMeal(); return; } const {id,d}=modalCtx, r=BYID[id], items=mealItems(id,d), total=items.reduce((s,i)=>s+i.cost,0);
+  const aiso = d===null ? (modalCtx.ext&&modalCtx.ext.iso) : curIso(), ajour = d===null ? (modalCtx.ext&&modalCtx.ext.jour) : d, an = aiso&&ajour!=null ? annulesDe(aiso)[ajour] : null;
+  const annBloc = an ? `<div class="mannule"><b>Repas annulé${an.raison?" · "+esc(an.raison):""}</b>${an.texte?`<span>${esc(an.texte)}</span>`:""}<small>${an.par?"Annulé par "+esc(an.par):"Annulé"}${an.quand?" le "+esc(new Date(an.quand).toLocaleDateString("fr-BE",{day:"2-digit",month:"2-digit"})):""}. Le plat est gardé : vous pouvez rétablir le repas.</small><button class="btn primary edit-ctl" type="button" data-retablir="${ajour}" data-iso="${aiso}">Rétablir le repas</button></div>` : "";
+  const annBtn = !an&&aiso&&ajour!=null ? `<button class="btn edit-ctl mcancel" type="button" data-annuler="${ajour}" data-iso="${aiso}" data-plat="${esc(id)}">Annuler ce repas</button>` : "";
   $("meyebrow").textContent = d===null ? "Recette" : `${JOURS[d]} ${fmtShort(dayOffset(d))}${state.cooks[d]?" · cuisiné par "+state.cooks[d]:""}`;
   $("mtitle").textContent = r.nom;
   $("mmeta").innerHTML = `<span class="pill">${r.t} min</span><span class="pill cost">≈ ${eur(total)} · ${eur(total/Math.max(1,headcount(d)))} / pers.</span><span>${headcount(d)} à table · avec ${r.acc.toLowerCase()}</span>`;
@@ -69,9 +72,10 @@ function renderModal(){
     return head+`<div class="list">${rows}</div>`}).join("");
   const steps = getSteps(id).map(s=>`<li><span>${esc(s)}</span></li>`).join("");
   const w=dislikesFor(r,d), pp=photoPage(id);
-  const ctrl = d===null ? `<div class="mctrl"><button class="btn primary" data-cookmode="1">Cuisiner pas à pas</button>${r.perso?`<button class="btn edit-only" data-editrec="${id}">Modifier</button><button class="btn edit-only owner-only" data-delrec="${id}">${delArm===id?"Confirmer la suppression":"Supprimer"}</button>`:""}</div>`
+  const ctrl = d===null ? (an?annBloc:"")+`<div class="mctrl"><button class="btn primary" data-cookmode="1">Cuisiner pas à pas</button>${r.perso?`<button class="btn edit-only" data-editrec="${id}">Modifier</button><button class="btn edit-only owner-only" data-delrec="${id}">${delArm===id?"Confirmer la suppression":"Supprimer"}</button>`:""}${annBtn}</div>`
+    : an ? annBloc+`<div class="mctrl"><button class="btn" data-cookmode="1">Cuisiner pas à pas</button></div>`
     : isOut(d) ? `<div class="mout"><b>Ce soir, repas à l'extérieur.</b><span>Ce plat n'est ni compté dans les courses ni dans le budget. Il reste proposé si vos plans changent.</span><button class="btn primary edit-only" data-outtoggle="${d}">Finalement, on mange à la maison</button></div>`
-    : `<div class="mctrl"><button class="btn primary" data-cookmode="1">Cuisiner pas à pas</button><button class="btn edit-only" data-gallery="${d}">Changer de plat</button><button class="btn edit-only" data-swap="${d}">Autre idée</button><button class="btn edit-only" data-outtoggle="${d}">Manger à l'extérieur ce soir</button><button class="btn edit-only" data-unset="${d}">Retirer le plat (à décider)</button></div>
+    : `<div class="mctrl"><button class="btn primary" data-cookmode="1">Cuisiner pas à pas</button><button class="btn edit-only" data-gallery="${d}">Changer de plat</button><button class="btn edit-only" data-swap="${d}">Autre idée</button><button class="btn edit-only" data-outtoggle="${d}">Manger à l'extérieur ce soir</button><button class="btn edit-only" data-unset="${d}">Retirer le plat (à décider)</button>${annBtn}</div>
        <div class="mcook edit-only"><span>Aux fourneaux</span>${cookSelect(d)}</div>`;
   const avis = state.family.length ? `<section id="avis"><h3><span>L'avis de la famille</span><span class="mtotal">${avisSummary(r)}</span></h3>
       <div class="avislist">${state.family.map((n,i)=>`<div class="avisrow">${htmlAvisBoutons(id,n,"data-avis",i)}</div>`).join("")}</div>
@@ -79,7 +83,7 @@ function renderModal(){
   $("mbody").innerHTML = `<figure class="mphoto"><img src="${photoSrc(id)}" alt="${esc(r.nom)}" data-cache-parent="1" decoding="async">${PHOTOS_PERSO[id]?`<figcaption>Photo de la famille</figcaption>`:pp?`<figcaption>Photo d'illustration : <a href="${pp}" target="_blank" rel="noopener">Wikimedia Commons</a> (auteur et licence libre sur la page du fichier)</figcaption>`:(r.perso?`<figcaption>Recette de la famille</figcaption>`:"")}</figure>${typeof ppSousFigure==="function"?ppSousFigure(id):""}
     ${w.length?`<div class="mwarn">${esc(w.join(", "))} n'aime${w.length>1?"nt":""} pas ce plat${d!==null?" et sera là ce soir":""}.</div>`:""}
     ${ctrl}
-    <section><h3><span>Courses pour ce repas</span><span class="mtotal">${items.length} ingrédients</span></h3>${lists}
+    <section><h3><span>Courses pour ce repas</span><span class="mtotal">${items.length} ingrédients</span></h3>${d!==null&&horsCourses(d)?`<p class="note anncourses">Repas annulé : ces ingrédients sont retirés de la liste de courses.</p>`:""}${lists}
       ${d!==null?'<p class="note" style="margin-top:6px">Cocher ici coche aussi l\'article dans la liste de la course correspondante.</p>':""}
       <div class="actions" style="margin-top:8px"><button class="btn" id="mcopy">Copier ces ingrédients</button></div></section>
     <section><h3><span>Préparation</span><span class="mtotal">${r.t} min</span></h3>${steps?`<ol class="steps">${steps}</ol>`:`<p class="note">Pas encore d'étapes pour cette recette.</p>`}</section>
@@ -91,7 +95,7 @@ function renderModal(){
     ${d===null?"":`<div class="links"><button class="chip" data-gotrip="${items.find(i=>i.t!==null)?.t??0}">Voir la liste de la course</button><button class="chip" data-goto="courses" data-el="economies">Voir les promos</button></div>
     <div class="mnav"><button data-mday="${d-1}"${d===0?" disabled":""}><small>← Veille</small>${d>0?(BYID[state.week[d-1]]?esc(BYID[state.week[d-1]].nom):"À décider"):"—"}</button><button data-mday="${d+1}"${d===6?" disabled":""}><small>Lendemain →</small>${d<6?(BYID[state.week[d+1]]?esc(BYID[state.week[d+1]].nom):"À décider"):"—"}</button></div>`}`;
 }
-function openMeal(id,d){ if(!BYID[id]){ if(d!==null&&d!==undefined&&!document.body.classList.contains("readonly")) openSheet({type:"gallery",d}); return; } lastFocus=document.activeElement; modalCtx={id,d}; renderModal(); $("overlay").hidden=false; document.body.style.overflow="hidden"; $("mclose").focus(); }
+function openMeal(id,d,ext){ if(!BYID[id]){ if(d!==null&&d!==undefined&&!document.body.classList.contains("readonly")) openSheet({type:"gallery",d}); return; } lastFocus=document.activeElement; modalCtx={id,d,ext:ext||null}; renderModal(); $("overlay").hidden=false; document.body.style.overflow="hidden"; $("mclose").focus(); }
 function closeMeal(){ modalCtx=null; $("overlay").hidden=true; document.body.style.overflow=""; if(lastFocus&&lastFocus.focus) try{lastFocus.focus()}catch(e){} }
 $("mclose").onclick=closeMeal;
 function modalDay(nd){ if(!modalCtx||modalCtx.d===null||nd<0||nd>6) return; if(!BYID[state.week[nd]]){ closeMeal(); openMeal(null,nd); return; } modalCtx={id:state.week[nd],d:nd}; renderModal(); $("modal").scrollTop=0; }
@@ -152,7 +156,7 @@ function toast(msg,undo,label){const t=$("toast");t.textContent=msg;
   if(undo){const b=document.createElement("button");b.textContent=label||"Annuler";b.onclick=()=>{undo();t.hidden=true;};t.appendChild(b);}
   t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,undo?4500:2000);}
 // Remplacement d'un plat avec possibilité d'annuler
-function replaceDay(d,newId){ if(verrouille()){ toast("Menu figé : validé par toute la famille ou semaine commencée"); return; } const prev=state.week[d]; state.week[d]=newId; state.picking=null; save(); render();
+function replaceDay(d,newId){ if(annule(d)){ toast("Ce repas est annulé : rétablissez-le d'abord"); return; } if(verrouille()){ toast("Menu figé : validé par toute la famille ou semaine commencée"); return; } const prev=state.week[d]; state.week[d]=newId; state.picking=null; save(); render();
   toast(JOURS[d]+" : "+BYID[newId].nom,()=>{state.week[d]=prev; save(); render(); toast("Plat rétabli");}); }
 
 document.querySelector("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]"); if(b) setTab(b.dataset.tab);});
@@ -265,7 +269,7 @@ function goWeek(off){ if(off<0||off>3||off===state.weekOffset) return;
   const w=state.weeks[curIso()], sv=(typeof SEMAINES==="object"&&DB)?SEMAINES[curIso()]:null;
   if(w&&menuOk(w.menu)) applyWeekData(w);
   else if(sv&&menuOk(sv.menu)) applyWeekData(weekFromDoc(sv));   // semaine déjà préparée par un autre membre : on part de sa fiche, pas d'une nouvelle proposition
-  else { state.week=proposeMenu(); state.cooks=Array(7).fill(null); state.checked={}; state.statut="proposition"; state.journal=[]; state.absents={}; state.invites=[0,0,0,0,0,0,0]; state.approbations={}; state.limite=null; state.exterieur=null; state.extras=[]; state.qtEdit={}; state.lieux={}; state.tickets=[]; }
+  else { state.week=proposeMenu(); state.cooks=Array(7).fill(null); state.checked={}; state.statut="proposition"; state.journal=[]; state.absents={}; state.invites=[0,0,0,0,0,0,0]; state.approbations={}; state.limite=null; state.exterieur=null; state.extras=[]; state.qtEdit={}; state.lieux={}; state.tickets=[]; state.annules={}; }
   state.picking=null; applyValidation(); saveLocal(); subscribeWeek(); render();
   urlSemaine(); }
 
@@ -273,7 +277,7 @@ function goWeek(off){ if(off<0||off>3||off===state.weekOffset) return;
 // --- partage via la base de données de la page ---
 let DB=null, USER=null, ME=null, CAN_WRITE=null, unsubWeek=null, unsubFam=null, IS_OWNER=true, VALID={}, LIMITES={};
 let shareOpen=false, shareReady=false, lastShared=null, lastFamily=null, writing=false, dirty=false, syncState="local";
-const sharedPayload=()=>({menu:state.week,cuisiniers:state.cooks,coches:state.checked,absents:state.absents,invites:state.invites,approbations:state.approbations,exterieur:state.exterieur,ajouts:state.extras,quantites:state.qtEdit||{},lieux:state.lieux||{},tickets:state.tickets||[]});
+const sharedPayload=()=>({menu:state.week,cuisiniers:state.cooks,coches:state.checked,absents:state.absents,invites:state.invites,approbations:state.approbations,exterieur:state.exterieur,ajouts:state.extras,quantites:state.qtEdit||{},lieux:state.lieux||{},tickets:state.tickets||[],annules:state.annules||{}});
 function describeChange(prev,next){
   if(!prev) return "a proposé le menu de la semaine";
   const out=[];
@@ -283,6 +287,7 @@ function describeChange(prev,next){
     JOURS.forEach((j,d)=>{ if(a.includes(d)!==b.includes(d)) out.push(`${n} ${b.includes(d)?"absent(e)":"présent(e)"} ${j.toLowerCase()}`); }); });
   JOURS.forEach((j,d)=>{ const a=outList(prev.exterieur).includes(d), b=outList(next.exterieur).includes(d); if(a!==b) out.push(`${j} : ${b?"repas à l'extérieur":"on mange à la maison"}`); });
   state.family.forEach(n=>{ const a=(prev.approbations||{})[n], b=(next.approbations||{})[n]; if(!a&&b) out.push(`${n} a validé le menu`); if(a&&!b) out.push(`${n} a retiré sa validation`); });
+  JOURS.forEach((j,d)=>{ const a=(prev.annules||{})[d], b=(next.annules||{})[d]; if(!a&&b) out.push(`a annulé le repas du ${j.toLowerCase()}${b.raison?` (${b.raison})`:""}`); if(a&&!b) out.push(`a rétabli le repas du ${j.toLowerCase()}`); });
   (next.invites||[]).forEach((v,d)=>{ const o=(prev.invites||[])[d]||0; if(o!==v) out.push(`${JOURS[d]} : ${v} invité${v>1?"s":""}`); });
   const pa=new Set((prev.ajouts||[]).map(x=>x.id)), na=(next.ajouts||[]).filter(x=>!pa.has(x.id));
   if(na.length) out.push(`a ajouté ${na.map(x=>x.n.toLowerCase()).join(", ")} aux courses`);
@@ -314,7 +319,7 @@ function subscribeWeek(){
       const d=snap.data();
       if(Array.isArray(d.menu)&&d.menu.length===7&&d.menu.some(id=>id!==null&&!BYID[id])) pendingWeek={iso,d};
       if(!snap.metadata.hasPendingWrites && menuOk(d.menu)){
-        applyWeekData({menu:d.menu,cooks:d.cuisiniers,checked:d.coches,statut:d.statut,journal:d.journal,absents:d.absents,invites:d.invites,approbations:d.approbations,exterieur:d.exterieur,extras:d.ajouts,quantites:d.quantites,lieux:d.lieux,tickets:d.tickets});
+        applyWeekData({menu:d.menu,cooks:d.cuisiniers,checked:d.coches,statut:d.statut,journal:d.journal,absents:d.absents,invites:d.invites,approbations:d.approbations,exterieur:d.exterieur,extras:d.ajouts,quantites:d.quantites,lieux:d.lieux,tickets:d.tickets,annules:d.annules});
         lastShared=JSON.stringify(sharedPayload()); saveLocal(); render(); if(modalCtx) renderModal();
       }
     }
@@ -446,7 +451,8 @@ $("weekbar").addEventListener("click",e=>{
     if(DB){ VALID={...VALID,[curIso()]:state.statut}; DB.doc("validations/menus").set({semaines:VALID,limites:LIMITES}).catch(()=>toast("La validation n'a pas pu être enregistrée"));
       state.journal=[{par:ME,quand:new Date().toISOString(),texte:state.statut==="valide"?"a validé le menu":"a rouvert le menu aux modifications"},...state.journal].slice(0,15); if(shareReady) queueWrite(); }
     saveLocal(); render(); toast(state.statut==="valide"?"Menu validé":"Menu rouvert"); return; }
-  if(e.target.id==="propose"){ const prev=[...state.week]; state.week=proposeMenu(); state.statut="proposition"; save(); render();
+  if(e.target.id==="propose"){ const prev=[...state.week]; state.week=proposeMenu(); Object.keys(state.annules||{}).forEach(k=>{ state.week[+k]=prev[+k]; }); // un repas annulé garde son plat
+     state.statut="proposition"; save(); render();
     toast("Nouvelle proposition"+(typeof eqResume==="function"?" · "+eqResume(state.week,state.exterieur):""),()=>{state.week=prev; save(); render(); toast("Proposition précédente rétablie");}); return; }
 });
 // ---- Calendrier de présence ----
