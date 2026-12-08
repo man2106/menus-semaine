@@ -7,7 +7,7 @@ function tripDate(t){ return dayOffset(t===0 ? trip1Day() : state.trip2); }
 function coursesTrips(){
   const trips=[new Map()];
   const dejaLa=new Map();
-  state.week.forEach((id,d)=>headcount(d)&&BYID[id]&&BYID[id].ing.forEach(([n,q,u,ray])=>{
+  state.week.forEach((id,d)=>headcount(d)&&!horsCourses(d)&&BYID[id]&&BYID[id].ing.forEach(([n,q,u,ray])=>{
     if(PLACARD[n]){ const o=dejaLa.get(n)||{n,pour:new Set()}; o.pour.add(JOURS[d]); dejaLa.set(n,o); return; }
     const t=STOCKABLE.includes(ray)?0:tripOf(d), k=n+"|"+u, m=trips[t];
     if(!m.has(k)) m.set(k,{k,ck:t+"|"+k,n,u,ray,q:0,pour:new Set(),jd:new Set(),plats:new Set(),freeze:false});
@@ -123,7 +123,7 @@ function promoFactor(n){ const ps=promosFor(n).filter(p=>p.avant); return ps.len
 function itemCost(n,u,q,ray,g){ const p=PRIX[n]; if(!p) return 0; const gm=GAMMES[g||state.gamme].m[ray]||1;
   const qty = u==="g"? q/1000 : u==="cl"? q/100 : q; return p[0]*qty*gm*promoFactor(n); }
 function recipeCost(r,g,d){ return r.ing.reduce((s,[n,q,u,ray])=>s+itemCost(n,u,scale(q,d),ray,g),0) + (r.prix? r.prix*headcount(d)/5*GAMMES[g||state.gamme].m.epi : 0); }
-function weekCost(g){ return state.week.reduce((s,id,d)=>s+(BYID[id]?recipeCost(BYID[id],g,d):0),0); }
+function weekCost(g){ return state.week.reduce((s,id,d)=>s+(BYID[id]&&!horsCourses(d)?recipeCost(BYID[id],g,d):0),0); }
 function renderMix(){ const home=[0,1,2,3,4,5,6].filter(d=>!isOut(d)), q=mixFor(home.length), now={eco:0,moyen:0,plaisir:0}, P={}, F={};
   home.forEach(d=>{ const r=BYID[state.week[d]]; if(!r) return; now[budgetOf(r)]++; if(r.p) P[r.p]=(P[r.p]||0)+1; if(r.f) F[r.f]=(F[r.f]||0)+1; });
   const step=(k,v,max)=>`<span class="mixstep"><button class="sbtn edit-only" data-mix="${k}" data-dv="-1" ${v<=0?"disabled":""} aria-label="Un de moins">−</button><b>${v}</b><button class="sbtn edit-only" data-mix="${k}" data-dv="1" ${max<=0?"disabled":""} aria-label="Un de plus">+</button></span>`;

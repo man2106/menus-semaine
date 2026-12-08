@@ -41,11 +41,11 @@ function subscribeRetours(){ if(!DB) return; if(unsubRetours) unsubRetours();
 }
 // Repas déjà servis ces 14 derniers jours (le soir même à partir de 19 h)
 function repasPasses(jours=14){
-  const src={...state.weeks, ...SEMAINES}; src[curIso()]={...(src[curIso()]||{}),menu:state.week,cuisiniers:state.cooks,absents:state.absents,exterieur:state.exterieur};
+  const src={...state.weeks, ...SEMAINES}; src[curIso()]={...(src[curIso()]||{}),menu:state.week,cuisiniers:state.cooks,absents:state.absents,exterieur:state.exterieur,annules:state.annules};
   const now=new Date(), lim=new Date(TODAY); lim.setDate(lim.getDate()-jours); const out=[];
   Object.entries(src).forEach(([iso,w])=>{ if(!/^\d{4}-\d\d-\d\d$/.test(iso)||!w||!Array.isArray(w.menu)) return; const mon=isoDate(iso);
-    const ext=outList(cleanDays(w.exterieur)); const cooks=Array.isArray(w.cuisiniers)?w.cuisiniers:(Array.isArray(w.cooks)?w.cooks:[]);
-    w.menu.forEach((plat,d)=>{ if(!BYID[plat]||ext.includes(d)) return; const date=new Date(mon); date.setDate(mon.getDate()+d);
+    const ext=outList(cleanDays(w.exterieur)), ann=cleanAnnules(w.annules); const cooks=Array.isArray(w.cuisiniers)?w.cuisiniers:(Array.isArray(w.cooks)?w.cooks:[]);
+    w.menu.forEach((plat,d)=>{ if(!BYID[plat]||ext.includes(d)||ann[d]) return; const date=new Date(mon); date.setDate(mon.getDate()+d);
       if(date<lim) return; const soir=new Date(date); soir.setHours(19,0,0,0); if(soir>now) return;
       const abs=w.absents&&typeof w.absents==="object"?w.absents:{}; const pres=state.family.filter(n=>!(Array.isArray(abs[n])&&abs[n].includes(d)));
       out.push({iso,d,date,plat,pres,cuisinier:cooks[d]||null}); }); });
@@ -91,7 +91,7 @@ const moy = a => a.length? a.reduce((s,x)=>s+x,0)/a.length : null;
 const ecart = a => { if(a.length<2) return 0; const m=moy(a); return Math.sqrt(moy(a.map(x=>(x-m)**2))); };
 const n1 = v => v==null?"–":v.toLocaleString("fr-BE",{minimumFractionDigits:1,maximumFractionDigits:1});
 function analyse(){
-  const all=Object.values(RETOURS).filter(r=>r&&r.note&&BYID[r.plat]); const G=moy(all.map(r=>r.note))||3.5, K=2;
+  const all=Object.values(RETOURS).filter(r=>r&&r.note&&BYID[r.plat]&&!estAnnule(r.semaine,r.jour)); const G=moy(all.map(r=>r.note))||3.5, K=2;
   const parPlat={}; all.forEach(r=>{ (parPlat[r.plat]=parPlat[r.plat]||[]).push(r); });
   const plats=Object.entries(parPlat).map(([id,l])=>{ const notes=l.map(r=>r.note), n=notes.length, m=moy(notes);
     const servi=new Set(l.map(r=>r.semaine+"-"+r.jour)).size, ref=l.filter(r=>r.refaire), oui=ref.filter(r=>r.refaire==="oui").length, non=ref.filter(r=>r.refaire==="non").length;
@@ -115,7 +115,7 @@ function analyse(){
 }
 // ---- Hit-parade : chaque avis compte comme un vote ----
 function classement(avant){ const lim=avant?Date.now()-7*864e5:Infinity;
-  const all=Object.values(RETOURS).filter(r=>r&&r.note&&BYID[r.plat]&&(!avant||(r.quand&&new Date(r.quand).getTime()<lim)));
+  const all=Object.values(RETOURS).filter(r=>r&&r.note&&BYID[r.plat]&&!estAnnule(r.semaine,r.jour)&&(!avant||(r.quand&&new Date(r.quand).getTime()<lim)));
   if(!all.length) return []; const G=moy(all.map(r=>r.note)), K=2, by={};
   all.forEach(r=>{ (by[r.plat]=by[r.plat]||[]).push(r); });
   return Object.entries(by).map(([id,l])=>{ const m=moy(l.map(r=>r.note)), ref=l.filter(r=>r.refaire);

@@ -17,6 +17,15 @@ const estProprio = () => { try{ return IS_OWNER; }catch(e){ return true; } };
 const validePourTous = () => { try{ const f=state.family||[]; return f.length>0 && f.every(n=>{ const a=state.approbations&&state.approbations[n]; return !!a && a.menu===menuKey(); }); }catch(e){ return false; } };
 const verrouille = () => (state.statut==="valide" && MONDAY.getTime()<=TODAY.getTime()) || (validePourTous() && !estProprio());
 const etatJour = d => { const t=dayOffset(d).getTime(); return t<TODAY.getTime()?"passe":t===TODAY.getTime()?"today":"avenir"; };
+// ---- Repas annulés : annules = {"<jour 0-6>": {raison, texte, par, quand}}. Le plat reste dans le menu (on peut rétablir) ; seule la fiche de la semaine porte l'annulation. ----
+const RAISONS = ["Imprévu","Mangé dehors","Reporté","Autre"];
+function cleanAnnules(o){ const r={}; if(o&&typeof o==="object") Object.entries(o).forEach(([k,v])=>{ const d=+k; if(Number.isInteger(d)&&d>=0&&d<7&&v&&typeof v==="object") r[d]={raison:RAISONS.includes(v.raison)?v.raison:"",texte:propre(v.texte,60),par:propre(v.par,30),quand:typeof v.quand==="string"?v.quand.slice(0,40):""}; }); return r; }
+// annulations d'une semaine : celle qui est affichée (état vivant), sinon la fiche partagée ou la copie de cet appareil
+function annulesDe(iso){ if(iso===curIso()) return state.annules||{}; let w=null; try{ w=(DB&&typeof SEMAINES==="object"&&SEMAINES[iso])||state.weeks[iso]||null; }catch(e){ w=state.weeks[iso]||null; } return cleanAnnules(w&&w.annules); }
+const estAnnule = (iso,d) => !!annulesDe(iso)[d];
+const annule = d => !!(state.annules&&state.annules[d]);
+// Un repas annulé disparaît de la liste de courses seulement s'il est à venir (pas aujourd'hui, pas passé) et si la course n'est pas encore faite
+const horsCourses = d => annule(d) && etatJour(d)==="avenir" && tripDate(0).getTime()>=TODAY.getTime();
 const fmtD = d => d.toLocaleDateString("fr-BE",{weekday:"short",day:"2-digit",month:"2-digit"});
 const fmtShort = d => d.toLocaleDateString("fr-BE",{day:"2-digit",month:"2-digit"});
 const DAY = 86400000;
@@ -37,7 +46,7 @@ const JOURS = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"
 const DEFAUT = ["carbo","omelette","wraps","cantonais","croque","chili","quiche"];
 const KEY = "menus-semaine-v1";
 
-let state = {week:[...DEFAUT], persons:5, checked:{}, tab:"menu", picking:null, family:[], cooks:Array(7).fill(null), prices:{}, trip1:"sam", trip2:3, tripStore:[null,null], gamme:"eco", maxStores:1, seuil:2, weekOffset:0, weeks:{}, statut:"proposition", journal:[], approbations:{}, limite:null, exterieur:null, outDefault:[5], absents:{}, invites:[0,0,0,0,0,0,0], extras:[], emails:{}, perso:[], avis:{}, exclus:{}, storePref:null, onboarded:false};
+let state = {week:[...DEFAUT], persons:5, checked:{}, tab:"menu", picking:null, family:[], cooks:Array(7).fill(null), prices:{}, trip1:"sam", trip2:3, tripStore:[null,null], gamme:"eco", maxStores:1, seuil:2, weekOffset:0, weeks:{}, statut:"proposition", journal:[], approbations:{}, limite:null, exterieur:null, outDefault:[5], absents:{}, invites:[0,0,0,0,0,0,0], extras:[], annules:{}, emails:{}, perso:[], avis:{}, exclus:{}, storePref:null, onboarded:false};
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&Array.isArray(s.perso)) s.perso.forEach(registerRecipe); if(s&&menuOk(s.week)) state={...state,...s,picking:null};}catch(e){}
 if(!Array.isArray(state.family)) state.family=[];
 if(!state.prices||typeof state.prices!=="object") state.prices={};
@@ -88,13 +97,13 @@ if(!Array.isArray(state.invites)||state.invites.length!==7) state.invites=[0,0,0
 // semaine affichée au démarrage
 function setMonday(off){ MONDAY=new Date(BASE_MONDAY); MONDAY.setDate(BASE_MONDAY.getDate()+7*off); }
 setMonday(state.weekOffset);
-function stashWeek(){ state.weeks[curIso()]={lieux:{...(state.lieux||{})},menu:[...state.week],cooks:[...state.cooks],checked:{...state.checked},statut:state.statut,journal:state.journal.slice(0,15),approbations:JSON.parse(JSON.stringify(state.approbations)),limite:state.limite,exterieur:state.exterieur,absents:JSON.parse(JSON.stringify(state.absents)),invites:[...state.invites],extras:JSON.parse(JSON.stringify(state.extras||[])),quantites:{...(state.qtEdit||{})},tickets:JSON.parse(JSON.stringify(state.tickets||[]))};
+function stashWeek(){ state.weeks[curIso()]={lieux:{...(state.lieux||{})},menu:[...state.week],cooks:[...state.cooks],checked:{...state.checked},statut:state.statut,journal:state.journal.slice(0,15),approbations:JSON.parse(JSON.stringify(state.approbations)),limite:state.limite,exterieur:state.exterieur,absents:JSON.parse(JSON.stringify(state.absents)),invites:[...state.invites],extras:JSON.parse(JSON.stringify(state.extras||[])),quantites:{...(state.qtEdit||{})},tickets:JSON.parse(JSON.stringify(state.tickets||[])),annules:JSON.parse(JSON.stringify(state.annules||{}))};
   // ne garder que les semaines récentes
   const limit=new Date(BASE_MONDAY); limit.setDate(limit.getDate()-14); Object.keys(state.weeks).forEach(k=>{ if(isoDate(k)<limit) delete state.weeks[k]; }); }
 function applyValidation(){ if(DB){ state.statut = VALID[curIso()]==="valide" ? "valide" : "proposition"; state.limite = LIMITES[curIso()]||null; } }
 function applyWeekData(w){ state.week=[...w.menu]; state.cooks=(Array.isArray(w.cooks)&&w.cooks.length===7)?w.cooks.map(x=>propre(x,30)||null):Array(7).fill(null); state.checked={...(w.checked||{})}; state.statut=w.statut||"proposition"; state.journal=Array.isArray(w.journal)?w.journal:[];
   state.approbations=(w.approbations&&typeof w.approbations==="object")?JSON.parse(JSON.stringify(w.approbations)):{}; state.limite=typeof w.limite==="string"?w.limite:null; state.exterieur=cleanDays(w.exterieur);
-  state.absents=(w.absents&&typeof w.absents==="object")?JSON.parse(JSON.stringify(w.absents)):{}; if(window.__dbReady) applyValidation(); state.invites=(Array.isArray(w.invites)&&w.invites.length===7)?w.invites.map(x=>Math.max(0,Math.min(20,+x||0))):[0,0,0,0,0,0,0]; state.extras=cleanExtras(w.extras); state.qtEdit=cleanQt(w.quantites); state.lieux=cleanLieux(w.lieux); state.tickets=cleanTickets(w.tickets); }
+  state.absents=(w.absents&&typeof w.absents==="object")?JSON.parse(JSON.stringify(w.absents)):{}; if(window.__dbReady) applyValidation(); state.invites=(Array.isArray(w.invites)&&w.invites.length===7)?w.invites.map(x=>Math.max(0,Math.min(20,+x||0))):[0,0,0,0,0,0,0]; state.extras=cleanExtras(w.extras); state.qtEdit=cleanQt(w.quantites); state.lieux=cleanLieux(w.lieux); state.tickets=cleanTickets(w.tickets); state.annules=cleanAnnules(w.annules); }
 const LIEUX={super:"au supermarché",boucher:"chez le boucher",boulanger:"chez le boulanger",marche:"au marché",autre:"dans un autre magasin"};
 function cleanLieux(o){ const r={}; if(o&&typeof o==="object") Object.entries(o).slice(0,200).forEach(([k,v])=>{ if(typeof k==="string"&&k.length<=90&&LIEUX[v]) r[k]=v; }); return r; }
 function cleanQt(o){ const r={}; if(o&&typeof o==="object") Object.entries(o).slice(0,300).forEach(([k,v])=>{ if(typeof k==="string"&&k.length<=90&&typeof v==="string"&&v.trim()) r[k]=propre(v,20); }); return r; }
@@ -103,7 +112,7 @@ function cleanExtras(a){ return Array.isArray(a)? a.filter(x=>x&&typeof x.n==="s
 { const w=state.weeks[curIso()]; if(w&&menuOk(w.menu)) applyWeekData(w);
   else if(Object.keys(state.weeks||{}).length){
     // Aucune fiche pour cette semaine : les données enregistrées en vrac sont celles d'une autre semaine (changement de semaine) ; on repart d'une semaine neuve, sans reprendre le menu ni la validation de l'ancienne.
-    state.week=[...DEFAUT]; state.cooks=Array(7).fill(null); state.checked={}; state.statut="proposition"; state.journal=[]; state.approbations={}; state.limite=null; state.exterieur=null; state.absents={}; state.invites=[0,0,0,0,0,0,0]; state.extras=[]; state.qtEdit={}; state.lieux={}; state.tickets=[]; window.__semaineNeuve=true; } }
+    state.week=[...DEFAUT]; state.cooks=Array(7).fill(null); state.checked={}; state.statut="proposition"; state.journal=[]; state.approbations={}; state.limite=null; state.exterieur=null; state.absents={}; state.invites=[0,0,0,0,0,0,0]; state.extras=[]; state.qtEdit={}; state.lieux={}; state.tickets=[]; state.annules={}; window.__semaineNeuve=true; } }
 if(!Array.isArray(state.cooks)||state.cooks.length!==7) state.cooks=Array(7).fill(null);
 function save(){ saveLocal(); if(typeof shareSync==="function"){ shareSync(); familySync(); goutsSync(); } }
 function saveLocal(){ stashWeek(); try{localStorage.setItem(KEY,JSON.stringify({outDefault:state.outDefault,mix:state.mix,rayon:state.rayon,vueMenu:state.vueMenu,customStores:state.customStores,osmStores:state.osmStores,osmAt:state.osmAt,storeFix:state.storeFix,home:state.home,perso:state.perso,avis:state.avis,exclus:state.exclus,storeOrder:state.storeOrder,storeOff:state.storeOff,storeMode:state.storeMode,onboarded:state.onboarded,emails:state.emails,weekOffset:state.weekOffset,weeks:state.weeks,statut:state.statut,journal:state.journal,week:state.week,persons:state.persons,checked:state.checked,tab:state.tab,family:state.family,cooks:state.cooks,prices:state.prices,trip1:state.trip1,trip2:state.trip2,tripStore:state.tripStore,gamme:state.gamme,maxStores:state.maxStores,seuil:state.seuil}))}catch(e){}}
@@ -127,7 +136,7 @@ const outList = ex => Array.isArray(ex) ? ex : state.outDefault;
 function isOut(d){ return d!==undefined && d!==null && outList(state.exterieur).includes(d); }
 function toggleOut(d){ const cur=new Set(outList(state.exterieur)); cur.has(d)?cur.delete(d):cur.add(d); state.exterieur=[...cur].sort(); save(); render(); if(modalCtx) renderModal();
   toast(isOut(d)?`${JOURS[d]} : repas à l'extérieur, pas de courses`:`${JOURS[d]} : on mange à la maison`); }
-const homeDays = () => JOURS.map((_,d)=>d).filter(d=>!isOut(d));
+const homeDays = () => JOURS.map((_,d)=>d).filter(d=>!isOut(d)&&!annule(d));
 // ---- Ce qui manque pour valider : un plat et un cuisinier pour chaque soir où quelqu'un mange à la maison ----
 function manques(){ const l=[];
   homeDays().filter(d=>headcount(d)>0).forEach(d=>{ const j=JOURS[d].toLowerCase();
@@ -163,6 +172,8 @@ function renderCalendrier(){ const box=$("calendrier"), liste=$("days"); if(!box
   const cases=menuRows().map(x=>{ const today=x.date.getTime()===TODAY.getTime(), head=`<span class="chead"><span>${JOURS[x.d]}</span><small>${fmtShort(x.date)}</small></span>`;
     if(x.out) return `<div class="cbox dehors">${head}<span class="cvide"><b>Pas de repas à la maison</b><span>Soir à l'extérieur</span><button class="chip edit-only" data-acout="${x.d}" type="button">Prévoir un repas</button></span></div>`;
     if(!x.hc) return `<div class="cbox dehors">${head}<span class="cvide"><b>Personne à table</b><span>Tout le monde est absent</span></span></div>`;
+    const an=(state.annules||{})[x.d];
+    if(an&&x.r) return `<div class="cbox annule${today?" today":""}" data-copen="${x.d}" role="button" tabindex="0" aria-label="${JOURS[x.d]} : repas annulé">${head}<span class="cvide"><b>${esc(x.r.nom)}</b><span class="jstat annule">Annulé${an.raison?" · "+esc(an.raison):""}</span></span></div>`;
     if(!x.r) return `<div class="cbox manque">${head}<span class="cvide"><b>Aucun plat prévu</b><button class="chip on edit-only" data-cpick="${x.d}" type="button">Choisir un plat</button></span></div>`;
     const sansCuisinier=!x.cook;
     return `<div class="cbox${today?" today":""}${sansCuisinier?" manque":""}" data-copen="${x.d}" role="button" tabindex="0" aria-label="${JOURS[x.d]} : ${esc(x.r.nom)}">${head}
@@ -221,11 +232,11 @@ function headcount(d){
   return state.family.filter(n=>!(state.absents[n]||[]).includes(d)).length+inv;
 }
 const scale = (q,d) => q*headcount(d)/5;
-const totalCouverts = () => JOURS.reduce((s,_,d)=>s+headcount(d),0);
+const totalCouverts = () => JOURS.reduce((s,_,d)=>s+(horsCourses(d)?0:headcount(d)),0);
 
 function courses(){
   const map=new Map();
-  state.week.forEach((id,d)=>{ if(!headcount(d)) return; const r=BYID[id]; if(!r) return; r.ing.forEach(([n,q,u,ray])=>{
+  state.week.forEach((id,d)=>{ if(!headcount(d)||horsCourses(d)) return; const r=BYID[id]; if(!r) return; r.ing.forEach(([n,q,u,ray])=>{
     const k=n+"|"+u; if(!map.has(k)) map.set(k,{k,n,u,ray,q:0,pour:new Set()});
     const it=map.get(k); it.q+=scale(q,d); it.pour.add(JOURS[d]); }); });
   return [...map.values()].sort((a,b)=>ORDRE.indexOf(a.ray)-ORDRE.indexOf(b.ray)||a.n.localeCompare(b.n,"fr"));
@@ -258,19 +269,24 @@ function renderDays(){
         <span class="dinfo"><span class="dday">${JOURS[d]} ${fmtShort(dayOffset(d))}</span><b class="dish">Repas à l'extérieur</b><span class="dmeta">Pas de cuisine ni de courses ce soir</span></span>
         <span class="dchev" aria-hidden="true">›</span></button></article>`;
     const isToday=dayOffset(d).getTime()===TODAY.getTime(), pc=promoCount(r), hc=headcount(d), w=dislikesFor(r,d);
-    const et=etatJour(d), vtag=verrouille()?(et==="passe"?`<span class="jstat passe">Passé</span>`:et==="avenir"?`<span class="jstat prevu">Prévu</span>`:""):"";
-    return `<article class="day${isToday?" today":""}${et==="passe"?" passe":""}" id="day-${d}"${cachee(d)}>
+    const et=etatJour(d), an=(state.annules||{})[d];
+    const vtag=an?`<span class="jstat annule">Annulé</span>`:verrouille()?(et==="passe"?`<span class="jstat passe">Passé</span>`:et==="avenir"?`<span class="jstat prevu">Prévu</span>`:""):"";
+    const anTxt=an?`Annulé${an.raison?" · "+esc(an.raison):""}${an.texte?" : "+esc(an.texte):""}${an.par?" · par "+esc(an.par):""}`:"";
+    const rapide=an?`<div class="dquick"><button class="btn edit-ctl" type="button" data-retablir="${d}" aria-label="Rétablir le repas du ${JOURS[d].toLowerCase()}">Rétablir le repas</button></div>`
+      :et!=="avenir"?`<div class="dquick"><button class="btn edit-ctl" type="button" data-annuler="${d}" aria-label="Annuler le repas du ${JOURS[d].toLowerCase()}">Annuler ce repas</button></div>`:"";
+    return `<article class="day${isToday?" today":""}${et==="passe"?" passe":""}${an?" annule":""}" id="day-${d}"${cachee(d)}>
       <button class="dgrip" type="button" aria-label="Glisser pour échanger ce repas avec un autre soir" data-tip="Glisser pour échanger ce repas avec un autre soir">⠿</button>
       <button class="dcard" data-open="${d}" aria-label="${JOURS[d]} : ${esc(r.nom)}, ouvrir la fiche">
         <span class="dthumbbox"><img class="dthumb" src="${photoSrc(id)}" alt="" loading="lazy" data-cache-err="1" decoding="async"></span>
         <span class="dinfo">
           <span class="dday">${JOURS[d]} ${fmtShort(dayOffset(d))}${isToday?' <span class="tonight">Ce soir</span>':""}${vtag}</span>
           <b class="dish">${esc(r.nom)}</b>
-          <span class="dmeta"><span class="bdg b-${budgetOf(r)}">${BUDGETS[budgetOf(r)].court}</span> ${hc?`${r.t} min · ${hc} à table`:"Personne à table"}${state.cooks[d]?` · <span class="dcook">${esc(state.cooks[d])} cuisine</span>`:(hc?` · <span class="dnocook">pas de cuisinier</span>`:"")}${pc&&hc?` · <span class="promo">promo</span>`:""}</span>
-          ${w.length&&hc?`<span class="dwarn">${esc(w.join(", "))} n'aime${w.length>1?"nt":""} pas ce plat</span>`:""}
+          ${an?`<span class="dmeta dmannule">${anTxt}</span>`:`<span class="dmeta"><span class="bdg b-${budgetOf(r)}">${BUDGETS[budgetOf(r)].court}</span> ${hc?`${r.t} min · ${hc} à table`:"Personne à table"}${state.cooks[d]?` · <span class="dcook">${esc(state.cooks[d])} cuisine</span>`:(hc?` · <span class="dnocook">pas de cuisinier</span>`:"")}${pc&&hc?` · <span class="promo">promo</span>`:""}</span>`}
+          ${w.length&&hc&&!an?`<span class="dwarn">${esc(w.join(", "))} n'aime${w.length>1?"nt":""} pas ce plat</span>`:""}
         </span>
         <span class="dchev" aria-hidden="true">›</span>
       </button>
+      ${rapide}
     </article>`}).join("");
 }
 
@@ -293,10 +309,11 @@ document.addEventListener("pointermove", e=>{
   d.over=(cible&&cible.id!==d.el.id)?+cible.id.slice(4):null;
   if(d.over!=null) cible.classList.add("dover");
 }, {passive:false});
-function finDeplacement(annule){
+function finDeplacement(annule){ const annule_=x=>!!(state.annules&&state.annules[x]);
   const d=dragRepas; if(!d) return; dragRepas=null;
   d.el.style.transform=""; d.el.classList.remove("dragging");
   document.querySelectorAll(".day.dover").forEach(x=>x.classList.remove("dover"));
+  if(!annule && d.over!=null && d.over!==d.from && (annule_(d.from)||annule_(d.over))){ toast("Un repas annulé ne se déplace pas : rétablissez-le d'abord"); return; }
   if(!annule && d.over!=null && d.over!==d.from){
     const a=d.from, b=d.over, prev=[...state.week];
     [state.week[a],state.week[b]]=[state.week[b],state.week[a]];
