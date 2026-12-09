@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-07",
+  "maj": "2026-12-09",
   "recettes": [
     {
       "id": "pechesthon",
@@ -1796,6 +1796,56 @@
         "url": "https://www.marmiton.org/recettes/recette_parmentiere-poireaux-pommes-de-terre_172468.aspx"
       },
       "ajoute": "2026-12-07"
+    },
+    {
+      "id": "chouxcreme",
+      "nom": "Choux de Bruxelles à la crème",
+      "acc": "Viande ou poisson grillés",
+      "t": 30,
+      "b": "eco",
+      "p": "vege",
+      "f": "legumes",
+      "c": "belge",
+      "astuce": "Pour un repas plus complet, servez-les avec des pommes de terre vapeur ou des croquettes de poisson.",
+      "ing": [
+        [
+          "Choux de Bruxelles",
+          625,
+          "g",
+          "fl"
+        ],
+        [
+          "Oignons",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Beurre",
+          25,
+          "g",
+          "cre"
+        ],
+        [
+          "Crème fraîche",
+          12.5,
+          "cl",
+          "cre"
+        ]
+      ],
+      "etapes": [
+        "Faites bouillir un grand volume d'eau salée et plongez-y les choux de Bruxelles, trognon retiré et feuilles flétries enlevées, pendant 15 minutes.",
+        "Égouttez-les et passez-les sous l'eau froide pour arrêter la cuisson.",
+        "Émincez l'oignon. Faites-le revenir dans le beurre à feu moyen jusqu'à ce qu'il devienne fondant.",
+        "Écrasez grossièrement les choux au presse-purée ou à la fourchette, puis ajoutez-les dans la poêle avec le beurre et l'oignon.",
+        "Salez, poivrez et laissez chauffer à feu doux pendant 2 minutes.",
+        "Ajoutez la crème fraîche, mélangez et laissez encore 3 minutes à feu doux avant de servir bien chaud."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_choux-de-bruxelles-a-la-creme_222393.aspx"
+      },
+      "ajoute": "2026-12-09"
     }
   ],
   "prix": {
