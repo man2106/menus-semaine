@@ -1045,6 +1045,8 @@ body.verrou .dgrip,body.readonly .dgrip{display:none}
 .aprow{display:grid;grid-template-columns:72px minmax(0,1fr) auto 14px;gap:8px;align-items:center;width:100%;min-height:40px;padding:6px 10px;border:1px solid var(--line);background:var(--bg);border-radius:10px;font:inherit;color:var(--ink);text-align:left;box-sizing:border-box}
 button.aprow{cursor:pointer}button.aprow:hover{border-color:var(--accent)}
 li.aprow{grid-template-columns:72px minmax(0,1fr) auto}
+/* Repas annulé : l'étiquette passe sur une seconde ligne, sinon elle écrase le nom du plat */
+.aprow .jstat{grid-column:2/-1;grid-row:2;justify-self:start}
 .apday{font-size:13px;color:var(--muted);white-space:nowrap}.apday b{color:var(--accent);text-transform:uppercase;letter-spacing:.05em;font-size:12.5px}
 .apdish{font-weight:600;font-size:15px;min-width:0;overflow-wrap:anywhere}.apdish.out{color:var(--muted);font-weight:500;font-style:italic}.apdish.manque{color:var(--warm)}
 .aprow.passe{opacity:.6}
@@ -1126,7 +1128,7 @@ li.aprow{grid-template-columns:72px minmax(0,1fr) auto}
       <div>
         <h1>Menus de la semaine</h1>
         <p class="sub">Repas du soir · moins de 30 minutes · petit budget</p>
-        <p class="appver" data-appver="81" data-appdate="11/12/2026 à 17:45">Version 81 · mise à jour le 11/12/2026 à 17:45</p>
+        <p class="appver" data-appver="82" data-appdate="11/12/2026 à 17:50">Version 82 · mise à jour le 11/12/2026 à 17:50</p>
       </div>
       <div class="comptehaut" id="comptehaut" hidden></div>
     </div>
@@ -1397,10 +1399,10 @@ li.aprow{grid-template-columns:72px minmax(0,1fr) auto}
   <div class="sfoot" id="sfoot"></div>
 </div>
 
-<script src="vendor/supabase-js-2.45.4.js?v=81"></script>
-<script src="js/partage.js?v=81"></script>
+<script src="vendor/supabase-js-2.45.4.js?v=82"></script>
+<script src="js/partage.js?v=82"></script>
 <!-- Les scripts de data-scripts sont chargés dans cet ordre par js/demarrage.js, une fois donnees/recettes-base.json arrivé (jsPDF n'est chargé qu'à l'export PDF) -->
-<script src="js/demarrage.js?v=81" defer data-scripts="js/donnees.js js/menus.js js/courses.js js/promos.js js/vues.js js/accueil.js js/fenetres.js js/pdf.js js/famille.js js/photoplat.js js/frigo.js js/equilibre.js js/app.js"></script>
+<script src="js/demarrage.js?v=82" defer data-scripts="js/donnees.js js/menus.js js/courses.js js/promos.js js/vues.js js/accueil.js js/fenetres.js js/pdf.js js/famille.js js/photoplat.js js/frigo.js js/equilibre.js js/app.js"></script>
 
 </body>
 </html>
