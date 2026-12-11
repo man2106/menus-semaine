@@ -910,6 +910,7 @@ body.verrou [data-del], body.verrou #autoassign, body.verrou #clearassign, body.
 .plusitem small{color:var(--muted);font-size:13px}
 /* Glisser-déposer des repas */
 .day{position:relative}
+.day .dcard{padding-right:48px}   /* place pour la poignée ⠿ : elle ne couvre ni le texte ni la flèche */
 .dgrip{position:absolute;top:6px;right:6px;z-index:2;width:36px;height:36px;border:0;border-radius:10px;background:rgba(255,255,255,.92);color:var(--ink);font-size:18px;line-height:1;cursor:grab;touch-action:none;box-shadow:0 1px 3px rgba(0,0,0,.25);padding:0}
 body.verrou .dgrip,body.readonly .dgrip{display:none}
 .day.dragging{opacity:.92;box-shadow:0 12px 28px rgba(0,0,0,.28);z-index:20;pointer-events:none}
@@ -1007,7 +1008,7 @@ body.verrou .dgrip,body.readonly .dgrip{display:none}
   .sfoot .btn.big{flex:1 1 120px;min-height:52px;font-size:16px}
   .shead{padding-top:8px;padding-bottom:8px}
   /* Cartes des jours : plus d'air */
-  .day{padding:14px 12px}
+  .day{padding:0}
   .dcard,.day .btn{margin-top:2px}
   .ingsub{grid-template-columns:minmax(0,.9fr) 90px minmax(0,1.3fr)}
   @media (max-width:360px){.ingsub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ingsub select[data-rf="ray"]{grid-column:1/-1}}
@@ -1125,7 +1126,7 @@ li.aprow{grid-template-columns:72px minmax(0,1fr) auto}
       <div>
         <h1>Menus de la semaine</h1>
         <p class="sub">Repas du soir · moins de 30 minutes · petit budget</p>
-        <p class="appver" data-appver="80" data-appdate="08/12/2026 à 15:24">Version 80 · mise à jour le 08/12/2026 à 15:24</p>
+        <p class="appver" data-appver="81" data-appdate="11/12/2026 à 17:45">Version 81 · mise à jour le 11/12/2026 à 17:45</p>
       </div>
       <div class="comptehaut" id="comptehaut" hidden></div>
     </div>
@@ -1396,10 +1397,10 @@ li.aprow{grid-template-columns:72px minmax(0,1fr) auto}
   <div class="sfoot" id="sfoot"></div>
 </div>
 
-<script src="vendor/supabase-js-2.45.4.js?v=80"></script>
-<script src="js/partage.js?v=80"></script>
+<script src="vendor/supabase-js-2.45.4.js?v=81"></script>
+<script src="js/partage.js?v=81"></script>
 <!-- Les scripts de data-scripts sont chargés dans cet ordre par js/demarrage.js, une fois donnees/recettes-base.json arrivé (jsPDF n'est chargé qu'à l'export PDF) -->
-<script src="js/demarrage.js?v=80" defer data-scripts="js/donnees.js js/menus.js js/courses.js js/promos.js js/vues.js js/accueil.js js/fenetres.js js/pdf.js js/famille.js js/photoplat.js js/frigo.js js/equilibre.js js/app.js"></script>
+<script src="js/demarrage.js?v=81" defer data-scripts="js/donnees.js js/menus.js js/courses.js js/promos.js js/vues.js js/accueil.js js/fenetres.js js/pdf.js js/famille.js js/photoplat.js js/frigo.js js/equilibre.js js/app.js"></script>
 
 </body>
 </html>
