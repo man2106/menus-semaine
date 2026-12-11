@@ -69,14 +69,22 @@ function renderApercu(){ const sec=$("msec-apercu"), box=$("apercu"); if(!sec||!
   let corps;
   if(!w) corps=`<p class="note apvide">Aucun menu n'est enregistré pour cette semaine sur cet appareil.</p>`;
   else { const out=outList(w.exterieur);
-    corps=`<ul class="aplist">`+w.menu.map((id,d)=>{ const r=BYID[id], date=new Date(REAL_MONDAY); date.setDate(date.getDate()+d);
+    // Mêmes cartes que la semaine suivante (photo, plat, temps, budget), en lecture seule : pas de poignée ni d'annulation
+    corps=`<div class="days apdays">`+w.menu.map((id,d)=>{ const r=BYID[id], date=new Date(REAL_MONDAY); date.setDate(date.getDate()+d);
       const today=date.getTime()===TODAY.getTime(), passe=date.getTime()<TODAY.getTime(), dehors=out.includes(d), an=(w.annules||{})[d];
-      const jour=`<span class="apday"><b>${JOURS[d].slice(0,3)}</b> ${fmtShort(date)}</span>`;
-      const plat=dehors?`<span class="apdish out">Repas à l'extérieur</span>`:r?`<span class="apdish${an?" annule":""}">${esc(r.nom)}</span>`:`<span class="apdish manque">${id?"Recette en chargement…":"À décider"}</span>`;
-      const tag=an?`<span class="jstat annule">Annulé${an.raison?" · "+esc(an.raison):""}</span>`:today?`<span class="tonight">Ce soir</span>`:"";
-      const cls=`aprow${today?" today":""}${passe?" passe":""}`;
-      return dehors||!r?`<li class="${cls}">${jour}${plat}${tag}</li>`
-        :`<li><button type="button" class="${cls}" data-apopen="${d}" aria-label="${JOURS[d]} ${fmtShort(date)} : ${esc(r.nom)}${today?", ce soir":""}, ouvrir la recette">${jour}${plat}${tag}<span class="dchev" aria-hidden="true">›</span></button></li>`; }).join("")+`</ul>`; }
+      const cls=`day${today?" today":""}${passe?" passe":""}${an?" annule":""}${dehors?" out":""}`;
+      const jourTxt=`${JOURS[d]} ${fmtShort(date)}`;
+      if(dehors) return `<article class="${cls}" id="ap-${d}"><div class="dcard"><span class="dthumbbox outbox" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 3-3 7h3v11"/></svg></span><span class="dinfo"><span class="dday">${jourTxt}</span><b class="dish">Repas à l'extérieur</b><span class="dmeta">Pas de cuisine ni de courses ce soir</span></span></div></article>`;
+      if(!r) return `<article class="${cls} manque${today?" today":""}" id="ap-${d}"><div class="dcard"><span class="dinfo"><span class="dday">${jourTxt}</span><b class="dish">${id?"Recette en chargement…":"À décider"}</b><span class="dmeta">Aucun plat prévu</span></span></div></article>`;
+      const hc=headcount(d), pc=promoCount(r);
+      const tagJour=today?` <span class="tonight">Ce soir</span>`:"";
+      const vtag=an?` <span class="jstat annule">Annulé</span>`:"";
+      const meta=an?`<span class="dmeta dmannule">${an.raison?esc(an.raison):"Repas annulé"}${an.texte?" : "+esc(an.texte):""}${an.par?" · par "+esc(an.par):""}</span>`
+        :`<span class="dmeta"><span class="bdg b-${budgetOf(r)}">${BUDGETS[budgetOf(r)].court}</span> ${hc?`${r.t} min · ${hc} à table`:"Personne à table"}${state.cooks[d]?` · <span class="dcook">${esc(state.cooks[d])} cuisine</span>`:(hc?` · <span class="dnocook">pas de cuisinier</span>`:"")}${pc&&hc?` · <span class="promo">promo</span>`:""}</span>`;
+      return `<article class="${cls}" id="ap-${d}"><button type="button" class="dcard" data-apopen="${d}" aria-label="${JOURS[d]} ${fmtShort(date)} : ${esc(r.nom)}${today?", ce soir":""}, ouvrir la recette">
+        <span class="dthumbbox"><img class="dthumb" src="${photoSrc(id)}" alt="" loading="lazy" data-cache-err="1" decoding="async"></span>
+        <span class="dinfo"><span class="dday">${jourTxt}${tagJour}${vtag}</span><b class="dish">${esc(r.nom)}</b>${meta}</span>
+        <span class="dchev" aria-hidden="true">›</span></button></article>`; }).join("")+`</div>`; }
   box.innerHTML=`<div class="apent"><div class="mstxt"><small>${DECAL===0?"Cette semaine":"Semaine en cours"}</small><h2>Du ${esc(lab)}</h2></div>${etat}</div>${corps}`; }
 // Toucher un plat de l'aperçu ouvre sa recette (avec le contexte du jour quand c'est la semaine affichée en dessous)
 document.addEventListener("click",e=>{ const o=e.target.closest("[data-apopen]"); if(!o) return; const d=+o.dataset.apopen, w=semaineReelle(); if(!w) return;
