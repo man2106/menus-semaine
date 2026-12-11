@@ -511,7 +511,7 @@ function renderHistorique(){ const H=historique(), c=sheetCtx, onglet=c.onglet||
   }
   if(onglet==="comparer"){
     // Tous les articles lus sur les tickets, un bloc par article : prix unitaire à chaque ticket, pour comparer enseignes et dates
-    const G=new Map(); H.lignes.forEach(l=>{ const k=norm(l.n); const g=G.get(k)||{n:l.n,rows:[]}; g.rows.push(l); G.set(k,g); });
+    const G=new Map(); H.lignes.forEach(l=>{ const k=cleArticle(l.n); const g=G.get(k)||{n:l.n,rows:[]}; g.rows.push(l); G.set(k,g); });
     const groupes=[...G.values()].sort((a,b)=>b.rows.length-a.rows.length||a.n.localeCompare(b.n));
     html+=groupes.length?`<p class="note">Prix unitaire relevé sur chaque ticket. Touchez un article pour voir où et quand il a été acheté.</p>`+groupes.map(g=>{
       const rows=[...g.rows].sort((a,b)=>String(a.date).localeCompare(String(b.date))), pu=rows.map(l=>l.m/(l.q||1)), mn=Math.min(...pu), mx=Math.max(...pu);
@@ -778,3 +778,15 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-envqui],[
     toast(`Planning « ${pl[+D.envuse].t} » placé sur la semaine du ${weekLabel()}`,()=>{ goWeek(prev); },"Revenir"); }
 });
 
+// Clé de regroupement d'un article de ticket : même produit écrit différemment (× / x, marque de magasin,
+// « (au poids) », pluriel, « de », majuscules et accents). Les tailles restent dans la clé : 1 kg et 1,5 kg ne sont pas le même achat.
+const CLE_MARQUES=["boni","everyday","okay"], CLE_VIDES=["de","du","des","la","le","les","d","l","au","et","pc"];
+function cleArticle(t){
+  let s=String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")
+    .replace(/\([^)]*\)/g," ")                 // « (au poids) », « (après -50 %) »…
+    .replace(/[×*]/g,"x").replace(/(\d)[,.](\d)/g,"$1.$2")   // 1,5 kg = 1.5 kg
+    .replace(/(\d)\s*x\s*(\d)/g,"$1x$2")       // 8 × 125 g = 8x125 g
+    .replace(/[^a-z0-9.x]+/g," ").trim().split(/\s+/).filter(Boolean);
+  s=s.filter(w=>!CLE_MARQUES.includes(w)&&!CLE_VIDES.includes(w));
+  return s.map(w=>/^[a-z]{4,}$/.test(w)&&w.endsWith("s")&&!/(as|is|us|ss)$/.test(w)?w.slice(0,-1):w).join(" ");
+}
