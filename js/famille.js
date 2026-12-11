@@ -459,7 +459,7 @@ function barresH(items,max){ return `<div class="hbars">${items.map(([lab,v,extr
 function renderHistorique(){ const H=historique(), c=sheetCtx, onglet=c.onglet||"apercu";
   $("seyebrow").textContent="Vos courses semaine après semaine"; $("stitle").textContent="Historique des courses";
   $("sextra").innerHTML=""; $("sfoot").innerHTML=`<button class="btn" data-histcsv="1">Exporter (tableur)</button><button class="btn primary" data-histfin="1">Fermer</button>`;
-  const tabs=[["apercu","Aperçu"],["produits","Produits"],["prix","Prix"],["tickets","Tickets"]];
+  const tabs=[["apercu","Aperçu"],["produits","Produits"],["prix","Prix"],["tickets","Tickets"],["comparer","Comparer"]];
   let html=`<div class="gfilters histtabs" role="tablist">${tabs.map(([k,l])=>`<button class="chip${k===onglet?" on":""}" role="tab" aria-selected="${k===onglet}" data-histtab="${k}">${l}</button>`).join("")}</div>`;
   const peu=H.semaines.length<2&&H.tks.length<2;
   if(onglet==="apercu"){
@@ -508,6 +508,16 @@ function renderHistorique(){ const H=historique(), c=sheetCtx, onglet=c.onglet||
       ...Object.entries(H.weeks).flatMap(([iso,w])=>cleanTickets(w.tickets).map(x=>({d:(x.quand||iso).slice(0,10),mag:x.mag,total:x.montant,l:[],manuel:true})))].sort((a,b)=>String(b.d).localeCompare(String(a.d)));
     html+=list.length?list.map((t,i)=>`<details class="panel htk"${i===0?" open":""}><summary><b>${t.d?new Date(t.d).toLocaleDateString("fr-BE",{weekday:"short",day:"numeric",month:"short"}):""}</b> · ${esc(t.mag||"Magasin")}${t.total?` · ${eur(t.total)}`:t.tot2?` · ${eur(t.tot2)}`:""}${t.manuel?" <small>(montant noté)</small>":t.l.length?` <small>(${t.l.length} articles)</small>`:""}</summary>
       ${t.l.length?`<div class="hlignes">${t.l.map(l=>`<div><span>${esc(l.p)}${l.md?' <small class="md">marque magasin</small>':""}</span><span>${l.q!==1?String(l.q).replace(".",",")+(l.u==="u"?" ×":" "+l.u):""}</span><b>${eur(l.m)}</b></div>`).join("")}</div>`:`<p class="note">${t.manuel?"Montant noté à la main, sans le détail des articles.":"Détail non disponible."}</p>`}${t.note?`<p class="note">${esc(t.note)}</p>`:""}</details>`).join(""):`<p class="note">Aucun ticket pour l'instant.</p>`;
+  }
+  if(onglet==="comparer"){
+    // Tous les articles lus sur les tickets, un bloc par article : prix unitaire à chaque ticket, pour comparer enseignes et dates
+    const G=new Map(); H.lignes.forEach(l=>{ const k=norm(l.n); const g=G.get(k)||{n:l.n,rows:[]}; g.rows.push(l); G.set(k,g); });
+    const groupes=[...G.values()].sort((a,b)=>b.rows.length-a.rows.length||a.n.localeCompare(b.n));
+    html+=groupes.length?`<p class="note">Prix unitaire relevé sur chaque ticket. Touchez un article pour voir où et quand il a été acheté.</p>`+groupes.map(g=>{
+      const rows=[...g.rows].sort((a,b)=>String(a.date).localeCompare(String(b.date))), pu=rows.map(l=>l.m/(l.q||1)), mn=Math.min(...pu), mx=Math.max(...pu);
+      return `<details class="panel htk"><summary><b>${esc(g.n)}</b> · ${rows.length} achat${rows.length>1?"s":""}${rows.length>1&&mx-mn>0.005?` · de ${eur(mn)} à ${eur(mx)}`:` · ${eur(pu[0])}`}</summary>
+        <div class="hlignes">${rows.map(l=>`<div><span>${l.date?new Date(l.date).toLocaleDateString("fr-BE",{day:"numeric",month:"short"}):""} · ${esc(l.mag||"Magasin")}</span><span>${l.q!==1?String(l.q).replace(".",",")+" × "+eur(l.m/(l.q||1)):eur(l.m)}</span><b>${eur(l.m)}</b></div>`).join("")}</div></details>`; }).join("")
+      :`<p class="note">Aucun article lu sur vos tickets pour l'instant.</p>`;
   }
   $("sbody").innerHTML=html; }
 const PRODUITS_REF={};
