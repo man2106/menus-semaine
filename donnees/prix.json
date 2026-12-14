@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-28",
+ "maj": "2026-12-14",
  "releves": [
   {
    "ing": "Biscuits",
@@ -751,6 +751,156 @@
    "unite": "u",
    "prixUnitaire": 0.87,
    "date": "2026-11-28"
+  },
+  {
+   "ing": "Bananes",
+   "produit": "Bananes Papillon (au poids), ticket OKay Givry",
+   "mag": "okay",
+   "prix": 3.53,
+   "quantite": 1.358,
+   "unite": "kg",
+   "prixUnitaire": 2.6,
+   "date": "2026-12-10"
+  },
+  {
+   "ing": "Gaufres",
+   "produit": "BONI gaufre de Liège maxi 8×90 g",
+   "mag": "okay",
+   "prix": 3.75,
+   "quantite": 1,
+   "unite": "u",
+   "prixUnitaire": 3.75,
+   "date": "2026-12-10"
+  },
+  {
+   "ing": "Yaourts",
+   "produit": "EVERYDAY yaourt maigre 8×125 g",
+   "mag": "okay",
+   "prix": 1.19,
+   "quantite": 1,
+   "unite": "u",
+   "prixUnitaire": 1.19,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Yaourts",
+   "produit": "DANONE yaourt maigre mix 8×125 g",
+   "mag": "okay",
+   "prix": 4.79,
+   "quantite": 1,
+   "unite": "u",
+   "prixUnitaire": 4.79,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Yaourts",
+   "produit": "DANONE yaourt maigre nature 8×125 g",
+   "mag": "okay",
+   "prix": 3.19,
+   "quantite": 1,
+   "unite": "u",
+   "prixUnitaire": 3.19,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Crème fraîche",
+   "produit": "EVERYDAY crème 30 % MG brique 20 cl",
+   "mag": "okay",
+   "prix": 0.79,
+   "quantite": 0.2,
+   "unite": "L",
+   "prixUnitaire": 3.95,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Beurre",
+   "produit": "BONI beurre de laiterie doux 250 g",
+   "mag": "okay",
+   "prix": 2.07,
+   "quantite": 0.25,
+   "unite": "kg",
+   "prixUnitaire": 8.28,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Œufs",
+   "produit": "BONI œufs belges élevés au sol M ×12",
+   "mag": "okay",
+   "prix": 3.99,
+   "quantite": 12,
+   "unite": "u",
+   "prixUnitaire": 0.33,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Chicons",
+   "produit": "BONI chicons 500 g",
+   "mag": "okay",
+   "prix": 2.83,
+   "quantite": 0.5,
+   "unite": "kg",
+   "prixUnitaire": 5.66,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Saumon frais",
+   "produit": "BONI filet saumon Atl. dés. 2×125 g",
+   "mag": "okay",
+   "prix": 5.99,
+   "quantite": 0.25,
+   "unite": "kg",
+   "prixUnitaire": 23.96,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Lait",
+   "produit": "EVERYDAY lait entier brique 1 L",
+   "mag": "okay",
+   "prix": 0.89,
+   "quantite": 1,
+   "unite": "L",
+   "prixUnitaire": 0.89,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Biscuits",
+   "produit": "BONI biscuits petit-déjeuner lait 8×50 g",
+   "mag": "okay",
+   "prix": 2.18,
+   "quantite": 1,
+   "unite": "u",
+   "prixUnitaire": 2.18,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Biscuits",
+   "produit": "EVERYDAY galettes Campinoise 450 g",
+   "mag": "okay",
+   "prix": 1.75,
+   "quantite": 1,
+   "unite": "u",
+   "prixUnitaire": 1.75,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Gaufres",
+   "produit": "BONI gaufre de Liège maxi 8×90 g",
+   "mag": "okay",
+   "prix": 3.75,
+   "quantite": 1,
+   "unite": "u",
+   "prixUnitaire": 3.75,
+   "date": "2026-12-05"
+  },
+  {
+   "ing": "Bananes",
+   "produit": "BONI bananes (au poids)",
+   "mag": "okay",
+   "prix": 2.06,
+   "quantite": 1.034,
+   "unite": "kg",
+   "prixUnitaire": 1.99,
+   "date": "2026-12-05"
   }
  ]
 }

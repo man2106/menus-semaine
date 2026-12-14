@@ -1,5 +1,5 @@
 {
-  "maj": "2026-11-28",
+  "maj": "2026-12-14",
   "note": "Descriptions rédigées pour l'application ; photos libres de Wikimedia Commons ; prix par enseigne relevés sur tickets, folders et sources citées.",
   "produits": [
     {
@@ -13,7 +13,20 @@
         12
       ],
       "photo": "photos/produits/oignons.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Onion_on_White.JPG"
+      "credit": "https://commons.wikimedia.org/wiki/File:Onion_on_White.JPG",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 1.99,
+          "format": "Filet 2 kg, jaunes",
+          "unitaire": [
+            1,
+            "kg"
+          ],
+          "date": "2026-12-14",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Ail-et-oignon/Oignons/Oignons-Jaunes-Filet/p/F2022102600109140000"
+        }
+      ]
     },
     {
       "n": "Laitue",
@@ -104,7 +117,20 @@
         10
       ],
       "photo": "photos/produits/poivrons.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Red_capsicum_and_cross_section.jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:Red_capsicum_and_cross_section.jpg",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 0.99,
+          "format": "1 pièce, rouge",
+          "unitaire": [
+            0.99,
+            "u"
+          ],
+          "date": "2026-12-14",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Aubergines-courgettes-concombres-et-poivrons/Poivrons/Poivron-Rouge/p/F2020032400055550000"
+        }
+      ]
     },
     {
       "n": "Haricots verts",
@@ -130,7 +156,20 @@
         4
       ],
       "photo": "photos/produits/poireaux.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Leek.jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:Leek.jpg",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 4.49,
+          "format": "Bio, 1 kg",
+          "unitaire": [
+            4.49,
+            "kg"
+          ],
+          "date": "2026-12-14",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Poireaux-celeris-et-autres-legumes-a-soupe/Poireaux/Poireaux-Bio/p/F2006033000396120000"
+        }
+      ]
     },
     {
       "n": "Concombre",
@@ -203,6 +242,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.colruyt.be/fr/produits/29815"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 3.49,
+          "format": "Rouge, 500 g",
+          "unitaire": [
+            6.98,
+            "kg"
+          ],
+          "date": "2026-12-14",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Tomates/Tomates-cerises/Tomates-cerises-Rouge/p/F2022051600100120000"
         }
       ]
     },
@@ -230,7 +280,20 @@
         10
       ],
       "photo": "photos/produits/courgettes.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Zucchini.jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:Zucchini.jpg",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 0.85,
+          "format": "1 pièce",
+          "unitaire": [
+            0.85,
+            "u"
+          ],
+          "date": "2026-12-14",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Aubergines-courgettes-concombres-et-poivrons/Courgettes/Courgette/p/F2020032400055530000"
+        }
+      ]
     },
     {
       "n": "Persil",
@@ -739,7 +802,20 @@
       "ray": "bou",
       "desc": "Filets de poulet sans peau ni os, maigres et rapides à cuire (6 à 8 minutes à la poêle).",
       "format": "Barquette de 500 g à 1 kg",
-      "conserver": "Au frigo : 2 jours ; se congèle bien"
+      "conserver": "Au frigo : 2 jours ; se congèle bien",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 9.69,
+          "format": "Filet de poitrine, vendu au poids (±1 kg)",
+          "unitaire": [
+            9.69,
+            "kg"
+          ],
+          "date": "2026-12-14",
+          "source": "https://www.delhaize.be/fr/shop/Viandes-poissons-et-produits-vegetariens/Volaille/Poulet/Decoupe-de-poulet/Poulet-filet-poitrine/p/F2023122700129440000"
+        }
+      ]
     },
     {
       "n": "Haché porc-bœuf",
@@ -1226,7 +1302,20 @@
       "format": "Morceau de 150 à 250 g ou râpé en sachet",
       "conserver": "En morceau : plusieurs semaines au frigo",
       "photo": "photos/produits/parmesan.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Parmigiano_reggiano_piece.jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:Parmigiano_reggiano_piece.jpg",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 2.85,
+          "format": "Parmigiano Reggiano AOP, 100 g",
+          "unitaire": [
+            28.5,
+            "kg"
+          ],
+          "date": "2026-12-14",
+          "source": "https://www.delhaize.be/fr/shop/Cremerie-fromage-et-alternatives-vegetales/Fromages/Fondue-raclette-et-tartiflette/Fromages-a-griller-et-autres/Parmigiano-reggiano-AOP/p/F2018070600020220000"
+        }
+      ]
     },
     {
       "n": "Lait",
@@ -1443,7 +1532,20 @@
       "format": "Paquet de 1 kg ou sachets cuisson",
       "conserver": "Au sec, bien fermé : plus d'un an",
       "photo": "photos/produits/riz.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:White_rice.jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:White_rice.jpg",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 4.79,
+          "format": "Grain long 1 kg",
+          "unitaire": [
+            4.79,
+            "kg"
+          ],
+          "date": "2026-12-14",
+          "source": "https://www.delhaize.be/fr/shop/Epicerie-salee/Pates-riz-et-autres-feculents/Riz/Riz-long-grain/c/v2SALPASRICLON"
+        }
+      ]
     },
     {
       "n": "Sauce soja",

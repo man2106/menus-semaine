@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-09",
+  "maj": "2026-12-14",
   "recettes": [
     {
       "id": "pechesthon",
@@ -1846,6 +1846,117 @@
         "url": "https://www.marmiton.org/recettes/recette_choux-de-bruxelles-a-la-creme_222393.aspx"
       },
       "ajoute": "2026-12-09"
+    },
+    {
+      "id": "pennechoufleurthon",
+      "nom": "Penne au thon, chou-fleur et olives",
+      "acc": "Salade",
+      "t": 30,
+      "b": "eco",
+      "p": "poisson",
+      "f": "pates",
+      "c": "italienne",
+      "astuce": "Ajoutez du basilic frais ou quelques pignons grillés au moment de servir si vous en avez.",
+      "ing": [
+        [
+          "Penne",
+          500,
+          "g",
+          "epi"
+        ],
+        [
+          "Chou-fleur",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Oignons",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Thon au naturel",
+          2,
+          "boîte",
+          "epi"
+        ],
+        [
+          "Olives",
+          1,
+          "pot",
+          "epi"
+        ],
+        [
+          "Parmesan",
+          50,
+          "g",
+          "cre"
+        ]
+      ],
+      "etapes": [
+        "Coupez le chou-fleur en petits bouquets et faites-le cuire 3 minutes à l’eau bouillante salée.",
+        "Émincez les oignons et faites-les revenir dans un filet d’huile d’olive avec le thon bien égoutté.",
+        "Ajoutez le chou-fleur égoutté et quatre cuillères de son eau de cuisson, puis laissez mijoter 5 minutes.",
+        "Incorporez les olives coupées en rondelles et laissez encore 5 minutes à feu doux.",
+        "Pendant ce temps, faites cuire les penne al dente dans l’eau salée, puis égouttez-les.",
+        "Mélangez les pâtes à la poêlée de chou-fleur, salez, poivrez et servez avec le parmesan râpé."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_penne-au-thon-et-au-chou-fleur_25588.aspx"
+      },
+      "ajoute": "2026-12-14"
+    },
+    {
+      "id": "pouletpaysanne",
+      "nom": "Poêlée paysanne au poulet et lardons",
+      "acc": "Salade",
+      "t": 30,
+      "b": "eco",
+      "p": "volaille",
+      "f": "pdt",
+      "c": "francaise",
+      "astuce": "Les pommes de terre sont cuites à l’eau d’abord : elles dorent plus vite à la poêle.",
+      "ing": [
+        [
+          "Pommes de terre",
+          1000,
+          "g",
+          "fl"
+        ],
+        [
+          "Blancs de poulet",
+          500,
+          "g",
+          "bou"
+        ],
+        [
+          "Lardons",
+          200,
+          "g",
+          "bou"
+        ],
+        [
+          "Oignons",
+          2,
+          "",
+          "fl"
+        ]
+      ],
+      "etapes": [
+        "Faites cuire les pommes de terre entières dans de l’eau salée pendant 12 à 15 minutes, puis épluchez-les et coupez-les en rondelles.",
+        "Coupez le poulet en dés et faites-le dorer avec les lardons dans une grande poêle.",
+        "Ajoutez les oignons émincés et laissez-les colorer quelques minutes.",
+        "Incorporez les pommes de terre, salez et poivrez.",
+        "Laissez dorer environ 10 minutes en retournant de temps en temps, puis servez avec une salade verte."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_poelee-paysanne-au-poulet_68898.aspx"
+      },
+      "ajoute": "2026-12-14"
     }
   ],
   "prix": {
