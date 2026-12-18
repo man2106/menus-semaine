@@ -2416,12 +2416,12 @@
     {
       "id": "chiconsgratin",
       "nom": "Chicons au gratin",
-      "t": 30,
+      "t": 45,
       "b": "moyen",
       "p": "porc",
       "f": "pdt",
       "c": "belge",
-      "astuce": "Comptez environ 45 minutes au total : les chicons cuisent 20 minutes pendant que vous préparez la sauce. Pour une version végétarienne, remplacez le jambon par des mini laitues romaines.",
+      "astuce": "Pour une version végétarienne, remplacez le jambon par des mini laitues romaines.",
       "ing": [
         [
           "Tranches de jambon cuit",
