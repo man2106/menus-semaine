@@ -2491,6 +2491,352 @@
         "url": "https://www.colruyt.be/fr/recettes/chicons-au-gratin"
       },
       "ajoute": "2026-12-18"
+    },
+    {
+      "id": "quichechoufleur",
+      "nom": "Quiche lorraine au chou-fleur",
+      "t": 60,
+      "b": "moyen",
+      "p": "porc",
+      "f": "tarte",
+      "c": "francaise",
+      "ing": [
+        [
+          "Lard petit déjeuner fumé",
+          250,
+          "g",
+          "bou"
+        ],
+        [
+          "Chou-fleur",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Mix de tomates bonbons",
+          250,
+          "g",
+          "fl"
+        ],
+        [
+          "Cœurs de laitue",
+          200,
+          "g",
+          "fl"
+        ],
+        [
+          "Oignon",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Fromage râpé",
+          150,
+          "g",
+          "cre"
+        ],
+        [
+          "Œufs",
+          4,
+          "",
+          "cre"
+        ],
+        [
+          "Crème",
+          20,
+          "cl",
+          "cre"
+        ],
+        [
+          "Pâte feuilletée",
+          1,
+          "rouleau",
+          "cre"
+        ],
+        [
+          "Vinaigrette aux fines herbes",
+          6,
+          "cl",
+          "epi"
+        ],
+        [
+          "Huile d'olive",
+          3,
+          "cl",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Divisez le chou-fleur en petits bouquets, détaillez le lard en fines lanières et émincez l'oignon. Préchauffez le four à 200 °C.",
+        "Battez les œufs avec la crème et le fromage râpé. Salez et poivrez.",
+        "Placez la pâte feuilletée dans un grand moule à tarte et piquez-la plusieurs fois à la fourchette.",
+        "Faites chauffer l'huile d'olive et faites cuire le lard, le chou-fleur et l'oignon pendant 5 minutes. Répartissez-les sur la pâte, puis versez le mélange aux œufs.",
+        "Enfournez pendant environ 35 minutes.",
+        "Coupez les tomates en deux et servez la quiche avec les cœurs de laitue et les tomates, garnis de vinaigrette."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/quiche-lorraine-au-chou-fleur"
+      },
+      "ajoute": "2026-12-18"
+    },
+    {
+      "id": "pateslentilleshalloumi",
+      "nom": "Pâtes au four aux lentilles, chou vert et halloumi",
+      "t": 45,
+      "b": "moyen",
+      "p": "vege",
+      "f": "pates",
+      "c": "italienne",
+      "ing": [
+        [
+          "Chou vert",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Halloumi",
+          250,
+          "g",
+          "cre"
+        ],
+        [
+          "Alternative végétale à la crème",
+          20,
+          "cl",
+          "epi"
+        ],
+        [
+          "Penne",
+          350,
+          "g",
+          "epi"
+        ],
+        [
+          "Lentilles blondes",
+          400,
+          "g",
+          "epi"
+        ],
+        [
+          "Pesto à la ricotta",
+          45,
+          "g",
+          "epi"
+        ],
+        [
+          "Panko",
+          50,
+          "g",
+          "epi"
+        ],
+        [
+          "Huile d'olive",
+          3,
+          "cl",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Faites cuire le chou vert émincé 3 minutes dans l'eau bouillante salée, puis égouttez-le. Faites cuire les pâtes al dente et incorporez-y le pesto.",
+        "Coupez le halloumi en tranches d'environ 1 cm. Rincez et égouttez les lentilles.",
+        "Étuvez le chou vert 4 minutes dans la moitié de l'huile, poivrez généreusement, ajoutez l'alternative à la crème et poursuivez 2 minutes.",
+        "Préchauffez le four à 180 °C. Étuvez brièvement les lentilles dans le reste de l'huile, salez et poivrez.",
+        "Mélangez les pâtes, le chou et les lentilles dans un plat à four, posez les tranches de halloumi dessus et parsemez de panko. Enfournez 25 minutes, en activant le gril les deux dernières minutes."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/pates-au-four-aux-lentilles-chou-vert-et-halloumi"
+      },
+      "ajoute": "2026-12-18"
+    },
+    {
+      "id": "tagliatellestempeh",
+      "nom": "Tagliatelles bolognaise au tempeh",
+      "t": 40,
+      "b": "eco",
+      "p": "vege",
+      "f": "pates",
+      "c": "italienne",
+      "ing": [
+        [
+          "Tempeh",
+          250,
+          "g",
+          "cre"
+        ],
+        [
+          "Champignons blonds",
+          250,
+          "g",
+          "fl"
+        ],
+        [
+          "Carottes",
+          3,
+          "",
+          "fl"
+        ],
+        [
+          "Oignon",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Ail",
+          3,
+          "",
+          "fl"
+        ],
+        [
+          "Tagliatelles fraîches",
+          500,
+          "g",
+          "cre"
+        ],
+        [
+          "Tomates concassées au basilic",
+          400,
+          "g",
+          "epi"
+        ],
+        [
+          "Huile d'olive",
+          6,
+          "cl",
+          "epi"
+        ],
+        [
+          "Paprika fumé",
+          2,
+          "g",
+          "epi"
+        ],
+        [
+          "Origan séché",
+          2,
+          "g",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Émiettez le tempeh dans une casserole avec un fond d'eau et faites cuire jusqu'à évaporation, sans le laisser brûler.",
+        "Pendant ce temps, pelez les carottes et coupez-les en dés. Coupez les champignons en quatre, pressez l'ail et émincez l'oignon.",
+        "Faites rissoler le tempeh dans la moitié de l'huile, assaisonnez de paprika, de sel et de poivre, puis réservez-le.",
+        "Faites revenir l'oignon, l'ail, les carottes et les champignons pendant 5 minutes dans le reste de l'huile. Ajoutez les tomates, le tempeh et l'origan, puis laissez mijoter 20 minutes.",
+        "Faites cuire les tagliatelles selon l'emballage, égouttez-les et mélangez-les à la sauce."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/tagliatelles-bolognaise-au-tempeh"
+      },
+      "ajoute": "2026-12-18"
+    },
+    {
+      "id": "cabillaudsafran",
+      "nom": "Cabillaud, sauce au safran et légumes verts",
+      "t": 35,
+      "b": "moyen",
+      "p": "poisson",
+      "f": "pdt",
+      "c": "francaise",
+      "ing": [
+        [
+          "Filets de cabillaud",
+          4,
+          "",
+          "sur"
+        ],
+        [
+          "Purée de pommes de terre",
+          850,
+          "g",
+          "cre"
+        ],
+        [
+          "Petits pois surgelés",
+          150,
+          "g",
+          "sur"
+        ],
+        [
+          "Fèves edamame",
+          150,
+          "g",
+          "sur"
+        ],
+        [
+          "Haricots verts",
+          400,
+          "g",
+          "fl"
+        ],
+        [
+          "Cresson",
+          1,
+          "botte",
+          "fl"
+        ],
+        [
+          "Échalotes",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Ail",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Crème culinaire",
+          25,
+          "cl",
+          "cre"
+        ],
+        [
+          "Moutarde",
+          15,
+          "g",
+          "epi"
+        ],
+        [
+          "Vin blanc sec",
+          20,
+          "cl",
+          "boi"
+        ],
+        [
+          "Bouillon de poisson",
+          1,
+          "cube",
+          "epi"
+        ],
+        [
+          "Filaments de safran",
+          1,
+          "",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Préchauffez le four à 180 °C. Émincez l'ail et les échalotes et coupez les haricots verts en petits morceaux.",
+        "Faites réduire le vin blanc avec la moitié des échalotes sans les colorer. Ajoutez la crème, le bouillon émietté et le safran, puis laissez mijoter jusqu'à une sauce légèrement liée.",
+        "Enduisez le cabillaud de moutarde, salez, poivrez et faites-le cuire 10 à 15 minutes au four.",
+        "Étuvez le reste des échalotes 5 minutes avec l'ail et les haricots verts, puis ajoutez les petits pois et les fèves surgelés pendant 3 minutes.",
+        "Réchauffez la purée selon l'emballage.",
+        "Répartissez les légumes dans les assiettes, déposez un filet de cabillaud sur chacune, versez la sauce au safran et décorez de cresson."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/cabillaud-sauce-au-safran-et-legumes-verts"
+      },
+      "ajoute": "2026-12-18"
     }
   ],
   "prix": {
