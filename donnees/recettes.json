@@ -2301,6 +2301,85 @@
         "url": "https://www.colruyt.be/fr/recettes/wok-de-legumes-a-lindienne-au-poulet-et-aux-nouilles"
       },
       "ajoute": "2026-12-18"
+    },
+    {
+      "id": "chiconsgratin",
+      "nom": "Chicons au gratin",
+      "t": 30,
+      "b": "moyen",
+      "p": "porc",
+      "f": "pdt",
+      "c": "belge",
+      "astuce": "Comptez environ 45 minutes au total : les chicons cuisent 20 minutes pendant que vous préparez la sauce. Pour une version végétarienne, remplacez le jambon par des mini laitues romaines.",
+      "ing": [
+        [
+          "Tranches de jambon cuit",
+          8,
+          "",
+          "bou"
+        ],
+        [
+          "Chicons",
+          8,
+          "",
+          "fl"
+        ],
+        [
+          "Purée de pommes de terre",
+          800,
+          "g",
+          "cre"
+        ],
+        [
+          "Beurre",
+          50,
+          "g",
+          "cre"
+        ],
+        [
+          "Lait",
+          50,
+          "cl",
+          "cre"
+        ],
+        [
+          "Emmental râpé",
+          70,
+          "g",
+          "cre"
+        ],
+        [
+          "Œuf",
+          1,
+          "",
+          "cre"
+        ],
+        [
+          "Farine",
+          20,
+          "g",
+          "epi"
+        ],
+        [
+          "Noix de muscade",
+          1,
+          "",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Ôtez le cœur dur des chicons et faites-les cuire 20 minutes à couvert dans de l'eau bouillante légèrement salée. Égouttez-les, pointe vers le bas, et pressez-les pour extraire l'eau.",
+        "Enroulez chaque chicon dans une tranche de jambon et disposez les roulades dans un plat à four.",
+        "Faites fondre le beurre dans une casserole, ajoutez la farine et laissez-la sécher quelques instants sur le feu.",
+        "Ajoutez le lait petit à petit en mélangeant, laissez mijoter jusqu'à obtenir une sauce bien liée, puis incorporez un tiers du fromage râpé.",
+        "Hors du feu, incorporez le jaune d'œuf, salez, poivrez et ajoutez une pincée de muscade. Versez la sauce sur les roulades, parsemez du reste de fromage et faites dorer sous le gril.",
+        "Pendant ce temps, réchauffez la purée selon l'emballage et servez-la avec les chicons."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/chicons-au-gratin"
+      },
+      "ajoute": "2026-12-18"
     }
   ],
   "prix": {
