@@ -41,7 +41,7 @@ if (R) {
     ok(/^[a-z][a-z0-9]{2,30}$/.test(r.id || ""), q + " : id en minuscules sans espace ni accent");
     ok(!idsApp.has(r.id) && !vus.has(r.id), q + " : id déjà utilisé"); vus.add(r.id);
     ok(typeof r.nom === "string" && r.nom.length <= 60, q + " : nom manquant ou trop long");
-    ok(+r.t >= 5 && +r.t <= 30, q + " : temps entre 5 et 30 minutes");
+    ok(+r.t >= 5 && +r.t <= 60, q + " : temps entre 5 et 60 minutes");
     ok(["eco", "moyen", "plaisir"].includes(r.b), q + " : budget b = eco, moyen ou plaisir");
     ok(["veau", "boeuf", "porc", "volaille", "poisson", "oeufs", "vege"].includes(r.p), q + " : protéine p invalide");
     ok(["legumes", "lentilles", "galette", "pates", "riz", "pdt", "pain", "tarte", "semoule"].includes(r.f), q + " : féculent f invalide");

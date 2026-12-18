@@ -8,7 +8,7 @@ function accepterRecette(x){
     .map(([n,q,u,ray])=>[txtOk(n,40),Math.max(0,+q||0),typeof u==="string"?txtOk(u,12):"",RAYKEYS.includes(ray)?ray:"epi"]).filter(i=>i[0]);
   const etapes=(Array.isArray(x.etapes)?x.etapes:[]).map(e=>txtOk(e,400)).filter(Boolean).slice(0,8);
   if(ing.length<2||etapes.length<2) return null;
-  return {ajoute:typeof x.ajoute==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.ajoute)?x.ajoute:null,id:x.id,nom:txtOk(x.nom,60)||"Recette",acc:txtOk(x.acc,60),t:Math.max(5,Math.min(30,+x.t||30)),
+  return {ajoute:typeof x.ajoute==="string"&&/^\d{4}-\d\d-\d\d$/.test(x.ajoute)?x.ajoute:null,id:x.id,nom:txtOk(x.nom,60)||"Recette",acc:txtOk(x.acc,60),t:Math.max(5,Math.min(60,+x.t||30)),
     b:["eco","moyen","plaisir"].includes(x.b)?x.b:undefined,p:PROT[x.p]?x.p:undefined,f:FECU[x.f]?x.f:undefined,c:CUISINES[x.c]?x.c:undefined,
     astuce:txtOk(x.astuce,200),ing,etapes,nouveau:true,
     source:x.source&&typeof x.source.url==="string"&&/^https:\/\//.test(x.source.url)?{titre:txtOk(x.source.titre,80),url:x.source.url.slice(0,300)}:null,
