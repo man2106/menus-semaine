@@ -1,10 +1,16 @@
 {
-  "releve": "16 décembre 2026",
-  "date": "2026-12-16",
-  "region": "Givry, Quévy, Binche, Mons (15 km)",
-  "promos": [
-    {"mag": "colruyt", "produit": "Everyday zalmfilet met vel, 4 x 150 g (15 €/kg, soit 9 € le pack)", "prix": 9.00, "avant": null, "du": "2026-12-16", "au": "2026-12-20", "ing": "Saumon frais"},
-    {"mag": "delhaize", "produit": "Dos de saumon, le kg (1+1 gratuit, soit 19,75 €/kg pris par deux)", "prix": 19.75, "avant": 39.49, "du": "2026-12-10", "au": "2026-12-16", "ing": "Saumon frais"},
-    {"mag": "delhaize", "produit": "Pommes de terre 1 kg, origine Belgique ou France (2 pour 2,99 €, soit 1,50 € le sachet)", "prix": 1.5, "avant": null, "du": "2026-12-10", "au": "2026-12-16", "ing": "Pommes de terre"}
-  ]
+ "releve": "16 décembre 2026",
+ "date": "2026-12-16",
+ "region": "Givry, Quévy, Binche, Mons (15 km)",
+ "promos": [
+  {
+   "mag": "colruyt",
+   "produit": "Everyday zalmfilet met vel, 4 x 150 g (15 €/kg, soit 9 € le pack)",
+   "prix": 9,
+   "avant": null,
+   "du": "2026-12-16",
+   "au": "2026-12-20",
+   "ing": "Saumon frais"
+  }
+ ]
 }
