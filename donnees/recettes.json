@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-14",
+  "maj": "2026-12-18",
   "recettes": [
     {
       "id": "pechesthon",
@@ -1957,6 +1957,540 @@
         "url": "https://www.marmiton.org/recettes/recette_poelee-paysanne-au-poulet_68898.aspx"
       },
       "ajoute": "2026-12-14"
+    },
+    {
+      "id": "falafelwraps",
+      "nom": "Wraps au falafel et carottes rissolées",
+      "t": 30,
+      "b": "eco",
+      "p": "vege",
+      "f": "pain",
+      "c": "orientale",
+      "ing": [
+        [
+          "Falafels",
+          400,
+          "g",
+          "sur"
+        ],
+        [
+          "Carottes",
+          500,
+          "g",
+          "fl"
+        ],
+        [
+          "Jeunes pousses",
+          200,
+          "g",
+          "fl"
+        ],
+        [
+          "Jeunes oignons",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Crème d'aubergine",
+          150,
+          "g",
+          "epi"
+        ],
+        [
+          "Grains de grenade",
+          100,
+          "g",
+          "fl"
+        ],
+        [
+          "Wraps",
+          4,
+          "",
+          "bl"
+        ],
+        [
+          "Miel",
+          30,
+          "g",
+          "epi"
+        ],
+        [
+          "Huile d'olive",
+          6,
+          "cl",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Épluchez les carottes et coupez-les en deux ou en quatre dans la longueur.",
+        "Faites chauffer la moitié de l'huile d'olive et faites cuire les carottes pendant environ 10 minutes. Ajoutez le miel, du poivre et du sel.",
+        "Faites réchauffer les falafels dans le reste de l'huile d'olive pendant environ 10 minutes.",
+        "Émincez les jeunes oignons en fines rondelles.",
+        "Tartinez les wraps de crème d'aubergine, garnissez-les de jeunes pousses et de carottes, ajoutez les falafels, puis parsemez de grains de grenade et d'oignons."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/wraps-au-falafel-aux-carottes-rissolees-et-a-la-creme-daubergine"
+      },
+      "ajoute": "2026-12-18"
+    },
+    {
+      "id": "pateschampibroc",
+      "nom": "Pâtes complètes au brocoli et aux champignons",
+      "t": 20,
+      "b": "eco",
+      "p": "vege",
+      "f": "pates",
+      "c": "italienne",
+      "ing": [
+        [
+          "Morceaux végétariens saveur poulet",
+          360,
+          "g",
+          "epi"
+        ],
+        [
+          "Brocoli",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Champignons blonds",
+          250,
+          "g",
+          "fl"
+        ],
+        [
+          "Échalote",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Parmesan",
+          70,
+          "g",
+          "cre"
+        ],
+        [
+          "Crème culinaire",
+          25,
+          "cl",
+          "cre"
+        ],
+        [
+          "Spaghettis complets",
+          400,
+          "g",
+          "epi"
+        ],
+        [
+          "Bouillon de légumes",
+          1,
+          "cube",
+          "epi"
+        ],
+        [
+          "Huile d'olive",
+          3,
+          "cl",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Émincez l'échalote, détaillez le brocoli en petits bouquets, coupez le pied en dés et les champignons en quatre.",
+        "Faites revenir l'échalote 2 minutes dans l'huile d'olive, puis ajoutez le brocoli et les champignons pendant 5 minutes.",
+        "Pendant ce temps, faites cuire les pâtes dans de l'eau bouillante salée selon le temps indiqué sur l'emballage, puis égouttez-les.",
+        "Mouillez les légumes avec la crème, ajoutez les morceaux végétariens et le bouillon émietté, puis laissez mijoter 5 minutes. Salez et poivrez.",
+        "Mélangez la sauce aux pâtes et servez, parsemé de parmesan râpé."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/pates-completes-en-sauce-au-brocoli-et-aux-champignons"
+      },
+      "ajoute": "2026-12-18"
+    },
+    {
+      "id": "rigatonichicons",
+      "nom": "Rigatonis aux chicons et champignons",
+      "t": 25,
+      "b": "eco",
+      "p": "vege",
+      "f": "pates",
+      "c": "belge",
+      "ing": [
+        [
+          "Chicons",
+          500,
+          "g",
+          "fl"
+        ],
+        [
+          "Champignons d'automne",
+          200,
+          "g",
+          "fl"
+        ],
+        [
+          "Ciboulette",
+          1,
+          "botte",
+          "fl"
+        ],
+        [
+          "Ail",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Échalotes",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Emmental râpé",
+          150,
+          "g",
+          "cre"
+        ],
+        [
+          "Alternative végétale à la crème",
+          20,
+          "cl",
+          "epi"
+        ],
+        [
+          "Rigatonis",
+          400,
+          "g",
+          "epi"
+        ],
+        [
+          "Huile d'olive",
+          4,
+          "cl",
+          "epi"
+        ],
+        [
+          "Vinaigre de vin rouge",
+          4,
+          "cl",
+          "epi"
+        ],
+        [
+          "Bouillon de légumes",
+          1,
+          "cube",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Ôtez le cœur dur des chicons et coupez le reste en morceaux d'un demi-centimètre. Émincez l'ail et les échalotes.",
+        "Faites cuire les pâtes selon l'emballage, égouttez-les en gardant 2 dl d'eau de cuisson, puis mélangez-les avec 1 cuillère à soupe d'huile d'olive.",
+        "Faites revenir l'ail et les échalotes 2 minutes dans le reste de l'huile, puis ajoutez les champignons et les chicons pendant 5 minutes. Poivrez.",
+        "Déglacez avec le vinaigre, l'alternative à la crème et l'eau de cuisson. Émiettez le bouillon et laissez mijoter 3 minutes.",
+        "Mélangez les pâtes avec la sauce et la moitié du fromage râpé. Servez avec le reste des chicons, le fromage et la ciboulette ciselée."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/rigatonis-aux-chicons-et-champignons"
+      },
+      "ajoute": "2026-12-18"
+    },
+    {
+      "id": "spaghettisaucisses",
+      "nom": "Spaghettis aux saucisses et aux courgettes",
+      "t": 20,
+      "b": "eco",
+      "p": "porc",
+      "f": "pates",
+      "c": "italienne",
+      "ing": [
+        [
+          "Saucisses fraîches porc et veau",
+          4,
+          "",
+          "bou"
+        ],
+        [
+          "Petits pois surgelés",
+          200,
+          "g",
+          "sur"
+        ],
+        [
+          "Courgettes",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Oignons",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Beurre",
+          25,
+          "g",
+          "cre"
+        ],
+        [
+          "Spaghettis",
+          400,
+          "g",
+          "epi"
+        ],
+        [
+          "Tomates cerises en passata",
+          360,
+          "g",
+          "epi"
+        ],
+        [
+          "Eau",
+          50,
+          "cl",
+          "boi"
+        ],
+        [
+          "Huile d'olive",
+          3,
+          "cl",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Émincez l'oignon, coupez les courgettes en quatre dans la longueur puis en morceaux, et coupez les saucisses en quatre.",
+        "Faites cuire les pâtes dans une casserole d'eau légèrement salée selon l'emballage.",
+        "Faites chauffer l'huile d'olive et faites revenir l'oignon et les courgettes 5 minutes. Ajoutez la passata, les petits pois et l'eau, puis laissez mijoter 5 minutes.",
+        "Faites fondre le beurre dans une autre poêle et faites cuire les morceaux de saucisses 7 à 8 minutes.",
+        "Répartissez les pâtes dans les assiettes, nappez de sauce aux légumes et garnissez de morceaux de saucisse."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/spaghettis-aux-saucisses-et-aux-courgettes"
+      },
+      "ajoute": "2026-12-18"
+    },
+    {
+      "id": "saumonfettuccine",
+      "nom": "Saumon poêlé et fettuccines aux légumes",
+      "t": 30,
+      "b": "moyen",
+      "p": "poisson",
+      "f": "pates",
+      "c": "italienne",
+      "ing": [
+        [
+          "Filets de saumon atlantique",
+          4,
+          "",
+          "sur"
+        ],
+        [
+          "Petits pois surgelés",
+          300,
+          "g",
+          "sur"
+        ],
+        [
+          "Mange-tout",
+          250,
+          "g",
+          "fl"
+        ],
+        [
+          "Courgettes",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Citron vert",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Gingembre frais",
+          15,
+          "g",
+          "fl"
+        ],
+        [
+          "Fettuccines",
+          300,
+          "g",
+          "epi"
+        ],
+        [
+          "Graines de sésame",
+          10,
+          "g",
+          "epi"
+        ],
+        [
+          "Huile d'olive",
+          6,
+          "cl",
+          "epi"
+        ],
+        [
+          "Sauce soja",
+          4,
+          "cl",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Pressez le citron vert et coupez les courgettes en fines lanières.",
+        "Faites chauffer la moitié de l'huile d'olive et faites cuire le saumon 3 à 4 minutes de chaque côté. Salez et poivrez. Ajoutez le gingembre pressé, la sauce soja et le jus du citron vert.",
+        "Faites cuire les pâtes dans de l'eau bouillante salée selon l'emballage, puis égouttez-les.",
+        "Faites chauffer le reste de l'huile dans un wok, faites étuver les mange-tout 3 minutes, puis ajoutez les petits pois et les courgettes pendant 1 minute. Salez et poivrez.",
+        "Mélangez les légumes avec les pâtes, répartissez dans les assiettes, déposez un filet de saumon sur chaque portion et parsemez de graines de sésame."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/saumon-poele-et-fettuccines-aux-legumes"
+      },
+      "ajoute": "2026-12-18"
+    },
+    {
+      "id": "wokindienne",
+      "nom": "Wok de légumes à l'indienne au poulet et aux nouilles",
+      "t": 20,
+      "b": "moyen",
+      "p": "volaille",
+      "f": "pates",
+      "c": "indienne",
+      "ing": [
+        [
+          "Aiguillettes de poulet",
+          500,
+          "g",
+          "bou"
+        ],
+        [
+          "Mélange de légumes Indian Curry",
+          800,
+          "g",
+          "fl"
+        ],
+        [
+          "Nouilles pour wok",
+          300,
+          "g",
+          "epi"
+        ],
+        [
+          "Huile d'olive",
+          6,
+          "cl",
+          "epi"
+        ],
+        [
+          "Épices pour poulet",
+          3,
+          "g",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Plongez les nouilles dans de l'eau et détachez-les les unes des autres.",
+        "Faites chauffer la moitié de l'huile d'olive dans un wok et faites revenir les aiguillettes de poulet pendant 10 minutes. Assaisonnez d'épices pour poulet, puis réservez au chaud.",
+        "Faites chauffer le reste de l'huile dans le wok et faites cuire le mélange de légumes 5 minutes en remuant.",
+        "Ajoutez les nouilles et la sauce du paquet de légumes, poursuivez 2 minutes, puis remettez les aiguillettes de poulet."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/wok-de-legumes-a-lindienne-au-poulet-et-aux-nouilles"
+      },
+      "ajoute": "2026-12-18"
+    },
+    {
+      "id": "chiconsgratin",
+      "nom": "Chicons au gratin",
+      "t": 30,
+      "b": "moyen",
+      "p": "porc",
+      "f": "pdt",
+      "c": "belge",
+      "astuce": "Comptez environ 45 minutes au total : les chicons cuisent 20 minutes pendant que vous préparez la sauce. Pour une version végétarienne, remplacez le jambon par des mini laitues romaines.",
+      "ing": [
+        [
+          "Tranches de jambon cuit",
+          8,
+          "",
+          "bou"
+        ],
+        [
+          "Chicons",
+          8,
+          "",
+          "fl"
+        ],
+        [
+          "Purée de pommes de terre",
+          800,
+          "g",
+          "cre"
+        ],
+        [
+          "Beurre",
+          50,
+          "g",
+          "cre"
+        ],
+        [
+          "Lait",
+          50,
+          "cl",
+          "cre"
+        ],
+        [
+          "Emmental râpé",
+          70,
+          "g",
+          "cre"
+        ],
+        [
+          "Œuf",
+          1,
+          "",
+          "cre"
+        ],
+        [
+          "Farine",
+          20,
+          "g",
+          "epi"
+        ],
+        [
+          "Noix de muscade",
+          1,
+          "",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Ôtez le cœur dur des chicons et faites-les cuire 20 minutes à couvert dans de l'eau bouillante légèrement salée. Égouttez-les, pointe vers le bas, et pressez-les pour extraire l'eau.",
+        "Enroulez chaque chicon dans une tranche de jambon et disposez les roulades dans un plat à four.",
+        "Faites fondre le beurre dans une casserole, ajoutez la farine et laissez-la sécher quelques instants sur le feu.",
+        "Ajoutez le lait petit à petit en mélangeant, laissez mijoter jusqu'à obtenir une sauce bien liée, puis incorporez un tiers du fromage râpé.",
+        "Hors du feu, incorporez le jaune d'œuf, salez, poivrez et ajoutez une pincée de muscade. Versez la sauce sur les roulades, parsemez du reste de fromage et faites dorer sous le gril.",
+        "Pendant ce temps, réchauffez la purée selon l'emballage et servez-la avec les chicons."
+      ],
+      "source": {
+        "titre": "Colruyt",
+        "url": "https://www.colruyt.be/fr/recettes/chicons-au-gratin"
+      },
+      "ajoute": "2026-12-18"
     }
   ],
   "prix": {
