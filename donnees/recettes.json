@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-18",
+  "maj": "2026-12-21",
   "recettes": [
     {
       "id": "pechesthon",
@@ -2837,6 +2837,281 @@
         "url": "https://www.colruyt.be/fr/recettes/cabillaud-sauce-au-safran-et-legumes-verts"
       },
       "ajoute": "2026-12-18"
+    },
+    {
+      "id": "dindecurry",
+      "nom": "Escalopes de dinde au curry",
+      "acc": "Riz",
+      "t": 25,
+      "b": "eco",
+      "p": "volaille",
+      "f": "riz",
+      "c": "indienne",
+      "astuce": "Pour une sauce plus relevée, ajoutez une pointe de piment de Cayenne.",
+      "ing": [
+        [
+          "Escalopes de dinde",
+          750,
+          "g",
+          "bou"
+        ],
+        [
+          "Oignons",
+          3,
+          "",
+          "fl"
+        ],
+        [
+          "Crème fraîche",
+          20,
+          "cl",
+          "cre"
+        ],
+        [
+          "Beurre",
+          50,
+          "g",
+          "cre"
+        ]
+      ],
+      "etapes": [
+        "Salez et poivrez les escalopes. Épluchez les oignons et hachez-les finement.",
+        "Faites fondre le beurre dans une poêle et saisissez les escalopes environ 5 minutes de chaque côté. Gardez-les au chaud.",
+        "Faites revenir les oignons dans la même poêle jusqu'à ce qu'ils soient fondants.",
+        "Versez la crème, ajoutez deux cuillères à soupe de curry doux, puis laissez épaissir 2 à 3 minutes en remuant.",
+        "Nappez les escalopes de cette sauce et servez avec du riz."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_escalope-de-dinde-au-curry_15886.aspx"
+      },
+      "ajoute": "2026-12-21"
+    },
+    {
+      "id": "patesauxlegumes",
+      "nom": "Pâtes aux légumes du potager",
+      "acc": "Salade verte",
+      "t": 30,
+      "b": "eco",
+      "p": "vege",
+      "f": "pates",
+      "c": "italienne",
+      "astuce": "Pas besoin de peler la tomate : des tomates concassées en boîte font très bien l'affaire.",
+      "ing": [
+        [
+          "Penne",
+          800,
+          "g",
+          "epi"
+        ],
+        [
+          "Oignons",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Poivrons",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Courgettes",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Carottes",
+          300,
+          "g",
+          "fl"
+        ],
+        [
+          "Champignons",
+          250,
+          "g",
+          "fl"
+        ],
+        [
+          "Tomates concassées",
+          2,
+          "",
+          "epi"
+        ],
+        [
+          "Fromage râpé",
+          60,
+          "g",
+          "cre"
+        ]
+      ],
+      "etapes": [
+        "Faites bouillir une grande casserole d'eau salée et plongez-y les penne.",
+        "Épluchez l'oignon et émincez-le. Coupez les poivrons en fines lanières, les courgettes et les carottes en petits dés, et les champignons en lamelles.",
+        "Dans une grande poêle, faites revenir l'oignon et les poivrons, puis ajoutez les carottes pendant 5 minutes.",
+        "Ajoutez les courgettes et les champignons, laissez colorer 5 minutes, puis versez les tomates concassées et laissez mijoter 5 minutes.",
+        "Égouttez les pâtes, mélangez-les aux légumes et servez avec le fromage râpé."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_pates-aux-legumes_20595.aspx"
+      },
+      "ajoute": "2026-12-21"
+    },
+    {
+      "id": "cabillaudfour",
+      "nom": "Dos de cabillaud tout simple au four",
+      "acc": "Purée",
+      "t": 20,
+      "b": "plaisir",
+      "p": "poisson",
+      "f": "legumes",
+      "c": "francaise",
+      "astuce": "Le poisson reste moelleux si vous ne le laissez pas plus de 15 minutes au four.",
+      "ing": [
+        [
+          "Dos de cabillaud",
+          1000,
+          "g",
+          "sur"
+        ],
+        [
+          "Citrons",
+          1,
+          "",
+          "fl"
+        ]
+      ],
+      "etapes": [
+        "Préchauffez le four à 220 °C (thermostat 7).",
+        "Rincez le dos de cabillaud à l'eau claire puis épongez-le avec du papier absorbant.",
+        "Huilez un plat allant au four, disposez-y le poisson, salez et poivrez.",
+        "Arrosez le poisson d'un filet d'huile d'olive et enfournez 15 minutes.",
+        "Servez aussitôt, bien chaud, avec des quartiers de citron."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_dos-de-cabillaud-tout-simple_72532.aspx"
+      },
+      "ajoute": "2026-12-21"
+    },
+    {
+      "id": "blanquettesaumon",
+      "nom": "Blanquette de saumon aux champignons",
+      "acc": "Riz",
+      "t": 30,
+      "b": "plaisir",
+      "p": "poisson",
+      "f": "riz",
+      "c": "francaise",
+      "astuce": "Ajoutez quelques crevettes ou noix de Saint-Jacques en fin de cuisson pour une sauce plus riche.",
+      "ing": [
+        [
+          "Saumon frais",
+          1000,
+          "g",
+          "sur"
+        ],
+        [
+          "Champignons",
+          300,
+          "g",
+          "fl"
+        ],
+        [
+          "Oignons",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Fumet de poisson",
+          25,
+          "cl",
+          "epi"
+        ],
+        [
+          "Crème fraîche",
+          30,
+          "cl",
+          "cre"
+        ],
+        [
+          "Beurre",
+          15,
+          "g",
+          "cre"
+        ],
+        [
+          "Citrons",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Œufs",
+          1,
+          "",
+          "cre"
+        ]
+      ],
+      "etapes": [
+        "Coupez le saumon en gros cubes, émincez les champignons et les oignons.",
+        "Faites fondre le beurre dans une sauteuse et faites suer les champignons 5 minutes, puis ajoutez les oignons et faites-les dorer 2 minutes.",
+        "Ajoutez le saumon et le fumet de poisson, salez, poivrez et laissez cuire à couvert 10 minutes en remuant.",
+        "Mélangez le jaune d'œuf avec la crème fraîche, puis ajoutez le jus du citron.",
+        "Versez ce mélange dans la préparation et laissez mijoter à feu très doux 2 à 3 minutes sans bouillir."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_blanquette-de-saumon_66761.aspx"
+      },
+      "ajoute": "2026-12-21"
+    },
+    {
+      "id": "colinpapillote",
+      "nom": "Filets de colin en papillote",
+      "acc": "Purée",
+      "t": 25,
+      "b": "moyen",
+      "p": "poisson",
+      "f": "pdt",
+      "c": "francaise",
+      "astuce": "Ajoutez quelques rondelles de carotte ou de courgette dans chaque papillote pour un plat complet.",
+      "ing": [
+        [
+          "Filets de colin",
+          800,
+          "g",
+          "sur"
+        ],
+        [
+          "Persil",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Citrons",
+          1,
+          "",
+          "fl"
+        ]
+      ],
+      "etapes": [
+        "Préchauffez le four à 210 °C (thermostat 7).",
+        "Découpez cinq feuilles d'aluminium suffisamment grandes pour former des papillotes.",
+        "Déposez un filet de colin sur chaque feuille, arrosez d'un filet d'huile d'olive, salez, poivrez et ajoutez un peu de jus de citron.",
+        "Parsemez de persil haché, refermez bien les papillotes et enfournez 20 à 25 minutes.",
+        "Servez directement dans la papillote, avec une purée ou du riz."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_filet-de-colin-en-papillote_84652.aspx"
+      },
+      "ajoute": "2026-12-21"
     }
   ],
   "prix": {
@@ -3171,6 +3446,10 @@
         },
         "ajoute": "2026-11-30"
       }
+    ],
+    "Fumet de poisson": [
+      2.5,
+      "L"
     ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-14",
+  "maj": "2026-12-21",
   "note": "Descriptions rédigées pour l'application ; photos libres de Wikimedia Commons ; prix par enseigne relevés sur tickets, folders et sources citées.",
   "produits": [
     {
@@ -64,6 +64,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.colruyt.be/fr/produits/toutes-les-categories/legumes-et-fruits/legumes-frais/pomme-de-terre"
+        },
+        {
+          "mag": "aldi",
+          "prix": 2.79,
+          "format": "2 kg",
+          "unitaire": [
+            1.4,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/aldi_be_3004213/pommes-de-table"
         }
       ]
     },
@@ -253,6 +264,17 @@
           ],
           "date": "2026-12-14",
           "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Tomates/Tomates-cerises/Tomates-cerises-Rouge/p/F2022051600100120000"
+        },
+        {
+          "mag": "aldi",
+          "prix": 5.99,
+          "format": "1 kg",
+          "unitaire": [
+            5.99,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/aldi_be_9215/tomates-bonbon"
         }
       ]
     },
@@ -319,7 +341,20 @@
         12
       ],
       "photo": "photos/produits/avocats.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:Avocado_Hass_-_single_and_halved.jpg",
+      "magasins": [
+        {
+          "mag": "aldi",
+          "prix": 2.58,
+          "format": "2 pièces",
+          "unitaire": [
+            1.29,
+            "u"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/aldi_be_3461/avocat"
+        }
+      ]
     },
     {
       "n": "Épinards",
@@ -843,6 +878,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.delhaize.be/fr/shop/Viandes-poissons-et-produits-vegetariens/Charcuterie/Lard/Lard-en-des/Lardons-Fumes/p/F2009070100510810000"
+        },
+        {
+          "mag": "colruyt",
+          "prix": 2.01,
+          "format": "200 g",
+          "unitaire": [
+            10.05,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/colruyt_3286566/herta-lardons-fume-cubes"
         }
       ],
       "photo": "photos/produits/lardons.jpg",
@@ -865,6 +911,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.colruyt.be/fr/produits/8383"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 3.29,
+          "format": "150 g",
+          "unitaire": [
+            21.93,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/delhaize_F2021011800074990000/delhaize-jambon-cuit-a-l-os"
         }
       ]
     },
@@ -873,7 +930,20 @@
       "ray": "bou",
       "desc": "Jambon sec (type Ardennes ou Serrano) en fines tranches.",
       "format": "Barquette de 80 à 150 g",
-      "conserver": "Au frigo : 3 jours après ouverture"
+      "conserver": "Au frigo : 3 jours après ouverture",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 2.0,
+          "format": "50 g",
+          "unitaire": [
+            40.0,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/delhaize_F2022080100104410000/beretta-prosciutto-crudo"
+        }
+      ]
     },
     {
       "n": "Saucisses",
@@ -931,7 +1001,20 @@
       "ray": "bou",
       "desc": "Saumon fumé en tranches, pour les pâtes, les wraps et les tartines.",
       "format": "Paquet de 100 à 200 g",
-      "conserver": "Au frigo : 2 jours après ouverture"
+      "conserver": "Au frigo : 2 jours après ouverture",
+      "magasins": [
+        {
+          "mag": "colruyt",
+          "prix": 6.99,
+          "format": "130 g",
+          "unitaire": [
+            53.77,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/colruyt_4603313/boni-selection-saumon-fume-ecosse-tranches"
+        }
+      ]
     },
     {
       "n": "Filet de porc",
@@ -1217,6 +1300,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.ah.be/producten/product/wi3868/ah-creme-fraiche-30-vet"
+        },
+        {
+          "mag": "colruyt",
+          "prix": 2.79,
+          "format": "250 ml",
+          "unitaire": [
+            11.16,
+            "L"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/colruyt_1770491/carlsbourg-cre-fraich-entie-35-mg"
         }
       ]
     },
@@ -1292,6 +1386,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.okay.be/fr/produits/8023"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 3.85,
+          "format": "250 g",
+          "unitaire": [
+            15.4,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/delhaize_F2012010200174400000/carlsbourg-beurre-d-ardenne-aop-doux"
         }
       ]
     },
@@ -1336,6 +1441,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.colruyt.be/fr/produits/24583"
+        },
+        {
+          "mag": "colruyt",
+          "prix": 2.78,
+          "format": "1 L",
+          "unitaire": [
+            2.78,
+            "L"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/colruyt_1908624/dilea-lait-demi-ec-briq"
         }
       ]
     },
@@ -1374,6 +1490,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.colruyt.be/fr/produits/toutes-les-categories/cremerie/yaourt-et-alternative-vegetale/yaourt-nature/yaourt-grec-nature"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 2.99,
+          "format": "500 g",
+          "unitaire": [
+            5.98,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/delhaize_F2026070200338710000/delhaize-yaourt-grec-entier-10"
         }
       ]
     },
@@ -1630,7 +1757,20 @@
       "format": "Paquet de 500 g ou 1 kg",
       "conserver": "Au sec : 2 ans",
       "photo": "photos/produits/spaghetti.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Spaghetti_spiral,_2008.jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:Spaghetti_spiral,_2008.jpg",
+      "magasins": [
+        {
+          "mag": "inter",
+          "prix": 1.89,
+          "format": "500 g",
+          "unitaire": [
+            3.78,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/intermarche_8004690052846/la-molisana-spaghetti-fusilli-casareccia-ditali"
+        }
+      ]
     },
     {
       "n": "Tagliatelles",
@@ -2009,7 +2149,20 @@
       "ray": "epi",
       "desc": "Purée de pois chiches au sésame, à tartiner ou en dip.",
       "format": "Pot de 200 à 300 g",
-      "conserver": "Ouvert : 4 jours au frigo"
+      "conserver": "Ouvert : 4 jours au frigo",
+      "magasins": [
+        {
+          "mag": "colruyt",
+          "prix": 0.85,
+          "format": "200 g",
+          "unitaire": [
+            4.25,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/colruyt_4024313/boni-selection-plan-t-houmous-nature"
+        }
+      ]
     },
     {
       "n": "Tofu",
@@ -2039,7 +2192,20 @@
       "format": "Sachet de 500 g",
       "conserver": "Fermés : jusqu'à la date ; ouverts : 2 jours au frigo",
       "photo": "photos/produits/gnocchis.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Gnocchi.jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:Gnocchi.jpg",
+      "magasins": [
+        {
+          "mag": "inter",
+          "prix": 1.95,
+          "format": "700 g",
+          "unitaire": [
+            2.79,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/intermarche_8001250009999/de-cecco-pates-ou-gnocchi-di-patate"
+        }
+      ]
     },
     {
       "n": "Tortellini",
@@ -3208,6 +3374,19 @@
       "ref": [
         60,
         "kg"
+      ],
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 6.99,
+          "format": "100 g",
+          "unitaire": [
+            69.9,
+            "kg"
+          ],
+          "date": "2026-12-21",
+          "source": "https://www.prijsprofeet.be/en/product/delhaize_F2025021300153730000/delhaize-crevettes-grises-cuites-pelees-mer-du"
+        }
       ]
     },
     {

@@ -1,16 +1,232 @@
 {
- "releve": "16 décembre 2026",
- "date": "2026-12-16",
+ "releve": "21 décembre 2026",
+ "date": "2026-12-21",
  "region": "Givry, Quévy, Binche, Mons (15 km)",
  "promos": [
   {
+   "mag": "delhaize",
+   "produit": "Crevettes grises cuites-pelées Mer du Nord, 100 g",
+   "prix": 5.24,
+   "avant": 6.99,
+   "du": "2026-12-17",
+   "au": "2026-12-25",
+   "ing": "Crevettes grises"
+  },
+  {
+   "mag": "delhaize",
+   "produit": "Jambon cuit à l'os, 150 g",
+   "prix": 2.47,
+   "avant": 3.29,
+   "du": "2026-12-17",
+   "au": "2026-12-25",
+   "ing": "Jambon cuit"
+  },
+  {
+   "mag": "delhaize",
+   "produit": "Grega Julienne jambon cuit, 150 g",
+   "prix": 2.39,
+   "avant": 2.99,
+   "du": "2026-12-17",
+   "au": "2026-12-25",
+   "ing": "Jambon cuit"
+  },
+  {
+   "mag": "delhaize",
+   "produit": "Beretta Prosciutto Crudo, 50 g",
+   "prix": 1.83,
+   "avant": 2.0,
+   "du": "2026-12-21",
+   "au": "2026-12-31",
+   "ing": "Jambon cru"
+  },
+  {
+   "mag": "delhaize",
+   "produit": "Yaourt grec entier 10 %, 500 g",
+   "prix": 1.5,
+   "avant": 2.99,
+   "du": "2026-12-17",
+   "au": "2026-12-25",
+   "ing": "Yaourt grec"
+  },
+  {
+   "mag": "delhaize",
+   "produit": "Beurre d'Ardenne AOP doux Carlsbourg, 250 g",
+   "prix": 2.89,
+   "avant": 3.85,
+   "du": "2026-12-17",
+   "au": "2026-12-25",
+   "ing": "Beurre"
+  },
+  {
+   "mag": "delhaize",
+   "produit": "Croquettes de crevettes, 2 x 80 g",
+   "prix": 5.77,
+   "avant": 7.69,
+   "du": "2026-12-17",
+   "au": "2026-12-25",
+   "ing": "Croquettes de crevettes"
+  },
+  {
+   "mag": "delhaize",
+   "produit": "Avocat XL Taste of Inspirations, 1 pièce",
+   "prix": 1.49,
+   "avant": 1.99,
+   "du": "2026-12-17",
+   "au": "2026-12-25",
+   "ing": "Avocats"
+  },
+  {
+   "mag": "delhaize",
+   "produit": "Lardons fumés en dés Herta, 200 g",
+   "prix": 2.06,
+   "avant": 2.75,
+   "du": "2026-12-17",
+   "au": "2026-12-25",
+   "ing": "Lardons"
+  },
+  {
+   "mag": "delhaize",
+   "produit": "Lardons allumettes nature Herta, 2 x 100 g",
+   "prix": 2.02,
+   "avant": 2.69,
+   "du": "2026-12-17",
+   "au": "2026-12-25",
+   "ing": "Lardons"
+  },
+  {
    "mag": "colruyt",
-   "produit": "Everyday zalmfilet met vel, 4 x 150 g (15 €/kg, soit 9 € le pack)",
-   "prix": 9,
-   "avant": null,
+   "produit": "Lardons fumés en cubes Herta, 200 g",
+   "prix": 1.51,
+   "avant": 2.01,
    "du": "2026-12-16",
-   "au": "2026-12-20",
-   "ing": "Saumon frais"
+   "au": "2026-12-31",
+   "ing": "Lardons"
+  },
+  {
+   "mag": "colruyt",
+   "produit": "Lardons nature en dés Herta, 200 g",
+   "prix": 1.96,
+   "avant": 2.61,
+   "du": "2026-12-16",
+   "au": "2026-12-31",
+   "ing": "Lardons"
+  },
+  {
+   "mag": "colruyt",
+   "produit": "Beretta Prosciutto Cotto Italia, 120 g",
+   "prix": 2.09,
+   "avant": 2.79,
+   "du": "2026-12-16",
+   "au": "2026-12-31",
+   "ing": "Jambon cuit"
+  },
+  {
+   "mag": "colruyt",
+   "produit": "Beurre d'Ardenne non salé Carlsbourg, 250 g",
+   "prix": 2.89,
+   "avant": 3.85,
+   "du": "2026-12-16",
+   "au": "2026-12-31",
+   "ing": "Beurre"
+  },
+  {
+   "mag": "colruyt",
+   "produit": "Crème fraîche entière 35 % Carlsbourg, 250 ml",
+   "prix": 2.09,
+   "avant": 2.79,
+   "du": "2026-12-16",
+   "au": "2026-12-31",
+   "ing": "Crème fraîche"
+  },
+  {
+   "mag": "colruyt",
+   "produit": "Lait demi-écrémé Dilea, 1 L",
+   "prix": 1.85,
+   "avant": 2.78,
+   "du": "2026-12-16",
+   "au": "2026-12-31",
+   "ing": "Lait"
+  },
+  {
+   "mag": "colruyt",
+   "produit": "Saumon fumé Boni Selection tranches d'Écosse, 130 g",
+   "prix": 5.59,
+   "avant": 6.99,
+   "du": "2026-12-16",
+   "au": "2026-12-31",
+   "ing": "Saumon fumé"
+  },
+  {
+   "mag": "colruyt",
+   "produit": "Houmous nature Boni Selection Plan't, 200 g",
+   "prix": 0.57,
+   "avant": 0.85,
+   "du": "2026-12-16",
+   "au": "2026-12-31",
+   "ing": "Houmous"
+  },
+  {
+   "mag": "colruyt",
+   "produit": "Saucisses Knacki poulet Herta, 10 pièces (350 g)",
+   "prix": 3.26,
+   "avant": 4.35,
+   "du": "2026-12-16",
+   "au": "2026-12-31",
+   "ing": "Saucisses de Francfort"
+  },
+  {
+   "mag": "aldi",
+   "produit": "Avocat, 2 pièces",
+   "prix": 1.29,
+   "avant": 2.58,
+   "du": "2026-12-21",
+   "au": "2026-12-26",
+   "ing": "Avocats"
+  },
+  {
+   "mag": "aldi",
+   "produit": "Pommes de table, 2 kg",
+   "prix": 2.29,
+   "avant": 2.79,
+   "du": "2026-12-21",
+   "au": "2026-12-26",
+   "ing": "Pommes de terre"
+  },
+  {
+   "mag": "aldi",
+   "produit": "Grenailles, 2 x 1 kg",
+   "prix": 2.49,
+   "avant": 4.98,
+   "du": "2026-12-21",
+   "au": "2026-12-26",
+   "ing": "Pommes de terre"
+  },
+  {
+   "mag": "aldi",
+   "produit": "Tomates bonbon, 1 kg",
+   "prix": 2.99,
+   "avant": 5.99,
+   "du": "2026-12-24",
+   "au": "2026-12-26",
+   "ing": "Tomates cerises"
+  },
+  {
+   "mag": "inter",
+   "produit": "Spaghetti La Molisana, 500 g",
+   "prix": 0.94,
+   "avant": 1.89,
+   "du": "2026-12-21",
+   "au": "2026-12-24",
+   "ing": "Spaghetti"
+  },
+  {
+   "mag": "inter",
+   "produit": "Gnocchi di patate De Cecco, 700 g (offre pâtes ou gnocchi)",
+   "prix": 0.97,
+   "avant": 1.95,
+   "du": "2026-12-21",
+   "au": "2026-12-24",
+   "ing": "Gnocchis"
   }
  ]
 }
