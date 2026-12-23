@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-21",
+  "maj": "2026-12-23",
   "recettes": [
     {
       "id": "pechesthon",
@@ -3112,6 +3112,329 @@
         "url": "https://www.marmiton.org/recettes/recette_filet-de-colin-en-papillote_84652.aspx"
       },
       "ajoute": "2026-12-21"
+    },
+    {
+      "id": "tartechevrepoireaux",
+      "nom": "Tarte express au chèvre et aux poireaux",
+      "acc": "Salade verte",
+      "t": 30,
+      "b": "eco",
+      "p": "vege",
+      "f": "tarte",
+      "c": "francaise",
+      "astuce": "Prenez une pâte brisée toute prête : pendant que la tarte cuit, vous avez le temps de couper les poireaux.",
+      "ing": [
+        [
+          "Pâte brisée",
+          1,
+          "rouleau",
+          "cre"
+        ],
+        [
+          "Poireaux",
+          4,
+          "",
+          "fl"
+        ],
+        [
+          "Fromage de chèvre",
+          150,
+          "g",
+          "cre"
+        ],
+        [
+          "Crème fraîche",
+          20,
+          "cl",
+          "cre"
+        ],
+        [
+          "Œufs",
+          3,
+          "",
+          "cre"
+        ],
+        [
+          "Lait",
+          10,
+          "cl",
+          "cre"
+        ],
+        [
+          "Fromage râpé",
+          100,
+          "g",
+          "cre"
+        ]
+      ],
+      "etapes": [
+        "Préchauffez le four à 200 °C et déposez la pâte dans un plat à tarte.",
+        "Lavez les poireaux, coupez-les en rondelles et faites-les suer 5 minutes dans une poêle avec un peu de beurre.",
+        "Dans un saladier, battez les œufs avec la crème, le lait, la moitié du fromage râpé, du sel et du poivre.",
+        "Répartissez les poireaux sur la pâte, versez la préparation aux œufs et émiettez le chèvre dessus.",
+        "Saupoudrez du reste de fromage râpé et enfournez 20 minutes, jusqu'à ce que le dessus soit doré."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_tarte-au-chevre-et-aux-poireaux_18100.aspx"
+      },
+      "ajoute": "2026-12-23"
+    },
+    {
+      "id": "paellaexpress",
+      "nom": "Paella express aux crevettes et moules",
+      "acc": "Salade verte",
+      "t": 30,
+      "b": "eco",
+      "p": "poisson",
+      "f": "riz",
+      "c": "espagnole",
+      "astuce": "Pas besoin de safran : le bouillon et les légumes donnent déjà du goût. Les fruits de mer surgelés se décongèlent vite dans l'eau froide.",
+      "ing": [
+        [
+          "Riz",
+          250,
+          "g",
+          "epi"
+        ],
+        [
+          "Gambas",
+          250,
+          "g",
+          "sur"
+        ],
+        [
+          "Moules",
+          250,
+          "g",
+          "sur"
+        ],
+        [
+          "Poivrons",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Oignons",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Petits pois",
+          150,
+          "g",
+          "sur"
+        ],
+        [
+          "Bouillon de volaille",
+          1,
+          "cube",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Émincez les oignons et coupez les poivrons en petits dés.",
+        "Faites-les revenir 3 minutes dans un peu d'huile d'olive, dans une grande sauteuse.",
+        "Ajoutez le riz, mélangez 1 minute, puis versez 500 ml d'eau chaude dans laquelle vous avez dissous le bouillon.",
+        "Couvrez et laissez cuire à feu doux environ 12 minutes, sans remuer.",
+        "Ajoutez les petits pois, les moules et les crevettes, puis couvrez encore 4 minutes avant de servir."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_paella-express_528557.aspx"
+      },
+      "ajoute": "2026-12-23"
+    },
+    {
+      "id": "nasigoreng",
+      "nom": "Nasi goreng express au poulet",
+      "acc": "Concombre en rondelles",
+      "t": 30,
+      "b": "moyen",
+      "p": "volaille",
+      "f": "riz",
+      "c": "asiatique",
+      "astuce": "Si vous avez du riz cuit de la veille, gagnez 10 minutes : il frit mieux et ne colle pas.",
+      "ing": [
+        [
+          "Riz",
+          250,
+          "g",
+          "epi"
+        ],
+        [
+          "Blancs de poulet",
+          500,
+          "g",
+          "bou"
+        ],
+        [
+          "Œufs",
+          5,
+          "",
+          "cre"
+        ],
+        [
+          "Oignons",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Carottes",
+          250,
+          "g",
+          "fl"
+        ],
+        [
+          "Lait de coco",
+          1,
+          "boîte",
+          "epi"
+        ],
+        [
+          "Sauce soja",
+          1,
+          "flacon",
+          "epi"
+        ],
+        [
+          "Pâte de curry",
+          1,
+          "pot",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Faites cuire le riz à l'eau bouillante pendant 12 minutes, égouttez-le et laissez-le refroidir un peu.",
+        "Coupez le poulet en petits morceaux, émincez les oignons et râpez les carottes.",
+        "Faites revenir le poulet 4 minutes à feu vif dans 2 cuillères d'huile, puis ajoutez les oignons et les carottes.",
+        "Incorporez la pâte de curry, le lait de coco et la sauce soja, laissez mijoter 3 minutes puis ajoutez le riz et mélangez bien.",
+        "Pendant ce temps, faites cuire les œufs au plat et posez-en un sur chaque assiette."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_nasi-goreng_22482.aspx"
+      },
+      "ajoute": "2026-12-23"
+    },
+    {
+      "id": "filetporcpleurotes",
+      "nom": "Filet de porc aux pleurotes et à la moutarde",
+      "acc": "Salade verte",
+      "t": 30,
+      "b": "plaisir",
+      "p": "porc",
+      "f": "pdt",
+      "c": "francaise",
+      "astuce": "Version poêlée et rapide : la recette d'origine mijote presque une heure en cocotte, ici la sauce se fait en quelques minutes.",
+      "ing": [
+        [
+          "Filet de porc",
+          800,
+          "g",
+          "bou"
+        ],
+        [
+          "Pleurotes",
+          400,
+          "g",
+          "fl"
+        ],
+        [
+          "Pommes de terre",
+          1200,
+          "g",
+          "fl"
+        ],
+        [
+          "Crème fraîche",
+          20,
+          "cl",
+          "cre"
+        ],
+        [
+          "Moutarde",
+          1,
+          "pot",
+          "epi"
+        ],
+        [
+          "Oignons",
+          1,
+          "",
+          "fl"
+        ]
+      ],
+      "etapes": [
+        "Épluchez les pommes de terre, coupez-les en cubes et faites-les cuire 12 minutes à l'eau salée.",
+        "Coupez le filet en médaillons, salez-les et faites-les dorer 2 minutes de chaque côté dans une poêle huilée.",
+        "Ajoutez l'oignon émincé et les pleurotes déchirés, puis faites revenir 5 minutes.",
+        "Déglacez avec la crème et une cuillère de moutarde, laissez réduire 3 minutes à feu doux.",
+        "Égouttez les pommes de terre, faites-les sauter 3 minutes dans la poêle et servez avec la viande et la sauce."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_filet-mignon-de-porc-a-la-moutarde_36310.aspx"
+      },
+      "ajoute": "2026-12-23"
+    },
+    {
+      "id": "galettejambonfromage",
+      "nom": "Galettes jambon et fromage, salade et pain",
+      "acc": "Laitue et pain de campagne",
+      "t": 25,
+      "b": "eco",
+      "p": "oeufs",
+      "f": "pain",
+      "c": "francaise",
+      "astuce": "Une galette se fait à la fois dans une poêle : prévoyez-en trois pour cinq personnes, la salade et le pain complètent le repas.",
+      "ing": [
+        [
+          "Fromage râpé",
+          250,
+          "g",
+          "cre"
+        ],
+        [
+          "Jambon cuit",
+          150,
+          "g",
+          "bou"
+        ],
+        [
+          "Œufs",
+          9,
+          "",
+          "cre"
+        ],
+        [
+          "Pain de campagne",
+          1,
+          "",
+          "bl"
+        ],
+        [
+          "Laitue",
+          1,
+          "",
+          "fl"
+        ]
+      ],
+      "etapes": [
+        "Faites chauffer une poêle antiadhésive, légèrement huilée.",
+        "Versez un tiers du fromage râpé en un disque d'environ 15 cm et posez dessus deux tranches de jambon.",
+        "Laissez cuire 3 minutes à feu moyen, jusqu'à ce que le fromage fonde et commence à dorer.",
+        "Cassez trois œufs sur le jambon, poivrez et laissez cuire 5 minutes en glissant une spatule sous le blanc.",
+        "Refaites deux autres galettes de la même façon et servez avec la laitue et le pain."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_galette-rapide-de-fromage-au-jambon_88256.aspx"
+      },
+      "ajoute": "2026-12-23"
     }
   ],
   "prix": {
@@ -3450,6 +3773,10 @@
     "Fumet de poisson": [
       2.5,
       "L"
+    ],
+    "Fromage de chèvre": [
+      16,
+      "kg"
     ]
   }
 }

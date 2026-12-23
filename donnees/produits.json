@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-21",
+  "maj": "2026-12-23",
   "note": "Descriptions rédigées pour l'application ; photos libres de Wikimedia Commons ; prix par enseigne relevés sur tickets, folders et sources citées.",
   "produits": [
     {
@@ -75,6 +75,17 @@
           ],
           "date": "2026-12-21",
           "source": "https://www.prijsprofeet.be/en/product/aldi_be_3004213/pommes-de-table"
+        },
+        {
+          "mag": "colruyt",
+          "prix": 5.75,
+          "format": "2,5 kg chair ferme (Boni, chemise)",
+          "unitaire": [
+            2.3,
+            "kg"
+          ],
+          "date": "2026-12-23",
+          "source": "https://www.colruyt.be/fr/produits/14749"
         }
       ]
     },
@@ -154,7 +165,20 @@
         9
       ],
       "photo": "photos/produits/haricots-verts.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Green_beans.jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:Green_beans.jpg",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 2.39,
+          "format": "500 g frais",
+          "unitaire": [
+            4.78,
+            "kg"
+          ],
+          "date": "2026-12-23",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Haricots-et-autres-legumineuses/c/v2FRUVEGPEE"
+        }
+      ]
     },
     {
       "n": "Poireaux",
@@ -934,10 +958,10 @@
       "magasins": [
         {
           "mag": "delhaize",
-          "prix": 2.0,
+          "prix": 2,
           "format": "50 g",
           "unitaire": [
-            40.0,
+            40,
             "kg"
           ],
           "date": "2026-12-21",
@@ -1671,6 +1695,17 @@
           ],
           "date": "2026-12-14",
           "source": "https://www.delhaize.be/fr/shop/Epicerie-salee/Pates-riz-et-autres-feculents/Riz/Riz-long-grain/c/v2SALPASRICLON"
+        },
+        {
+          "mag": "colruyt",
+          "prix": 8.29,
+          "format": "5 kg long grain étuvé (Econom)",
+          "unitaire": [
+            1.66,
+            "kg"
+          ],
+          "date": "2026-12-23",
+          "source": "https://www.colruyt.be/fr/produits/toutes-les-categories/epicerie/riz/long-grain-parboiled"
         }
       ]
     },
@@ -3409,6 +3444,13 @@
       "desc": "Eau-de-vie de cidre de Normandie, qui parfume les sauces et les flambages. Une petite quantité suffit pour donner du goût.",
       "format": "Bouteille de 70 cl",
       "conserver": "À l'abri de la lumière, à température ambiante"
+    },
+    {
+      "n": "Fromage de chèvre",
+      "ray": "cre",
+      "desc": "Bûche ou fromage de chèvre frais : à émietter sur une tarte, une salade ou des pâtes. Choisissez-le ferme pour qu’il tienne à la cuisson.",
+      "format": "Bûche de 150 à 200 g",
+      "conserver": "Au frigo, bien emballé : 4 à 5 jours après ouverture"
     }
   ]
 }
