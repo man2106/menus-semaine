@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-23",
+  "maj": "2026-12-28",
   "note": "Descriptions rédigées pour l'application ; photos libres de Wikimedia Commons ; prix par enseigne relevés sur tickets, folders et sources citées.",
   "produits": [
     {
@@ -25,6 +25,17 @@
           ],
           "date": "2026-12-14",
           "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Ail-et-oignon/Oignons/Oignons-Jaunes-Filet/p/F2022102600109140000"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 1.99,
+          "format": "Filet de 500 g, jaunes",
+          "unitaire": [
+            3.98,
+            "kg"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Ail-et-oignon/Oignons/Oignons-Jaunes-Filet/p/F2015052600318400000"
         }
       ]
     },
@@ -39,7 +50,20 @@
         10
       ],
       "photo": "photos/produits/laitue.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Lettuce_Mini_Heads_(7331119710).jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:Lettuce_Mini_Heads_(7331119710).jpg",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 1.09,
+          "format": "Laitue pommée, 1 pièce",
+          "unitaire": [
+            1.09,
+            "u"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Salades-et-legumes-feuilles/Salade-a-la-piece/Laitue-pommee-Racines/p/F2015060800331900000"
+        }
+      ]
     },
     {
       "n": "Pommes de terre",
@@ -86,6 +110,17 @@
           ],
           "date": "2026-12-23",
           "source": "https://www.colruyt.be/fr/produits/14749"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 5.49,
+          "format": "Sac de 2 kg, farineuses bio",
+          "unitaire": [
+            2.75,
+            "kg"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Pommes-de-terre/Pommes-de-terre-farineuses/Pommes-de-terre-Farineuses-Bio/p/F2015062200396030000"
         }
       ]
     },
@@ -112,6 +147,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Carottes-et-legumes-racines/Carottes/Carottes/p/F2013100800315600000"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 1.49,
+          "format": "1 kg",
+          "unitaire": [
+            1.49,
+            "kg"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Carottes-et-legumes-racines/Carottes/Carottes/p/F2013100800315600000"
         }
       ]
     },
@@ -126,7 +172,20 @@
         10
       ],
       "photo": "photos/produits/tomates.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 3.99,
+          "format": "Tomates grappes bio, 500 g",
+          "unitaire": [
+            7.98,
+            "kg"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Tomates/Tomates-classiques/Tomates-grappes-Bio/p/F2020021000051730000"
+        }
+      ]
     },
     {
       "n": "Poivrons",
@@ -150,6 +209,17 @@
             "u"
           ],
           "date": "2026-12-14",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Aubergines-courgettes-concombres-et-poivrons/Poivrons/Poivron-Rouge/p/F2020032400055550000"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 0.99,
+          "format": "Poivron rouge, 1 pièce",
+          "unitaire": [
+            0.99,
+            "u"
+          ],
+          "date": "2026-12-28",
           "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Legumes-frais/Aubergines-courgettes-concombres-et-poivrons/Poivrons/Poivron-Rouge/p/F2020032400055550000"
         }
       ]
@@ -230,7 +300,20 @@
         12
       ],
       "photo": "photos/produits/citrons.jpg",
-      "credit": "https://commons.wikimedia.org/wiki/File:Lemon.jpg"
+      "credit": "https://commons.wikimedia.org/wiki/File:Lemon.jpg",
+      "magasins": [
+        {
+          "mag": "delhaize",
+          "prix": 2.19,
+          "format": "1 kg",
+          "unitaire": [
+            2.19,
+            "kg"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Fruits-et-legumes-frais/Fruits-frais/Agrumes/Citrons/Citrons/p/F2025010800152010000"
+        }
+      ]
     },
     {
       "n": "Champignons",
@@ -873,6 +956,17 @@
           ],
           "date": "2026-12-14",
           "source": "https://www.delhaize.be/fr/shop/Viandes-poissons-et-produits-vegetariens/Volaille/Poulet/Decoupe-de-poulet/Poulet-filet-poitrine/p/F2023122700129440000"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 7.8,
+          "format": "Filet de poitrine de poulet 600 g",
+          "unitaire": [
+            13.0,
+            "kg"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Viandes-poissons-et-produits-vegetariens/Volaille/Poulet/Decoupe-de-poulet/Filet-de-poitrine-Poulet/p/F2012073100286900000"
         }
       ]
     },
@@ -1335,6 +1429,17 @@
           ],
           "date": "2026-12-21",
           "source": "https://www.prijsprofeet.be/en/product/colruyt_1770491/carlsbourg-cre-fraich-entie-35-mg"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 1.32,
+          "format": "Pot de 200 g, crème épaisse 30 % M.G.",
+          "unitaire": [
+            6.6,
+            "kg"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Cremerie-fromage-et-alternatives-vegetales/Cremes-et-alternatives/Creme-entiere/Creme-Epaisse-30-M-G-/p/F2020050400057880000"
         }
       ]
     },
@@ -1368,6 +1473,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.delhaize.be/fr/shop/Cremerie-fromage-et-alternatives-vegetales/Oeufs/Oeufs-frais/oeufs-Mix-calibres-Bio/p/F1993101900107900000"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 2.09,
+          "format": "6 œufs plein air, calibre medium",
+          "unitaire": [
+            0.35,
+            "u"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Cremerie-fromage-et-alternatives-vegetales/Oeufs/Oeufs-frais/oeufs-Medium-Plein-air/p/F2010083100116000000"
         }
       ]
     },
@@ -1388,6 +1504,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.delhaize.be/fr/shop/Cremerie-fromage-et-alternatives-vegetales/Fromages/Fromage-rape/Emmental/Emmental-Rape/p/F2020090900067880000"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 1.64,
+          "format": "Emmental râpé 200 g",
+          "unitaire": [
+            8.2,
+            "kg"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Cremerie-fromage-et-alternatives-vegetales/Fromages/Fromage-rape/Emmental/Emmental-Rape/p/F2020060900060200000"
         }
       ]
     },
@@ -1421,6 +1548,17 @@
           ],
           "date": "2026-12-21",
           "source": "https://www.prijsprofeet.be/en/product/delhaize_F2012010200174400000/carlsbourg-beurre-d-ardenne-aop-doux"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 1.89,
+          "format": "Beurre de laiterie 250 g",
+          "unitaire": [
+            7.56,
+            "kg"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Cremerie-fromage-et-alternatives-vegetales/Beurres-et-margarines/Beurre-doux/Beurre-de-laiterie/p/F2022122100113870000"
         }
       ]
     },
@@ -1476,6 +1614,17 @@
           ],
           "date": "2026-12-21",
           "source": "https://www.prijsprofeet.be/en/product/colruyt_1908624/dilea-lait-demi-ec-briq"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 10.65,
+          "format": "Lait entier, 12 x 1 L",
+          "unitaire": [
+            0.89,
+            "L"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Cremerie-fromage-et-alternatives-vegetales/Lait/Entier/Lait-Entier/p/S2025061100869610099"
         }
       ]
     },
@@ -1706,6 +1855,17 @@
           ],
           "date": "2026-12-23",
           "source": "https://www.colruyt.be/fr/produits/toutes-les-categories/epicerie/riz/long-grain-parboiled"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 1.84,
+          "format": "Basmati 1 kg",
+          "unitaire": [
+            1.84,
+            "kg"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Epicerie-salee/Pates-riz-et-autres-feculents/Riz/Riz-basmati/Riz-Basmati/p/S2018100200120350000"
         }
       ]
     },
@@ -1735,6 +1895,17 @@
           ],
           "date": "2026-11-16",
           "source": "https://www.ah.be/producten/product/wi30851/ah-tomatenblokjes"
+        },
+        {
+          "mag": "delhaize",
+          "prix": 0.91,
+          "format": "Boîte de 400 g, tomates pelées en cubes bio",
+          "unitaire": [
+            2.28,
+            "kg"
+          ],
+          "date": "2026-12-28",
+          "source": "https://www.delhaize.be/fr/shop/Conserves/Legumes-en-conserve/Tomates-en-conserve/Chair-et-cubes-de-tomates-en-conserve/Tomates-Pelees-Cubes-Bio/p/S2017090804176170000"
         }
       ]
     },
@@ -3451,6 +3622,20 @@
       "desc": "Bûche ou fromage de chèvre frais : à émietter sur une tarte, une salade ou des pâtes. Choisissez-le ferme pour qu’il tienne à la cuisson.",
       "format": "Bûche de 150 à 200 g",
       "conserver": "Au frigo, bien emballé : 4 à 5 jours après ouverture"
+    },
+    {
+      "n": "Petits pois surgelés",
+      "ray": "sur",
+      "desc": "Petits pois verts surgelés, prêts en quelques minutes à l'eau bouillante ou à la poêle ; une solution pratique à côté des petits pois frais.",
+      "format": "Sachet de 1 kg",
+      "conserver": "Au congélateur (-18 °C) : plusieurs mois ; ne pas recongeler après décongélation"
+    },
+    {
+      "n": "Crème culinaire",
+      "ray": "cre",
+      "desc": "Crème liquide à cuisiner, pour les sauces et les gratins ; à ajouter en fin de cuisson pour qu'elle ne tranche pas.",
+      "format": "Brique de 20 ou 25 cl",
+      "conserver": "Fermée : jusqu'à la date indiquée au frigo ; ouverte : 2 à 3 jours au frigo"
     }
   ]
 }

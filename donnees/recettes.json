@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-23",
+  "maj": "2026-12-28",
   "recettes": [
     {
       "id": "pechesthon",
@@ -3435,6 +3435,289 @@
         "url": "https://www.marmiton.org/recettes/recette_galette-rapide-de-fromage-au-jambon_88256.aspx"
       },
       "ajoute": "2026-12-23"
+    },
+    {
+      "id": "soupecarottes",
+      "nom": "Soupe de carottes express",
+      "acc": "Tartines de pain de campagne",
+      "t": 30,
+      "b": "eco",
+      "p": "vege",
+      "f": "legumes",
+      "c": "francaise",
+      "astuce": "Une pincée de cumin ou de muscade donne un goût chaleureux à cette soupe.",
+      "ing": [
+        [
+          "Carottes",
+          750,
+          "g",
+          "fl"
+        ],
+        [
+          "Oignons",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Pommes de terre",
+          300,
+          "g",
+          "fl"
+        ],
+        [
+          "Bouillon de légumes",
+          2,
+          "cube",
+          "epi"
+        ],
+        [
+          "Persil",
+          1,
+          "",
+          "fl"
+        ]
+      ],
+      "etapes": [
+        "Épluchez les carottes, les pommes de terre et l’oignon, puis coupez-les en morceaux.",
+        "Faites suer l’oignon dans une casserole avec un filet d’huile, sans le laisser colorer.",
+        "Ajoutez les carottes et les pommes de terre, couvrez largement d’eau et émiettez-y les cubes de bouillon.",
+        "Laissez cuire une vingtaine de minutes, jusqu’à ce que les légumes s’écrasent facilement.",
+        "Mixez finement, rectifiez l’assaisonnement et parsemez de persil haché avant de servir."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_soupe-de-carottes-express_36748.aspx"
+      },
+      "ajoute": "2026-12-28"
+    },
+    {
+      "id": "cabillaudmoutarde",
+      "nom": "Dos de cabillaud à la moutarde",
+      "acc": "Pommes vapeur et haricots verts",
+      "t": 30,
+      "b": "plaisir",
+      "p": "poisson",
+      "f": "legumes",
+      "c": "francaise",
+      "astuce": "Ne faites pas bouillir la sauce, elle doit juste devenir onctueuse.",
+      "ing": [
+        [
+          "Dos de cabillaud",
+          1000,
+          "g",
+          "sur"
+        ],
+        [
+          "Citrons",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Crème fraîche",
+          10,
+          "cl",
+          "cre"
+        ],
+        [
+          "Moutarde",
+          1,
+          "pot",
+          "epi"
+        ],
+        [
+          "Persil",
+          1,
+          "",
+          "fl"
+        ]
+      ],
+      "etapes": [
+        "Préchauffez le four à 180 °C.",
+        "Disposez les dos de cabillaud dans un plat allant au four, arrosez-les de jus de citron, salez et poivrez.",
+        "Enfournez une quinzaine de minutes, jusqu’à ce que la chair se défasse facilement.",
+        "Pendant ce temps, faites chauffer doucement la crème avec la moutarde dans une petite casserole.",
+        "Parsemez le poisson de persil haché et servez-le nappé de sauce."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_dos-de-cabillaud-a-la-moutarde-a-l-ancienne_254355.aspx"
+      },
+      "ajoute": "2026-12-28"
+    },
+    {
+      "id": "pouletcremeriz",
+      "nom": "Émincé de poulet à la crème et riz",
+      "acc": "Salade verte",
+      "t": 30,
+      "b": "eco",
+      "p": "volaille",
+      "f": "riz",
+      "c": "francaise",
+      "astuce": "Coupez le poulet en morceaux réguliers pour qu’il dore vite et uniformément.",
+      "ing": [
+        [
+          "Blancs de poulet",
+          500,
+          "g",
+          "bou"
+        ],
+        [
+          "Riz",
+          350,
+          "g",
+          "epi"
+        ],
+        [
+          "Champignons",
+          250,
+          "g",
+          "fl"
+        ],
+        [
+          "Crème fraîche",
+          25,
+          "cl",
+          "cre"
+        ],
+        [
+          "Moutarde",
+          1,
+          "pot",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Faites cuire le riz dans une grande casserole d’eau salée, selon le temps indiqué sur le paquet.",
+        "Coupez le poulet en morceaux et faites-le dorer dans une poêle.",
+        "Ajoutez les champignons égouttés et laissez-les colorer quelques minutes.",
+        "Baissez le feu, versez la crème et une cuillère de moutarde, puis salez et poivrez.",
+        "Laissez épaissir doucement, puis servez avec le riz bien égoutté."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_emince-de-poulet-a-la-creme-facile_36376.aspx"
+      },
+      "ajoute": "2026-12-28"
+    },
+    {
+      "id": "tagliatellescitrouille",
+      "nom": "Tagliatelles au potiron et jambon cru",
+      "acc": "Salade de roquette",
+      "t": 30,
+      "b": "moyen",
+      "p": "porc",
+      "f": "pates",
+      "c": "italienne",
+      "astuce": "Râpez le parmesan au dernier moment pour qu’il fonde bien sur les pâtes.",
+      "ing": [
+        [
+          "Potiron",
+          850,
+          "g",
+          "fl"
+        ],
+        [
+          "Oignons",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Persil",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Bouillon de volaille",
+          1,
+          "cube",
+          "epi"
+        ],
+        [
+          "Crème fraîche",
+          25,
+          "cl",
+          "cre"
+        ],
+        [
+          "Jambon cru",
+          200,
+          "g",
+          "bou"
+        ],
+        [
+          "Tagliatelles",
+          400,
+          "g",
+          "epi"
+        ],
+        [
+          "Parmesan",
+          100,
+          "g",
+          "cre"
+        ]
+      ],
+      "etapes": [
+        "Pelez le potiron et coupez-le en dés d’environ un centimètre.",
+        "Faites revenir doucement l’oignon émincé avec le persil dans un peu d’huile.",
+        "Ajoutez le potiron, salez, poivrez, puis versez la moitié du bouillon dissous dans l’eau chaude.",
+        "Couvrez et laissez mijoter une dizaine de minutes, jusqu’à ce que le potiron soit tendre.",
+        "Ajoutez le jambon coupé en lanières et la crème, puis réchauffez en remuant.",
+        "Pendant ce temps, faites cuire les tagliatelles dans l’eau salée, puis égouttez-les.",
+        "Nappez les pâtes de sauce et servez avec le parmesan râpé."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_tagliatelles-a-la-citrouille_44359.aspx"
+      },
+      "ajoute": "2026-12-28"
+    },
+    {
+      "id": "pdtcarottescocotte",
+      "nom": "Pommes de terre et carottes en cocotte",
+      "acc": "Viande rôtie ou grillade",
+      "t": 30,
+      "b": "eco",
+      "p": "vege",
+      "f": "pdt",
+      "c": "belge",
+      "astuce": "Cuites à couvert, ces légumes restent fondants sans surveillance.",
+      "ing": [
+        [
+          "Pommes de terre",
+          1200,
+          "g",
+          "fl"
+        ],
+        [
+          "Carottes",
+          750,
+          "g",
+          "fl"
+        ],
+        [
+          "Bouillon de légumes",
+          1,
+          "cube",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Épluchez les pommes de terre et les carottes, puis coupez-les en morceaux de deux à trois centimètres.",
+        "Faites chauffer un peu d’huile dans une cocotte à fond épais et saisissez les pommes de terre quelques minutes.",
+        "Ajoutez les carottes et faites-les revenir à feu vif en remuant.",
+        "Versez le bouillon dissous dans un peu d’eau, couvrez, baissez le feu et laissez mijoter quinze à vingt minutes.",
+        "Salez et poivrez en fin de cuisson avant de servir."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_pommes-de-terre-et-carottes-en-cocotte_32974.aspx"
+      },
+      "ajoute": "2026-12-28"
     }
   ],
   "prix": {
