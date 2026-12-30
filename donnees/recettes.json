@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-28",
+  "maj": "2026-12-30",
   "recettes": [
     {
       "id": "pechesthon",
@@ -3718,6 +3718,280 @@
         "url": "https://www.marmiton.org/recettes/recette_pommes-de-terre-et-carottes-en-cocotte_32974.aspx"
       },
       "ajoute": "2026-12-28"
+    },
+    {
+      "id": "veaucreme",
+      "nom": "Escalopes de veau à la crème et aux champignons",
+      "acc": "Salade verte",
+      "t": 30,
+      "b": "plaisir",
+      "p": "veau",
+      "f": "riz",
+      "c": "francaise",
+      "astuce": "Une cuillère de moutarde dans la crème donne une sauce un peu plus relevée.",
+      "ing": [
+        [
+          "Escalopes de veau",
+          5,
+          "",
+          "bou"
+        ],
+        [
+          "Champignons",
+          300,
+          "g",
+          "fl"
+        ],
+        [
+          "Crème fraîche",
+          20,
+          "cl",
+          "cre"
+        ],
+        [
+          "Beurre",
+          30,
+          "g",
+          "cre"
+        ],
+        [
+          "Riz",
+          300,
+          "g",
+          "epi"
+        ],
+        [
+          "Oignons",
+          1,
+          "",
+          "fl"
+        ]
+      ],
+      "etapes": [
+        "Faites cuire le riz dans une grande casserole d'eau salée pendant une quinzaine de minutes.",
+        "Salez et poivrez les escalopes, puis faites-les dorer 2 minutes de chaque côté dans la moitié du beurre. Réservez-les au chaud.",
+        "Dans la même poêle, faites revenir les champignons émincés et l'oignon haché avec le reste du beurre jusqu'à ce qu'ils dorent.",
+        "Versez la crème, laissez réduire 3 minutes, puis remettez les escalopes pour les réchauffer une minute.",
+        "Servez aussitôt avec le riz égoutté."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_escalopes-de-veau-a-la-creme_27618.aspx"
+      },
+      "ajoute": "2026-12-30"
+    },
+    {
+      "id": "saumoncremepdt",
+      "nom": "Pavés de saumon à la crème et pommes de terre",
+      "acc": "Salade verte",
+      "t": 25,
+      "b": "plaisir",
+      "p": "poisson",
+      "f": "pdt",
+      "c": "francaise",
+      "astuce": "Le citron se met en fin de cuisson pour garder son parfum.",
+      "ing": [
+        [
+          "Pavés de saumon",
+          5,
+          "",
+          "sur"
+        ],
+        [
+          "Pommes de terre",
+          1000,
+          "g",
+          "fl"
+        ],
+        [
+          "Crème fraîche",
+          20,
+          "cl",
+          "cre"
+        ],
+        [
+          "Citrons",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Beurre",
+          20,
+          "g",
+          "cre"
+        ]
+      ],
+      "etapes": [
+        "Épluchez les pommes de terre, coupez-les en morceaux et faites-les cuire à l'eau salée environ 15 minutes.",
+        "Salez les pavés de saumon et faites-les cuire 3 minutes côté peau dans une poêle chaude avec le beurre, puis 2 minutes de l'autre côté.",
+        "Retirez le saumon et gardez-le au chaud.",
+        "Versez la crème dans la poêle avec le jus du citron et une pincée de zeste, puis laissez frémir 2 minutes en raclant les sucs.",
+        "Égouttez les pommes de terre, nappez-les de sauce et posez le saumon dessus."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_paves-de-saumon-a-la-creme_66903.aspx"
+      },
+      "ajoute": "2026-12-30"
+    },
+    {
+      "id": "risottochevre",
+      "nom": "Risotto aux épinards et au chèvre",
+      "acc": "Salade",
+      "t": 30,
+      "b": "eco",
+      "p": "vege",
+      "f": "riz",
+      "c": "italienne",
+      "astuce": "Si le risotto reste trop épais, ajoutez une louche d'eau chaude avant de servir.",
+      "ing": [
+        [
+          "Riz à risotto",
+          450,
+          "g",
+          "epi"
+        ],
+        [
+          "Épinards",
+          300,
+          "g",
+          "fl"
+        ],
+        [
+          "Fromage de chèvre",
+          150,
+          "g",
+          "cre"
+        ],
+        [
+          "Oignons",
+          1,
+          "",
+          "fl"
+        ],
+        [
+          "Bouillon de légumes",
+          2,
+          "cube",
+          "epi"
+        ]
+      ],
+      "etapes": [
+        "Émincez l'oignon et faites-le revenir doucement dans un peu d'huile d'olive.",
+        "Ajoutez le riz, remuez une minute, puis versez un litre d'eau chaude avec les cubes de bouillon. Poursuivez la cuisson à feu doux en remuant, environ 18 minutes.",
+        "Ajoutez les épinards lavés en fin de cuisson : ils fondent en deux minutes.",
+        "Hors du feu, incorporez le chèvre émietté et poivrez.",
+        "Servez tout de suite."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_risotto-aux-epinards-et-au-chevre-de-killian_228959.aspx"
+      },
+      "ajoute": "2026-12-30"
+    },
+    {
+      "id": "tagliatellespoireaux",
+      "nom": "Tagliatelles à la crème de poireaux",
+      "acc": "Salade verte",
+      "t": 25,
+      "b": "eco",
+      "p": "vege",
+      "f": "pates",
+      "c": "francaise",
+      "astuce": "Les poireaux fondent mieux à couvert et à feu doux : pas besoin de les faire dorer.",
+      "ing": [
+        [
+          "Tagliatelles",
+          500,
+          "g",
+          "epi"
+        ],
+        [
+          "Poireaux",
+          4,
+          "",
+          "fl"
+        ],
+        [
+          "Crème fraîche",
+          20,
+          "cl",
+          "cre"
+        ],
+        [
+          "Parmesan",
+          50,
+          "g",
+          "cre"
+        ],
+        [
+          "Beurre",
+          15,
+          "g",
+          "cre"
+        ]
+      ],
+      "etapes": [
+        "Lavez les poireaux et coupez-les en rondelles fines.",
+        "Faites-les fondre 8 minutes à couvert dans le beurre, à feu doux, sans coloration.",
+        "Ajoutez la crème, salez, poivrez et laissez mijoter 5 minutes.",
+        "Pendant ce temps, faites cuire les tagliatelles selon le paquet, puis égouttez-les en gardant une louche d'eau de cuisson.",
+        "Mélangez les pâtes à la crème de poireaux avec le parmesan râpé, en ajoutant un peu d'eau de cuisson si besoin."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_tagliatelles-a-la-creme-de-poireaux_20838.aspx"
+      },
+      "ajoute": "2026-12-30"
+    },
+    {
+      "id": "pouletcitronpdt",
+      "nom": "Aiguillettes de poulet au citron et pommes de terre sautées",
+      "acc": "Salade verte",
+      "t": 30,
+      "b": "eco",
+      "p": "volaille",
+      "f": "pdt",
+      "c": "francaise",
+      "astuce": "Les aiguillettes cuisent en quelques minutes, contrairement aux cuisses de la recette d'origine : c'est la version express.",
+      "ing": [
+        [
+          "Aiguillettes de poulet",
+          800,
+          "g",
+          "bou"
+        ],
+        [
+          "Pommes de terre",
+          1000,
+          "g",
+          "fl"
+        ],
+        [
+          "Citrons",
+          2,
+          "",
+          "fl"
+        ],
+        [
+          "Oignons",
+          1,
+          "",
+          "fl"
+        ]
+      ],
+      "etapes": [
+        "Coupez les pommes de terre en fines rondelles et faites-les dorer 15 minutes dans une grande poêle, en les retournant souvent.",
+        "Salez et poivrez les aiguillettes, puis faites-les dorer à feu vif 4 à 5 minutes avec l'oignon émincé.",
+        "Pressez le jus d'un citron sur le poulet et laissez réduire une minute.",
+        "Ajoutez les pommes de terre dans la poêle, mélangez et servez avec des rondelles du second citron."
+      ],
+      "source": {
+        "titre": "Marmiton",
+        "url": "https://www.marmiton.org/recettes/recette_poulet-aux-pommes-de-terre-au-citron_21504.aspx"
+      },
+      "ajoute": "2026-12-30"
     }
   ],
   "prix": {
